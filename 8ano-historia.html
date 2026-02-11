@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História 8º Ano | Iluminismo Completo</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM PROMOVER (Expandido) --- */
+        :root {
+            --bg-color: #FFFBEB; /* Creme Papel */
+            --text-color: #1e293b;
+            --border-color: #000000;
+            
+            /* Paleta Histórica */
+            --theme-light: #FCA5A5;
+            --theme-medium: #B91C1C; /* Vermelho Revolução */
+            --theme-dark: #7F1D1D;
+            --theme-gold: #F59E0B;   /* Ouro/Luz */
+            --theme-royal: #1E3A8A;  /* Azul Real */
+            
+            /* Feedback */
+            --correct-bg: #D1FAE5;
+            --correct-border: #059669;
+            --wrong-bg: #FFE4E6;
+            --wrong-border: #E11D48;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px; /* Levemente mais largo para leitura */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* --- CABEÇALHO --- */
+        .header-top { text-align: center; margin-bottom: 10px; }
+        .logo-placeholder { 
+            font-size: 1.5rem; font-weight: 900; letter-spacing: 2px; 
+            color: var(--theme-medium); border: 3px solid var(--theme-medium);
+            display: inline-block; padding: 5px 15px; border-radius: 8px; margin-bottom: 10px;
+        }
+
+        .btn-back {
+            text-decoration: none; color: var(--text-color); font-weight: 600;
+            display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+        }
+
+        h1 {
+            font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--theme-dark);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1); margin-bottom: 5px;
+        }
+        .subtitle { font-size: 0.9rem; color: #666; font-weight: 500; }
+
+        /* --- NAVEGAÇÃO --- */
+        .nav-toggle {
+            display: flex; background: #fff; border: 2px solid var(--border-color);
+            border-radius: 50px; padding: 5px; box-shadow: 4px 4px 0px var(--border-color);
+        }
+        .toggle-btn {
+            flex: 1; border: none; background: transparent; padding: 12px;
+            border-radius: 40px; font-weight: 700; color: #94a3b8; cursor: pointer; transition: 0.2s;
+        }
+        .toggle-btn.active {
+            background: var(--theme-royal); color: #fff; border: 2px solid var(--border-color);
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        /* --- CONTEÚDO (CARDS) --- */
+        .section-view { display: none; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card-content {
+            background: #fff; border: 2px solid var(--border-color); border-radius: 16px;
+            padding: 25px; margin-bottom: 25px; box-shadow: 5px 5px 0px var(--border-color);
+            position: relative; overflow: hidden;
+        }
+        
+        /* Faixa lateral colorida nos cards */
+        .card-content::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+            background: var(--theme-gold);
+        }
+
+        .card-title {
+            font-size: 1.2rem; font-weight: 800; text-transform: uppercase;
+            color: var(--theme-dark); margin-bottom: 15px; border-bottom: 2px dashed #ddd;
+            padding-bottom: 10px; display: flex; align-items: center; gap: 10px;
+        }
+
+        .text-block { margin-bottom: 15px; line-height: 1.7; font-size: 0.95rem; color: #334155; }
+        .highlight { background: #FEF3C7; padding: 0 4px; border-radius: 4px; font-weight: 600; color: #92400E; }
+
+        /* --- ILUSTRAÇÕES (SVG) --- */
+        .visual-box {
+            background: #F8FAFC; border: 2px solid var(--border-color); border-radius: 12px;
+            padding: 20px; margin: 20px 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center; gap: 10px;
+        }
+        .visual-caption { font-size: 0.8rem; font-weight: 600; color: #64748b; margin-top: 5px; }
+
+        /* --- TABELAS & LISTAS --- */
+        .concept-list { list-style: none; padding: 0; }
+        .concept-item {
+            margin-bottom: 10px; padding: 10px; background: #F1F5F9;
+            border-left: 4px solid var(--theme-royal); border-radius: 0 8px 8px 0;
+        }
+        .concept-title { font-weight: 700; color: var(--theme-royal); display: block; margin-bottom: 3px; }
+
+        /* --- QUIZ --- */
+        .progress-bar-container {
+            width: 100%; height: 10px; background: #e2e8f0; border-radius: 5px;
+            margin-bottom: 20px; overflow: hidden; border: 1px solid var(--border-color);
+        }
+        .progress-fill { height: 100%; background: var(--theme-royal); width: 0%; transition: width 0.3s; }
+
+        .question-map {
+            display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 15px;
+            scrollbar-width: none;
+        }
+        .map-dot {
+            min-width: 35px; height: 35px; border-radius: 8px; background: #fff;
+            border: 2px solid #ccc; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.8rem; color: #999; cursor: pointer; flex-shrink: 0;
+        }
+        .map-dot.active { border-color: var(--border-color); background: var(--theme-gold); color: #000; transform: scale(1.1); box-shadow: 2px 2px 0px rgba(0,0,0,0.2); }
+        .map-dot.correct { background: var(--correct-bg); border-color: var(--correct-border); color: #006400; }
+        .map-dot.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: #8B0000; }
+
+        .option-btn {
+            width: 100%; display: flex; align-items: center; padding: 16px; margin-bottom: 12px;
+            background: #fff; border: 2px solid var(--border-color); border-radius: 12px;
+            cursor: pointer; box-shadow: 4px 4px 0px var(--border-color); transition: 0.1s;
+            text-align: left; font-size: 0.95rem; color: var(--text-color);
+        }
+        .option-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--border-color); }
+        
+        .opt-circle {
+            width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border-color);
+            display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem;
+            margin-right: 15px; flex-shrink: 0; background: #f1f5f9;
+        }
+
+        .option-btn.correct { background: var(--correct-bg); border-color: var(--correct-border); }
+        .option-btn.correct .opt-circle { background: var(--correct-border); color: #fff; border-color: #004d00; }
+        
+        .option-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.7; }
+
+        .feedback-box {
+            background: #F8FAFC; border: 2px solid var(--theme-royal); border-radius: 12px;
+            padding: 20px; margin-top: 20px; animation: fadeIn 0.3s; display: none;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        /* --- FOOTER --- */
+        .quiz-footer {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: #fff;
+            border-top: 2px solid var(--border-color); padding: 15px 20px;
+            display: none; justify-content: space-between; align-items: center; z-index: 100;
+        }
+        .nav-btn {
+            background: #fff; border: 2px solid var(--border-color); padding: 10px 25px;
+            border-radius: 10px; font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0px var(--border-color);
+        }
+        .nav-btn.primary { background: var(--theme-royal); color: #fff; }
+
+        /* --- RESULTADO --- */
+        .result-card { text-align: center; background: #fff; border: 2px solid var(--border-color); border-radius: 20px; padding: 40px; box-shadow: 8px 8px 0px var(--border-color); }
+        .score-big { font-size: 4rem; font-weight: 900; color: var(--theme-gold); line-height: 1; margin: 15px 0; text-shadow: 2px 2px 0px #000; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .shake-effect { animation: shake 0.3s ease-in-out; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">⬅ Voltar</a>
+        <div class="header-top">
+            <div class="logo-placeholder">PROMOVER</div>
+            <h1>O Iluminismo</h1>
+            <p class="subtitle">A Crise do Antigo Regime & O Século das Luzes</p>
+        </div>
+
+        <nav class="nav-toggle">
+            <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">📘 Leitura Completa</button>
+            <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">⚔️ Mega Quiz (30)</button>
+        </nav>
+
+        <div id="viewExplanation" class="section-view" style="display: block;">
+            
+            <div class="card-content">
+                <div class="card-title">1. O Antigo Regime (A Escuridão)</div>
+                <div class="text-block">
+                    Antes das "luzes", a Europa vivia sob o <strong>Antigo Regime</strong> (Séculos XVI ao XVIII). Imagine uma sociedade rígida, onde você não podia mudar de vida e o Rei mandava em tudo.
+                </div>
+
+                <ul class="concept-list">
+                    <li class="concept-item">
+                        <span class="concept-title">👑 Absolutismo Monárquico</span>
+                        O Rei tinha poder total. Ele fazia as leis, aplicava a justiça e cobrava impostos. A justificativa era o <strong>Direito Divino</strong>: Deus escolheu o Rei, então desobedecê-lo era pecado.
+                    </li>
+                    <li class="concept-item">
+                        <span class="concept-title">💰 Mercantilismo</span>
+                        O Estado (Rei) controlava a economia. O objetivo era acumular ouro e prata e manter a balança comercial favorável (vender mais do que comprar). Havia pouca liberdade para negócios.
+                    </li>
+                </ul>
+
+                <div class="visual-box">
+                    <svg width="250" height="180" viewBox="0 0 250 180">
+                        <polygon points="125,10 160,60 90,60" fill="#FBBF24" stroke="#000" stroke-width="2"/>
+                        <text x="125" y="45" text-anchor="middle" font-size="10" font-weight="bold">1º CLERO</text>
+                        <text x="125" y="55" text-anchor="middle" font-size="8" font-weight="bold">(Rezam - 1%)</text>
+                        
+                        <polygon points="90,60 160,60 190,110 60,110" fill="#EF4444" stroke="#000" stroke-width="2"/>
+                        <text x="125" y="90" text-anchor="middle" font-size="10" font-weight="bold" fill="white">2º NOBREZA</text>
+                        <text x="125" y="100" text-anchor="middle" font-size="8" fill="white">(Guerreiam - 2%)</text>
+                        
+                        <polygon points="60,110 190,110 220,170 30,170" fill="#1E293B" stroke="#000" stroke-width="2"/>
+                        <text x="125" y="140" text-anchor="middle" font-size="10" font-weight="bold" fill="white">3º ESTADO</text>
+                        <text x="125" y="152" text-anchor="middle" font-size="8" fill="white">Burguesia, Camponeses, Sans-culottes</text>
+                        <text x="125" y="162" text-anchor="middle" font-size="8" fill="#FBBF24">(Trabalham e Pagam TUDO - 97%)</text>
+                    </svg>
+                    <div class="visual-caption">A Sociedade Estamental: Nascimento definia sua posição. Quase impossível subir de vida.</div>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">2. Por que o sistema quebrou?</div>
+                <div class="text-block">
+                    A sociedade era um barril de pólvora. O <strong>3º Estado</strong> sustentava o luxo do Rei, do Clero e da Nobreza, que não pagavam impostos.
+                </div>
+                <div class="text-block">
+                    Além disso, a <strong>Burguesia</strong> (comerciantes ricos do 3º estado) tinha dinheiro, mas não tinha poder político. Eles queriam liberdade para negociar e participar das decisões. A fome e os gastos excessivos da corte geraram revolta.
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">3. O Iluminismo (A Luz)</div>
+                <div class="text-block">
+                    No século XVIII, pensadores começaram a defender que a humanidade deveria sair das "trevas" (ignorância, superstição, tirania) usando a <strong>LUZ DA RAZÃO</strong>.
+                </div>
+                <div class="visual-box" style="background:#FFF7ED;">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="25" fill="#FBBF24" stroke="#000" stroke-width="2"/>
+                        <path d="M50,20 L50,5 M50,80 L50,95 M20,50 L5,50 M80,50 L95,50 M29,29 L15,15 M71,29 L85,15 M29,71 L15,85 M71,71 L85,85" stroke="#000" stroke-width="2"/>
+                        <text x="50" y="57" font-size="30" text-anchor="middle">🧠</text>
+                    </svg>
+                    <div class="visual-caption">A Razão e a Ciência acima da Fé Cega.</div>
+                </div>
+                <ul class="concept-list">
+                    <li class="concept-item"><strong>Racionalismo:</strong> A razão é a única guia para a verdade.</li>
+                    <li class="concept-item"><strong>Liberdade:</strong> De expressão, de comércio e religiosa.</li>
+                    <li class="concept-item"><strong>Igualdade Jurídica:</strong> A lei deve ser igual para todos (fim dos privilégios de nascimento).</li>
+                </ul>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">4. Os Filósofos das Luzes</div>
+                
+                <div class="text-block"><strong>John Locke (O Pai do Liberalismo):</strong> Dizia que todo homem tem Direitos Naturais: Vida, Liberdade e Propriedade. Se o governo não protege isso, o povo pode derrubá-lo.</div>
+
+                <div class="text-block"><strong>Montesquieu (A Divisão):</strong> "Só o poder freia o poder". Criou a separação em 3 poderes para evitar tiranos.</div>
+                <div class="visual-box">
+                    <svg width="200" height="100" viewBox="0 0 200 100">
+                        <g transform="translate(10,20)">
+                            <rect x="0" y="0" width="50" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+                            <text x="25" y="25" font-size="8" text-anchor="middle" font-weight="bold">LEGISLATIVO</text>
+                            <text x="25" y="55" font-size="7" text-anchor="middle">Cria Leis</text>
+                        </g>
+                        <g transform="translate(75,20)">
+                            <rect x="0" y="0" width="50" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+                            <text x="25" y="25" font-size="8" text-anchor="middle" font-weight="bold">EXECUTIVO</text>
+                            <text x="25" y="55" font-size="7" text-anchor="middle">Aplica Leis</text>
+                        </g>
+                        <g transform="translate(140,20)">
+                            <rect x="0" y="0" width="50" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+                            <text x="25" y="25" font-size="8" text-anchor="middle" font-weight="bold">JUDICIÁRIO</text>
+                            <text x="25" y="55" font-size="7" text-anchor="middle">Julga</text>
+                        </g>
+                        <path d="M60,40 L75,40 M125,40 L140,40" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+                    </svg>
+                    <div class="visual-caption">Equilíbrio dos Poderes: Ninguém manda sozinho.</div>
+                </div>
+
+                <div class="text-block"><strong>Voltaire (A Voz):</strong> O maior crítico da Igreja e da intolerância. Defensor absoluto da liberdade de expressão.</div>
+
+                <div class="text-block"><strong>Rousseau (O Democrata):</strong> O mais radical. Dizia que "o homem nasce bom, a sociedade o corrompe". Defendia o <strong>Contrato Social</strong> (governo obedece a vontade geral) e criticava a propriedade privada.</div>
+                
+                <div class="text-block"><strong>Adam Smith (Economia):</strong> Defendia o <strong>Liberalismo Econômico</strong>. O Estado NÃO deve mexer na economia. O mercado se regula sozinho pela "Mão Invisível" (Lei da Oferta e Procura).</div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">5. Enciclopédia & Reis Espertos</div>
+                <div class="text-block">
+                    <strong>A Enciclopédia:</strong> Diderot e D'Alembert reuniram todo o conhecimento humano em 35 volumes para democratizar o saber e tirar o povo da ignorância. Foi proibida pela Igreja!
+                </div>
+                <div class="text-block">
+                    <strong>Despotismo Esclarecido:</strong> Alguns reis absolutistas, com medo de perder a cabeça (literalmente), adotaram ideias iluministas. Eles modernizaram a administração, incentivaram escolas e agricultura, mas <strong>NÃO</strong> abriram mão do poder absoluto. Exemplos: Catarina II (Rússia), Frederico II (Prússia), Marquês de Pombal (Portugal/Brasil).
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">6. O Mundo Hoje</div>
+                <div class="text-block">
+                    O Iluminismo fundou o mundo ocidental moderno. Nossas Constituições, a Democracia, os Direitos Humanos, a escola pública e a valorização da ciência vêm diretamente desse movimento.
+                </div>
+            </div>
+
+            <button class="nav-btn primary" onclick="setMode('practice')" style="width:100%; font-size:1.1rem; padding:20px;">
+                Tudo lido? Vamos para o Mega Quiz! ➜
+            </button>
+        </div>
+
+        <div id="viewPractice" class="section-view">
+            <h2 style="text-align:center; color:var(--theme-royal); margin-bottom:10px;">Desafio: 30 Questões</h2>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            
+            <div class="question-map" id="qMap"></div>
+            <div id="quizContainer"></div>
+        </div>
+
+        <div id="viewResult" class="section-view">
+            <div class="result-card">
+                <h2>Seu Desempenho</h2>
+                <div id="stars" style="font-size:3rem; margin:15px 0;">⭐⭐⭐</div>
+                <div class="score-big" id="finalScore">0%</div>
+                <p id="finalMsg">Mensagem...</p>
+                <div style="margin-top:30px; display:flex; gap:10px; flex-direction:column;">
+                    <button class="nav-btn primary" onclick="resetQuiz()">🔄 Refazer Quiz</button>
+                    <button class="nav-btn" onclick="setMode('explanation')">📘 Voltar ao Texto</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="quiz-footer" id="quizFooter">
+        <button class="nav-btn" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+        <span style="font-weight:700; color:#999;" id="qCount">1/30</span>
+        <button class="nav-btn primary" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+    </footer>
+
+    <script>
+        // --- BANCO DE 30 QUESTÕES ---
+        const questions = [
+            // BLOCA 1: ANTIGO REGIME (1-5)
+            { id: 1, text: "O que caracterizava politicamente o Antigo Regime?", options: ["Democracia", "Absolutismo Monárquico", "Anarquismo", "República"], correct: 1, explanation: "O Rei concentrava todos os poderes em suas mãos." },
+            { id: 2, text: "Qual teoria justificava o poder absoluto dos reis?", options: ["Teoria da Evolução", "Direito Divino dos Reis", "Contrato Social", "Lei da Gravidade"], correct: 1, explanation: "Acreditava-se que Deus escolhia o rei, logo, rebelar-se era pecado." },
+            { id: 3, text: "Na sociedade estamental, o que definia sua posição social?", options: ["O Dinheiro", "O Mérito", "O Nascimento", "A Sorte"], correct: 2, explanation: "Se nascesse nobre, morria nobre. Se nascesse camponês, morria camponês." },
+            { id: 4, text: "Quem compunha o Primeiro Estado?", options: ["Nobreza", "Burguesia", "Clero", "Camponeses"], correct: 2, explanation: "O 1º Estado era o Clero (Igreja)." },
+            { id: 5, text: "Qual grupo pagava a maioria dos impostos e sustentava o reino?", options: ["1º Estado", "2º Estado", "3º Estado", "O Rei"], correct: 2, explanation: "O 3º Estado (Povo e Burguesia) arcava com quase toda a carga tributária." },
+            
+            // BLOCO 2: ECONOMIA E CRISE (6-10)
+            { id: 6, text: "Qual era o sistema econômico do Antigo Regime?", options: ["Capitalismo Industrial", "Mercantilismo", "Socialismo", "Feudalismo puro"], correct: 1, explanation: "O Estado controlava a economia visando acumular metais preciosos." },
+            { id: 7, text: "O que significa 'Balança Comercial Favorável'?", options: ["Importar mais que exportar", "Exportar mais que importar", "Trocar tudo de graça", "Pesar ouro em balanças"], correct: 1, explanation: "Vender mais produtos para fora do que comprar, para lucrar." },
+            { id: 8, text: "Por que a Burguesia estava insatisfeita?", options: ["Tinham muito poder político", "Eram pobres demais", "Tinham dinheiro, mas sem poder político", "Queriam ser padres"], correct: 2, explanation: "Eles sustentavam a economia mas não participavam das decisões." },
+            { id: 9, text: "Qual fator NÃO contribuiu para a crise do Antigo Regime?", options: ["Gastos excessivos da corte", "Fome e más colheitas", "Apoio total do povo ao Rei", "Guerra e dívidas"], correct: 2, explanation: "O povo NÃO apoiava mais o Rei devido à fome e impostos." },
+            { id: 10, text: "O que são 'sans-culottes'?", options: ["Nobres sem calças", "Trabalhadores urbanos pobres", "Padres ricos", "Soldados do rei"], correct: 1, explanation: "Eram os trabalhadores pobres das cidades (usavam calças compridas, não os calções da nobreza)." },
+
+            // BLOCO 3: ILUMINISMO CONCEITOS (11-15)
+            { id: 11, text: "Qual o principal valor defendido pelos Iluministas?", options: ["Fé Cega", "Tradição", "Razão (Luz)", "Violência"], correct: 2, explanation: "A Razão era a luz para guiar a humanidade contra as trevas da ignorância." },
+            { id: 12, text: "A frase 'Século das Luzes' refere-se a qual século?", options: ["XV", "XVI", "XVIII", "XX"], correct: 2, explanation: "Século XVIII (anos 1700), o auge do movimento." },
+            { id: 13, text: "O que é anticlericalismo?", options: ["Ódio a luzes", "Crítica ao poder excessivo da Igreja", "Apoio ao Papa", "Estudo de clérigos"], correct: 1, explanation: "Os iluministas criticavam a Igreja por impor dogmas e impedir o pensamento livre." },
+            { id: 14, text: "Para os iluministas, de onde vem a soberania (o poder)?", options: ["De Deus", "Do Rei", "Do Povo", "Do Exército"], correct: 2, explanation: "O poder emana do povo, não de uma vontade divina." },
+            { id: 15, text: "O que significa Igualdade Jurídica?", options: ["Todos ganham o mesmo salário", "A lei é a mesma para todos", "Todos têm a mesma altura", "Ninguém pode ser preso"], correct: 1, explanation: "Fim dos privilégios onde nobres tinham leis especiais." },
+
+            // BLOCO 4: PENSADORES (16-22)
+            { id: 16, text: "John Locke defendia os Direitos Naturais. Quais são?", options: ["Vida, Liberdade, Propriedade", "Guerra, Morte, Fome", "Trabalho, Salário, Férias", "Rezar, Obedecer, Pagar"], correct: 0, explanation: "Direitos que todo ser humano tem ao nascer." },
+            { id: 17, text: "Quem criou a teoria da Divisão dos Três Poderes?", options: ["Voltaire", "Rousseau", "Montesquieu", "Diderot"], correct: 2, explanation: "Montesquieu, em 'O Espírito das Leis'." },
+            { id: 18, text: "Qual a função do Poder Legislativo?", options: ["Julgar leis", "Executar leis", "Criar leis", "Prender pessoas"], correct: 2, explanation: "Elaborar as leis que regem o país." },
+            { id: 19, text: "Voltaire é famoso por defender a:", options: ["Escravidão", "Censura", "Liberdade de Expressão", "Monarquia absoluta"], correct: 2, explanation: "Defendia o direito de falar, mesmo discordando do conteúdo." },
+            { id: 20, text: "Quem disse: 'O homem nasce bom, a sociedade o corrompe'?", options: ["Hobbes", "Rousseau", "Locke", "Smith"], correct: 1, explanation: "Jean-Jacques Rousseau, o mais radical e democrático." },
+            { id: 21, text: "O que é o 'Contrato Social'?", options: ["Acordo entre Rei e Igreja", "Pacto entre sociedade e governo", "Contrato de trabalho", "Tratado de paz"], correct: 1, explanation: "A sociedade aceita ser governada, desde que o governo trabalhe para o bem comum." },
+            { id: 22, text: "Adam Smith defendia que o Estado na economia deveria:", options: ["Controlar tudo", "Não interferir (Laissez-faire)", "Cobrar mais impostos", "Confiscar terras"], correct: 1, explanation: "Liberalismo Econômico: o mercado se regula sozinho." },
+
+            // BLOCO 5: DESPOTISMO E ENCICLOPÉDIA (23-26)
+            { id: 23, text: "Qual o objetivo da Enciclopédia?", options: ["Divertir o rei", "Reunir todo o conhecimento humano", "Escrever a Bíblia", "Ensinar guerra"], correct: 1, explanation: "Democratizar o saber racional. Foi organizada por Diderot e D'Alembert." },
+            { id: 24, text: "O que eram os Déspotas Esclarecidos?", options: ["Reis que viraram filósofos", "Reis absolutistas que modernizaram o reino", "Revolucionários", "Presidentes eleitos"], correct: 1, explanation: "Usaram ideias iluministas para melhorar a administração sem perder o poder." },
+            { id: 25, text: "Qual destes foi um Déspota Esclarecido?", options: ["Luís XIV", "Catarina II da Rússia", "Napoleão", "Dom Pedro I"], correct: 1, explanation: "Catarina, a Grande, modernizou a Rússia inspirada nos filósofos." },
+            { id: 26, text: "O Marquês de Pombal (Portugal) fez reformas iluministas. O que ele fez no Brasil?", options: ["Libertou os escravos", "Expulsou os Jesuítas e reformou o ensino", "Declarou a independência", "Criou o SUS"], correct: 1, explanation: "Tirou o monopólio da educação da Igreja." },
+
+            // BLOCO 6: LEGADO (27-30)
+            { id: 27, text: "Qual revolução foi diretamente influenciada pelo Iluminismo?", options: ["Revolução Russa", "Revolução Francesa", "Revolução Industrial", "Guerra Fria"], correct: 1, explanation: "A Revolução Francesa (1789) aplicou as ideias de Liberdade, Igualdade e Fraternidade." },
+            { id: 28, text: "A educação pública e laica (sem religião) é uma ideia:", options: ["Medieval", "Iluminista", "Comunista", "Fascista"], correct: 1, explanation: "A educação como luz contra a ignorância." },
+            { id: 29, text: "O Liberalismo Político defende:", options: ["Fim da propriedade privada", "Constituições e direitos individuais", "Poder total ao Estado", "Volta da Nobreza"], correct: 1, explanation: "Limitar o poder do governo através de leis." },
+            { id: 30, text: "Hoje, vivemos em um mundo influenciado pelo Iluminismo?", options: ["Não, esquecemos tudo", "Sim, em nossas leis e ciência", "Só na Europa", "Apenas na economia"], correct: 1, explanation: "A ciência, a democracia e os direitos humanos são a base do mundo ocidental atual." }
+        ];
+
+        // --- MOTOR DO SISTEMA ---
+        let currentQ = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function setMode(mode) {
+            document.querySelectorAll('.section-view').forEach(el => el.style.display = 'none');
+            document.getElementById('quizFooter').style.display = 'none';
+            document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+
+            if (mode === 'explanation') {
+                document.getElementById('viewExplanation').style.display = 'block';
+                document.getElementById('btnExp').classList.add('active');
+            } else if (mode === 'practice') {
+                document.getElementById('viewPractice').style.display = 'block';
+                document.getElementById('quizFooter').style.display = 'flex';
+                document.getElementById('btnPrac').classList.add('active');
+                renderMap();
+                renderQuestion();
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function renderMap() {
+            const map = document.getElementById('qMap');
+            map.innerHTML = questions.map((q, i) => {
+                let status = '';
+                if (userAnswers[i] !== null) status = userAnswers[i] === q.correct ? 'correct' : 'wrong';
+                let active = i === currentQ ? 'active' : '';
+                return `<div class="map-dot ${status} ${active}" onclick="goTo(${i})">${i+1}</div>`;
+            }).join('');
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQ];
+            const container = document.getElementById('quizContainer');
+            const letters = ['A', 'B', 'C', 'D'];
+            const ans = userAnswers[currentQ];
+            const answered = ans !== null;
+
+            // Barra de Progresso
+            const pct = ((currentQ + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('qCount').textContent = `${currentQ + 1}/${questions.length}`;
+
+            let visualHtml = q.visual ? `<div class="visual-box">${q.visual}</div>` : '';
+
+            let optionsHtml = q.options.map((opt, i) => {
+                let status = '';
+                if (answered) {
+                    if (i === q.correct) status = 'correct';
+                    else if (i === ans) status = 'wrong';
+                    else status = 'disabled'; // Desativa os outros
+                }
+                let disabledAttr = answered ? 'disabled' : '';
+
+                return `
+                <button class="option-btn ${status}" onclick="handleAnswer(${i})" ${disabledAttr}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div style="flex:1">${opt}</div>
+                </button>`;
+            }).join('');
+
+            let feedbackHtml = '';
+            if (answered) {
+                let isCorrect = ans === q.correct;
+                let title = isCorrect ? '✅ Resposta Correta!' : '❌ Ops, correção:';
+                let color = isCorrect ? 'var(--theme-royal)' : 'var(--wrong-border)';
+                
+                feedbackHtml = `
+                <div class="feedback-box" style="display:block; border-color:${color}">
+                    <div style="font-weight:800; color:${color}; margin-bottom:5px;">${title}</div>
+                    <div style="font-size:0.95rem; line-height:1.5;">${q.explanation}</div>
+                </div>`;
+            }
+
+            container.innerHTML = `
+                <div class="card-content" style="border-left:none;">
+                    <h3 style="margin-bottom:15px; color:var(--text-color);">Questão ${currentQ+1}</h3>
+                    <p style="font-weight:600; font-size:1.1rem; margin-bottom:20px;">${q.text}</p>
+                    ${visualHtml}
+                    <div>${optionsHtml}</div>
+                    ${feedbackHtml}
+                </div>
+            `;
+            
+            // Botões Footer
+            document.getElementById('btnPrev').disabled = currentQ === 0;
+            const btnNext = document.getElementById('btnNext');
+            
+            if (currentQ === questions.length - 1) {
+                btnNext.innerText = "Finalizar 🏆";
+                btnNext.onclick = finishQuiz;
+            } else {
+                btnNext.innerText = "Próxima ➜";
+                btnNext.onclick = () => changeQuestion(1);
+            }
+        }
+
+        function handleAnswer(idx) {
+            if (userAnswers[currentQ] !== null) return;
+            userAnswers[currentQ] = idx;
+            
+            if (idx === questions[currentQ].correct) {
+                confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+            } else {
+                document.body.classList.add('shake-effect');
+                setTimeout(() => document.body.classList.remove('shake-effect'), 500);
+            }
+            renderQuestion();
+            renderMap();
+        }
+
+        function goTo(i) { currentQ = i; renderQuestion(); renderMap(); }
+        function changeQuestion(d) {
+            let next = currentQ + d;
+            if (next >= 0 && next < questions.length) goTo(next);
+        }
+
+        function finishQuiz() {
+            const correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+            const score = Math.round((correct / questions.length) * 100);
+            
+            document.getElementById('viewPractice').style.display = 'none';
+            document.getElementById('quizFooter').style.display = 'none';
+            document.getElementById('viewResult').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = score + "%";
+            
+            let msg = "";
+            let stars = "";
+            if (score === 100) { stars="⭐⭐⭐⭐⭐"; msg="IMPECÁVEL! Você é um iluminista nato!"; }
+            else if (score >= 80) { stars="⭐⭐⭐⭐"; msg="Excelente! Dominou o conteúdo."; }
+            else if (score >= 60) { stars="⭐⭐⭐"; msg="Bom trabalho, mas revise os erros."; }
+            else { stars="⭐"; msg="Vamos ler de novo? A repetição leva à perfeição."; }
+            
+            document.getElementById('stars').textContent = stars;
+            document.getElementById('finalMsg').textContent = msg;
+
+            if (score >= 70) confetti({ particleCount: 200, spread: 100 });
+        }
+
+        function resetQuiz() {
+            userAnswers.fill(null);
+            currentQ = 0;
+            document.getElementById('viewResult').style.display = 'none';
+            setMode('explanation');
+        }
+
+        // Init
+        setMode('explanation');
+    </script>
+</body>
+</html>
