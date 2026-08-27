@@ -6,70 +6,784 @@
 <title>Matemática 8º Ano - Geometria Plana - Promover</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<!-- STREAMING_CHUNK:Carregando bibliotecas e fontes... -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
 <style>
-:root{--bg:#f8fafc;--ink:#0f172a;--border:#3730a3;--white:#fff;--light:#e0e7ff;--dark:#4338ca;--accent:#f59e0b;--ok:#059669;--okbg:#d1fae5;--bad:#be123c;--badbg:#ffe4e6}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Poppins,sans-serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--light) 1px,transparent 1px),linear-gradient(90deg,var(--light) 1px,transparent 1px);background-size:20px 20px;min-height:100vh;padding:20px 20px 100px;display:flex;justify-content:center}.container{width:100%;max-width:600px;display:flex;flex-direction:column;gap:20px}.top{display:flex;align-items:center;justify-content:space-between}.back{color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:8px}.back:hover{background:var(--light)}header{text-align:center}.logo{display:inline-block;background:var(--dark);color:#fff;border:3px solid var(--border);padding:8px 20px;border-radius:12px;box-shadow:4px 4px var(--accent);font-weight:900;letter-spacing:0;margin-bottom:15px}.logo span{display:inline-block;animation:pulse 1s infinite}.title{font-size:1.8rem;font-weight:900;text-transform:uppercase}.subtitle{color:var(--dark);font-weight:600}.toggle{background:#fff;border:2px solid var(--border);border-radius:50px;padding:4px;display:flex;box-shadow:3px 3px var(--border)}.toggle button{flex:1;border:0;background:none;border-radius:40px;padding:12px 4px;font:700 1rem Poppins;color:var(--dark);cursor:pointer}.toggle .active{background:var(--dark);color:#fff}.view{display:none;flex-direction:column;gap:20px}.view.active{display:flex}.search{position:relative}.search input{width:100%;padding:15px 20px 15px 50px;border:2px solid var(--border);border-radius:50px;background:#fff;box-shadow:4px 4px var(--border);font:600 1rem Poppins;outline:0}.search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%)}.group{display:flex;flex-direction:column;gap:12px}.badge{align-self:flex-start;padding:8px 16px;background:var(--dark);color:#fff;font-size:.9rem;font-weight:700;border:2px solid var(--border);border-radius:8px;box-shadow:3px 3px #0003}.box,.question,.intro,.result{background:#fff;border:2px solid var(--border);border-radius:16px;box-shadow:4px 4px var(--border);padding:20px;line-height:1.6}.box{position:relative;overflow:hidden}.box:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--accent);border-right:2px solid var(--border)}h2,h3{color:var(--dark);font-weight:900}.box h3{border-bottom:2px solid var(--light);padding-bottom:5px;margin-bottom:10px}.box p,.box ul{margin:10px 0}.box ul{padding-left:22px}.visual{margin:15px 0;padding:15px;background:var(--bg);border:2px dashed var(--light);border-radius:12px;text-align:center}.visual svg{max-width:100%;height:auto}.highlight{background:var(--light);border-left:4px solid var(--accent);padding:15px;border-radius:6px}.action,.nav{background:var(--dark);color:#fff;border:3px solid var(--border);border-radius:12px;box-shadow:4px 4px var(--accent);font:900 1rem Poppins;text-transform:uppercase;cursor:pointer;padding:16px}.map{display:flex;gap:8px;overflow-x:auto;padding:10px 5px}.dot{min-width:35px;height:35px;display:grid;place-items:center;background:#fff;color:var(--dark);border:2px solid var(--border);border-radius:8px;font-weight:800;cursor:pointer}.dot.active{background:var(--dark);color:#fff;box-shadow:2px 2px var(--accent)}.dot.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.dot.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}.level{display:inline-block;padding:4px 12px;border:2px solid var(--border);border-radius:20px;font-size:.75rem;font-weight:800;text-transform:uppercase}.easy{background:#d1fae5;color:#065f46}.medium{background:#fef08a;color:#713f12}.hard{background:#fecaca;color:#7f1d1d}.question h2{font-size:1.15rem;color:var(--ink);margin:8px 0 20px}.option{width:100%;display:flex;align-items:center;gap:15px;text-align:left;padding:14px;margin-bottom:12px;background:#fff;border:2px solid var(--border);border-radius:12px;box-shadow:3px 3px #0002;font:600 .95rem Poppins;cursor:pointer}.option:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px var(--accent)}.circle{width:32px;height:32px;min-width:32px;display:grid;place-items:center;border:2px solid var(--border);border-radius:50%;background:var(--light);font-weight:900}.option.correct{background:var(--okbg);border-color:var(--ok)}.option.wrong{background:var(--badbg);border-color:var(--bad)}.feedback{margin-top:18px;padding:16px;border:2px dashed var(--dark);border-radius:12px;background:#fafafa}.feedback strong{color:var(--dark)}.footer{position:fixed;bottom:0;left:0;right:0;display:none;justify-content:space-between;gap:12px;padding:15px 20px;background:var(--bg);border-top:3px solid var(--border);z-index:2}.footer button{padding:11px 18px;border-radius:8px;border:2px solid var(--border);font:800 .9rem Poppins;cursor:pointer}.prev{background:#fff}.next{background:var(--dark);color:#fff}.result{text-align:center}.stars{font-size:3rem;margin:10px}.percent{font-size:4rem;color:var(--dark);font-weight:900;text-shadow:3px 3px var(--accent)}.review{text-align:left;margin-top:20px}.review-item{padding:12px;margin-top:10px;border:2px dashed var(--dark);border-radius:8px}.hidden{display:none}@keyframes pulse{50%{transform:scale(1.15);color:var(--accent)}}@media(max-width:480px){body{padding:12px 12px 90px}.title{font-size:1.45rem}.top{align-items:flex-start}.toggle button{font-size:.82rem}.box,.question,.intro,.result{padding:16px}.footer{padding:12px}.footer button{font-size:.78rem}}
+/* STREAMING_CHUNK:Definindo variáveis de estilo... */
+:root {
+    /* Paleta Matemática (Índigo e Âmbar) */
+    --bg-color: #F8FAFC; 
+    --text-color: #0F172A;
+    --border-color: #3730A3; /* Índigo Escuro */
+    --white: #FFFFFF;
+    --theme-light: #E0E7FF; /* Índigo Claro */
+    --theme-medium: #6366F1; /* Índigo Vibrante */
+    --theme-dark: #4338CA; /* Índigo Principal */
+    --theme-contrast: #F59E0B; /* Âmbar (Destaque) */
+    --theme-accent: #4F46E5;
+    --theme-text-active: #FFFFFF;
+
+    /* Cores de Feedback */
+    --correct-bg: #D1FAE5;
+    --correct-border: #059669;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #BE123C;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    background-color: var(--bg-color); 
+    color: var(--text-color);
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    min-height: 100vh; 
+    padding: 20px; 
+    padding-bottom: 100px;
+    background-image: linear-gradient(var(--theme-light) 1px, transparent 1px), linear-gradient(90deg, var(--theme-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* STREAMING_CHUNK:Configurando animações... */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+
+@keyframes fadeIn { from {opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from {transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; }}
+
+.pulse-effect { animation: pulse 1s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); color: var(--theme-contrast); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+
+/* STREAMING_CHUNK:Estilizando cabeçalho e layout base... */
+.logo-header { width: 100%; max-width: 600px; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px 0; }
+.css-logo { font-size: 1.6rem; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -1px; border: 3px solid var(--border-color); padding: 8px 20px; border-radius: 12px; background: var(--theme-dark); box-shadow: 4px 4px 0px var(--theme-contrast); text-align: center; margin-bottom: 15px; }
+h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); text-align: center; }
+.subtitle { font-size: 0.95rem; color: var(--theme-dark); font-weight: 600; text-align: center; }
+.container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+
+.toggle-container { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 50px; padding: 4px; display: flex; margin-bottom: 10px; box-shadow: 3px 3px 0px var(--border-color); }
+.toggle-btn { flex: 1; border: none; background: none; padding: 12px 0; border-radius: 40px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--theme-dark); cursor: pointer; transition: all 0.3s ease; }
+.toggle-btn.active { background-color: var(--theme-dark); color: var(--theme-text-active); box-shadow: 0px 2px 5px rgba(0,0,0,0.2); }
+.view-section { display: none; animation: fadeIn 0.4s ease; flex-direction: column; gap: 20px; }
+
+.search-container {position: relative; width: 100%; }
+.search-input { width: 100%; padding: 15px 20px 15px 50px; border: 2px solid var(--border-color); border-radius: 50px; background-color: var(--white); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-color); box-shadow: 4px 4px 0px var(--border-color); outline: none; transition: all 0.2s ease; }
+.search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.search-icon {position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; opacity: 0.7; }
+#no-results { text-align: center; color: var(--theme-dark); font-weight: 600; display: none; }
+
+/* STREAMING_CHUNK:Formatando boxes de teoria e botões... */
+.content-group { display: flex; flex-direction: column; gap: 12px; }
+.section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
+.theory-box h3 {font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
+
+.svg-wrapper { display: flex; justify-content: center; margin: 10px 0; padding: 15px; background: var(--bg-color); border: 2px dashed var(--theme-light); border-radius: 12px; }
+.svg-wrapper svg { max-width: 100%; height: auto; }
+
+.visual-area { background: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 8px; padding: 15px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; font-weight: bold; font-size: 1.1rem; color: var(--theme-contrast); text-align: center; }
+.highlight-box { background-color: var(--theme-light); border-left: 4px solid var(--theme-contrast); padding: 15px; border-radius: 6px; font-size: 0.9rem; color: var(--text-color); }
+.highlight-box.warning { background-color: #FEF2F2; border-left-color: #BE123C; color: #881337; }
+
+.difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+.dif-facil {background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+
+/* STREAMING_CHUNK:Estilizando o quiz e as opções... */
+.question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.question-map::-webkit-scrollbar { display: none; }
+.map-dot {min-width: 35px; height: 35px; border: 2px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--theme-dark); background: white; cursor: pointer; transition: all 0.2s; }
+.map-dot.active { background-color: var(--theme-dark); color: white; box-shadow: 2px 2px 0px var(--theme-contrast); transform: scale(1.1); }
+.map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
+.map-dot.answered-wrong {background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
+
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
+.option-btn.correct {background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
+.option-btn.correct .opt-circle {background-color: var(--correct-border); color: white; border-color: var(--correct-border); }
+.option-btn.wrong {background-color: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.9; box-shadow: none; }
+.option-btn.wrong .opt-circle {background-color: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+.option-btn.disabled {pointer-events: none; opacity: 0.7; }
+
+/* STREAMING_CHUNK:Finalizando CSS do relatório... */
+.feedback-box { display: block; margin-top: 20px; background-color: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 12px; padding: 20px; animation: slideUp 0.3s ease-out; }
+.feedback-title { font-weight: 900; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 10px; display: flex; align-items:center; gap:8px; color: var(--theme-dark); }
+.feedback-item { margin-bottom: 8px; font-size: 0.85rem; padding-left: 10px; border-left: 3px solid #CBD5E1; line-height: 1.5; color: #0F172A; }
+.feedback-item.correct-opt {border-left-color: var(--correct-border); font-weight: 700; color: var(--correct-border); background: var(--correct-bg); padding: 10px; border-radius: 0 6px 6px 0; }
+.feedback-item.wrong-opt { border-left-color: var(--wrong-border); color: #7F1D1D; }
+
+.result-card {background: white; border: 3px solid var(--border-color); border-radius: 20px; padding: 30px; box-shadow: 6px 6px 0px var(--border-color); margin-bottom: 30px; text-align: center; }
+.stars-container { font-size: 3.5rem; margin: 10px 0; letter-spacing: 5px; }
+.percentage-big {font-size: 4.5rem; font-weight: 900; color: var(--theme-dark); line-height: 1; margin: 10px 0; text-shadow: 3px 3px 0px var(--theme-contrast); }
+.btn-action { width: 100%; padding: 18px; background-color: var(--theme-dark); color: white; border: 3px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 4px 4px 0px var(--theme-contrast); transition: all 0.1s; text-transform: uppercase; margin-top: 20px; }
+.btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); }
+.quiz-footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--bg-color); border-top: 3px solid var(--border-color); padding: 15px 20px; display: none; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
+.btn-next { background-color: var(--theme-dark); color: white; }
+.btn-prev { background-color: white; color: var(--text-color); }
 </style>
 </head>
 <body>
+
+<!-- STREAMING_CHUNK:Estruturando HTML principal e cabeçalho... -->
 <div class="container">
-<nav class="top"><a class="back" href="8ano-matematica.html">⬅ Voltar para Matemática</a></nav>
-<header><div class="logo"><span>📐</span> PROMOVER</div><div class="title">Matemática / 8º Ano</div><p class="subtitle">Geometria: Triângulos, Quadriláteros e Áreas</p></header>
-<div class="toggle"><button id="theoryBtn" class="active" onclick="setMode('theory')">Fórmulas e Teoria</button><button id="practiceBtn" onclick="setMode('practice')">Simulado Ilustrado (30)</button></div>
-<section id="theory" class="view active">
-<div class="search"><span class="search-icon">🔍</span><input id="search" aria-label="Pesquisar conteúdo" placeholder="Pesquisar fórmula ou conceito..."></div><p id="empty" class="hidden" style="text-align:center;color:var(--dark);font-weight:600">Termo não encontrado.</p>
-<div class="group"><span class="badge">1. Ângulos Internos</span><article class="box"><h3>Soma dos Ângulos</h3><p>Existe uma regra fixa para a soma dos ângulos internos de polígonos fechados:</p><div class="visual"><svg viewBox="0 0 300 120" width="100%" height="120"><polygon points="50,20 10,100 90,100" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/><text x="20" y="115" font-size="12" fill="#3730a3">Triângulo = 180º</text><polygon points="150,20 250,20 270,100 130,100" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/><text x="155" y="115" font-size="12" fill="#3730a3">Quadrilátero = 360º</text></svg></div><div class="highlight">📐 <strong>Triângulos:</strong> a soma dos 3 ângulos internos é <strong>sempre 180º</strong>.<br><br>🔲 <strong>Quadriláteros:</strong> a soma dos 4 ângulos internos é <strong>sempre 360º</strong>.</div><p><strong>Dica:</strong> o maior lado de um triângulo fica oposto ao maior ângulo.</p></article></div>
-<div class="group"><span class="badge">2. Pontos Notáveis do Triângulo</span><article class="box"><h3>As Linhas Especiais</h3><p>As linhas traçadas no triângulo se cruzam em pontos com nomes especiais.</p><div class="visual"><svg viewBox="0 0 200 120" width="100%" height="120"><polygon points="100,10 20,100 180,100" fill="#f8fafc" stroke="#3730a3" stroke-width="2"/><line x1="100" y1="10" x2="100" y2="100" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4"/><line x1="20" y1="100" x2="140" y2="55" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4"/><circle cx="100" cy="70" r="4" fill="#be123c"/><text x="108" y="75" font-size="10" fill="#be123c">Baricentro</text></svg></div><ul><li><strong>Ortocentro:</strong> encontro das alturas.</li><li><strong>Incentro:</strong> encontro das bissetrizes.</li><li><strong>Baricentro:</strong> encontro das medianas.</li><li><strong>Circuncentro:</strong> encontro das mediatrizes.</li></ul></article></div>
-<div class="group"><span class="badge">3. Propriedades dos Quadriláteros</span><article class="box"><h3>Paralelogramos e Trapézios</h3><div class="visual"><svg viewBox="0 0 250 100" width="100%" height="100"><polygon points="40,20 180,20 150,80 10,80" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/><text x="80" y="55" font-size="12" fill="#3730a3">Opostos iguais</text></svg></div><div class="highlight"><strong>Paralelogramos:</strong> ângulos opostos são iguais e ângulos adjacentes somam 180º.</div><p><strong>Trapézios:</strong> os ângulos apoiados na mesma perna não paralela somam 180º.</p></article></div>
-<button class="action" onclick="setMode('practice')">Iniciar Simulado Ilustrado (30) →</button>
-</section>
-<section id="practice" class="view"><div class="intro"><h2>Revisão Geral Ilustrada</h2><p>30 questões de geometria com feedback imediato. Meta de aprovação: <strong>80%</strong>.</p></div><div id="map" class="map"></div><div id="quiz"></div></section>
-<section id="result" class="view"><div class="result"><h2>Relatório de Desempenho</h2><div id="stars" class="stars"></div><div id="percent" class="percent">0%</div><p id="score"></p><div id="review" class="review"></div></div><button class="action" onclick="resetQuiz()">Refazer Prova</button></section>
-</div><footer id="footer" class="footer"><button class="prev" onclick="move(-1)">Anterior</button><button id="next" class="next" onclick="move(1)">Próxima</button></footer>
+    <header class="logo-header">
+        <div class="css-logo"><span class="pulse-effect">📐</span> PROMOVER</div>
+        <h1>MATEMÁTICA / 8º ANO</h1>
+        <p class="subtitle">Geometria: Triângulos, Quadriláteros e Áreas</p>
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">Fórmulas e Teoria</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">Simulado Ilustrado (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        <div class="search-container">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" aria-label="Pesquisar conteúdo" placeholder="Pesquisar fórmula ou conceito...">
+        </div>
+        <div id="no-results"><p>Termo não encontrado.</p></div>
+
+        <!-- STREAMING_CHUNK:Montando Teoria 1 com SVG... -->
+        <div class="content-group">
+            <span class="section-badge">1. Ângulos Internos</span>
+            <div class="theory-box">
+                <h3>Soma dos Ângulos</h3>
+                <p>Existe uma regra fixa para a soma dos ângulos dentro de polígonos fechados:</p>
+                <div class="svg-wrapper">
+                    <svg viewBox="0 0 300 120" width="100%" height="120">
+                        <!-- Triângulo -->
+                        <polygon points="50,20 10,100 90,100" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+                        <path d="M 40,40 Q 50,50 60,40" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                        <path d="M 30,100 Q 30,85 15,85" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                        <path d="M 70,100 Q 70,85 85,85" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                        <text x="35" y="115" font-size="12" font-weight="bold" fill="#3730A3">Soma = 180º</text>
+                        
+                        <!-- Quadrilátero -->
+                        <polygon points="150,20 250,20 270,100 130,100" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+                        <text x="160" y="115" font-size="12" font-weight="bold" fill="#3730A3">Soma = 360º</text>
+                    </svg>
+                </div>
+                <div class="highlight-box">
+                    📐 <strong>Triângulos:</strong> A soma dos 3 ângulos internos é <strong>SEMPRE 180º</strong>.<br><br>
+                    🔲 <strong>Quadriláteros:</strong> A soma dos 4 ângulos internos é <strong>SEMPRE 360º</strong>.
+                </div>
+                <p><strong>Dica de Lados:</strong> Em qualquer triângulo, o <em>maior lado</em> fica sempre de frente (oposto) para o <em>maior ângulo</em>.</p>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK:Montando Teoria 2 com SVG... -->
+        <div class="content-group">
+            <span class="section-badge">2. Pontos Notáveis do Triângulo</span>
+            <div class="theory-box">
+                <h3>As Linhas Especiais</h3>
+                <p>Quando traçamos linhas específicas dentro do triângulo, elas se cruzam em pontos com nomes especiais.</p>
+                <div class="svg-wrapper">
+                    <svg viewBox="0 0 200 120" width="100%" height="120">
+                        <polygon points="100,10 20,100 180,100" fill="#F8FAFC" stroke="#3730A3" stroke-width="2"/>
+                        <!-- Medianas (Baricentro) -->
+                        <line x1="100" y1="10" x2="100" y2="100" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4"/>
+                        <line x1="20" y1="100" x2="140" y2="55" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4"/>
+                        <line x1="180" y1="100" x2="60" y2="55" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4"/>
+                        <circle cx="100" cy="70" r="4" fill="#BE123C"/>
+                        <text x="110" y="75" font-size="10" font-weight="bold" fill="#BE123C">Baricentro</text>
+                    </svg>
+                </div>
+                <ul>
+                    <li><strong>Ortocentro:</strong> Encontro das <strong>Alturas</strong> (linha reta de 90º).</li>
+                    <li><strong>Incentro:</strong> Encontro das <strong>Bissetrizes</strong> (corta o ângulo na metade).</li>
+                    <li><strong>Baricentro:</strong> Encontro das <strong>Medianas</strong> (vai ao meio do lado oposto).</li>
+                    <li><strong>Circuncentro:</strong> Encontro das <strong>Mediatrizes</strong>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK:Montando Teoria 3 com SVG... -->
+        <div class="content-group">
+            <span class="section-badge">3. Propriedades dos Quadriláteros</span>
+            <div class="theory-box">
+                <h3>Paralelogramos e Trapézios</h3>
+                <div class="svg-wrapper">
+                    <svg viewBox="0 0 250 100" width="100%" height="100">
+                        <polygon points="40,20 180,20 150,80 10,80" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+                        <path d="M 40,35 A 15,15 0 0,0 25,20" fill="none" stroke="#BE123C" stroke-width="2"/>
+                        <path d="M 150,65 A 15,15 0 0,0 165,80" fill="none" stroke="#BE123C" stroke-width="2"/>
+                        <text x="80" y="55" font-size="12" font-weight="bold" fill="#3730A3">Opostos Iguais</text>
+                    </svg>
+                </div>
+                <div class="highlight-box">
+                    <strong>Paralelogramos:</strong><br>
+                    1. Ângulos <em>opostos</em> (um de frente pro outro) são <strong>IGUAIS</strong>.<br>
+                    2. Ângulos <em>adjacentes</em> (vizinhos no mesmo lado) somam <strong>180º</strong>.
+                </div>
+                <p><strong>Trapézios:</strong> Os dois ângulos apoiados na mesma "perna" não-paralela somam 180º.</p>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="setMode('practice')">Iniciar Simulado Ilustrado (30 Q) →</button>
+    </div>
+
+    <!-- STREAMING_CHUNK:Preparando a área prática... -->
+    <div id="viewPractice" class="view-section">
+        <div style="margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 12px; border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color);">
+            <h2 style="color:var(--theme-dark); font-weight:900; margin-bottom: 5px;">Revisão Geral Ilustrada</h2>
+            <p style="color: #0F172A; font-size: 0.95rem; font-weight:600;">Esta prova contém adaptações exatas dos exercícios com ilustrações vetoriais (SVG) para visualização geométrica. Meta de aprovação: <strong>80%</strong>.</p>
+        </div>
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">Relatório de Desempenho</h2>
+            <div class="stars-container" id="finalStars"></div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.2rem; font-weight:700; color:#555;" id="finalScoreText"></p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+</footer>
+
 <script>
-const questions=[
-['Fácil','A soma dos ângulos internos de qualquer triângulo é:', ['90º','180º','270º','360º'],1,'A soma dos três ângulos internos de um triângulo é 180º.'],
-['Fácil','A soma dos ângulos internos de um quadrilátero é:', ['180º','200º','360º','400º'],2,'Todo quadrilátero pode ser dividido em dois triângulos: 180º + 180º = 360º.'],
-['Fácil','O ponto de encontro das três medianas chama-se:', ['Ortocentro','Incentro','Circuncentro','Baricentro'],3,'O encontro das medianas é o Baricentro.'],
-['Fácil','O ponto de encontro das três bissetrizes chama-se:', ['Incentro','Ortocentro','Mediatriz','Baricentro'],0,'O encontro das bissetrizes internas é o Incentro.'],
-['Fácil','O triângulo com três lados diferentes é:', ['Isósceles','Equilátero','Escaleno','Retângulo'],2,'O triângulo escaleno possui três lados diferentes.'],
-['Fácil','Um triângulo tem ângulos de 40º e 60º. O terceiro mede:', ['60º','80º','90º','100º'],1,'180º - 40º - 60º = 80º.'],
-['Fácil','Um quadrado tem lado de 15 m. Seu perímetro é:', ['15 m','30 m','45 m','60 m'],3,'Um quadrado tem quatro lados iguais: 4 × 15 = 60 m.'],
-['Fácil','A área de um retângulo de 5 m por 8 m é:', ['13 m²','26 m²','40 m²','80 m²'],2,'Área = base × altura = 5 × 8 = 40 m².'],
-['Fácil','Num quadrilátero, três ângulos medem 90º, 80º e 40º. O quarto é:', ['120º','130º','140º','150º'],3,'360º - (90º + 80º + 40º) = 150º.'],
-['Fácil','Os ângulos opostos de um paralelogramo são:', ['Suplementares','Complementares','Um o dobro do outro','Congruentes'],3,'Ângulos opostos de um paralelogramo são iguais.'],
-['Médio','Num paralelogramo, ângulos adjacentes medem x e x + 40º. x vale:', ['60º','70º','80º','140º'],1,'x + (x + 40) = 180, então x = 70º.'],
-['Médio','Num triângulo isósceles, o ângulo do vértice mede 50º. Cada base mede:', ['50º','65º','75º','130º'],1,'(180º - 50º) / 2 = 65º.'],
-['Médio','Se os ângulos são 30º, 70º e 80º, o maior lado fica:', ['Oposto a 30º','Oposto a 70º','Oposto a 80º','Todos iguais'],2,'O maior lado fica oposto ao maior ângulo.'],
-['Médio','Uma parede tem 60.000 cm² e cada azulejo tem 400 cm². São necessários:', ['100','120','150','300'],2,'60.000 / 400 = 150 azulejos.'],
-['Médio','Qual segmento se associa ao Baricentro?', ['Bissetriz','Mediana','Altura','Diagonal'],1,'O Baricentro é o encontro das medianas.'],
-['Médio','Um quadrilátero tem ângulos x, 2x, 3x e 4x. O maior é:', ['36º','72º','108º','144º'],3,'10x = 360º, x = 36º; o maior é 4x = 144º.'],
-['Médio','Todo triângulo equilátero também é isósceles?', ['Falso','Falso','Verdadeiro','Verdadeiro por ter ângulo reto'],2,'Isósceles possui pelo menos dois lados iguais; o equilátero possui três.'],
-['Médio','Numa bissetriz, 2x + 7º = 3x - 7º. x vale:', ['0º','14º','21º','28º'],1,'Igualando as metades, x = 14.'],
-['Médio','Um retângulo tem perímetro 100 m e comprimento 30 m. Sua largura é:', ['10 m','20 m','30 m','40 m'],1,'100 = 2 × 30 + 2L, então L = 20 m.'],
-['Médio','Um ângulo externo mede 115º e um interno oposto mede 40º. O outro é:', ['65º','75º','105º','155º'],1,'115º - 40º = 75º.'],
-['Difícil','Uma parede tem 126.000 cm² e azulejos de 100 cm², em caixas de 40. O mínimo é:', ['28 caixas','30 caixas','31 caixas','32 caixas'],3,'São 1.260 azulejos; 1.260 / 40 = 31,5, portanto 32 caixas.'],
-['Difícil','Um retângulo de comprimento 225 m tem o mesmo perímetro de um quadrado de lado 185 m. Sua área é:', ['30.000 m²','32.625 m²','34.225 m²','40.000 m²'],1,'O perímetro é 740 m; a largura é 145 m e a área é 32.625 m².'],
-['Difícil','No trapézio, (3x - 5º) + (4x + 10º) = 180º. x vale:', ['20','25','30','35'],1,'7x + 5 = 180, então x = 25.'],
-['Difícil','Se o ângulo do vértice é 40º, o ângulo do Incentro vale:', ['70º','90º','110º','140º'],2,'90º + 40º/2 = 110º.'],
-['Difícil','Cinco triângulos congruentes formam um ângulo raso. Cada bico mede:', ['18º','30º','36º','72º'],2,'180º / 5 = 36º.'],
-['Difícil','Ângulos opostos de um paralelogramo: 5y - 20º = 3y + 12º. y vale:', ['12','16','20','32'],1,'2y = 32, portanto y = 16.'],
-['Difícil','Onde fica o Ortocentro de um triângulo obtusângulo?', ['No Baricentro','Em três pontos','Numa mediatriz','Fora da figura'],3,'No triângulo obtusângulo, o Ortocentro fica no exterior.'],
-['Difícil','Quadrilátero com ângulos x, x+20º, x+40º e x+60º. O maior é:', ['60º','100º','120º','160º'],2,'4x + 120 = 360; x = 60 e o maior é 120º.'],
-['Difícil','Num triângulo retângulo, os ângulos agudos são 2x e 3x. O menor mede:', ['18º','36º','54º','90º'],1,'2x + 3x = 90, x = 18; o menor é 2x = 36º.'],
-['Difícil','Os ângulos de um triângulo são 2x+10º, 3x-5º e x+25º. O maior é:', ['50º','60º','70º','80º'],2,'6x + 30 = 180, x = 25; o maior ângulo é 70º.']
+/* STREAMING_CHUNK:Inicializando banco de questões com SVGs... */
+const searchInput = document.getElementById('searchInput');
+const contentGroups = document.querySelectorAll('.content-group');
+const noResultsMsg = document.getElementById('no-results');
+
+searchInput.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let totalVisible = 0;
+    contentGroups.forEach(group => {
+        const textContent = group.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (textContent.includes(term)) {
+            group.style.display = 'flex';
+            totalVisible++;
+        } else {
+            group.style.display = 'none';
+        }
+    });
+    noResultsMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+});
+
+// Banco de 30 Questões com Ilustrações SVG exatas baseadas nas imagens do material
+const questions = [
+    {
+        id: 1, level: "Fácil",
+        text: "Uma regra de ouro da geometria afirma que a soma das medidas dos ângulos internos de QUALQUER triângulo resulta sempre no mesmo valor. Que valor é esse?",
+        options: ["90º", "180º", "270º", "360º"],
+        correct: 1,
+        explanation: { correct: "A soma dos três ângulos internos de um triângulo é obrigatoriamente 180º.", options: ["90º é a medida de um ângulo reto sozinho.", "Resposta correta.", "270º é a soma de 3 ângulos retos.", "360º é a soma dos ângulos internos de um quadrilátero."] }
+    },
+    {
+        id: 2, level: "Fácil",
+        text: "Assim como os triângulos, figuras com 4 lados (como o quadrado, retângulo, trapézio e paralelogramo) também possuem uma soma fixa para seus ângulos internos. Qual é essa soma?",
+        options: ["180º", "200º", "360º", "400º"],
+        correct: 2,
+        explanation: { correct: "Todo quadrilátero pode ser dividido em dois triângulos (180 + 180). Por isso, a soma de seus ângulos internos é sempre 360º.", options: ["180º é para triângulos.", "200º não é um padrão geométrico poligonal.", "Resposta correta.", "400º é um valor falso e aleatório."] }
+    },
+    {
+        id: 3, level: "Fácil",
+        text: "Relacionando os pontos notáveis: O segmento de reta que une o vértice de um triângulo ao ponto médio do lado oposto é chamado de Mediana. Como se chama o ponto de encontro das três Medianas de um triângulo?",
+        options: ["Ortocentro", "Incentro", "Circuncentro", "Baricentro"],
+        correct: 3,
+        explanation: { correct: "O encontro das Medianas é o Baricentro (também conhecido como o centro de gravidade do triângulo).", options: ["Ortocentro é o encontro das Alturas.", "Incentro é o encontro das Bissetrizes.", "Circuncentro é o encontro das Mediatrizes.", "Resposta correta."] }
+    },
+    {
+        id: 4, level: "Fácil",
+        text: "Quando traçamos uma linha que divide um ângulo exatamente no meio, chamamos essa linha de Bissetriz. Como se chama o ponto notável onde as três bissetrizes de um triângulo se encontram?",
+        options: ["Incentro", "Ortocentro", "Mediatriz", "Baricentro"],
+        correct: 0,
+        explanation: { correct: "O ponto de intersecção das Bissetrizes internas é o Incentro, que é o centro da circunferência inscrita no triângulo.", options: ["Resposta correta.", "Ortocentro é altura.", "Mediatriz não é ponto notável.", "Baricentro é encontro das medianas."] }
+    },
+    {
+        id: 5, level: "Fácil",
+        text: "Os triângulos podem ser classificados pelo tamanho de seus lados. Qual é o nome do triângulo que possui os três lados com medidas totalmente diferentes?",
+        options: ["Isósceles", "Equilátero", "Escaleno", "Retângulo"],
+        correct: 2,
+        explanation: { correct: "O triângulo Escaleno tem 3 lados com medidas diferentes.", options: ["Isósceles tem pelo menos 2 lados iguais.", "Equilátero tem os 3 lados iguais.", "Resposta correta.", "Retângulo refere-se ao ângulo de 90º."] }
+    },
+    {
+        id: 6, level: "Fácil",
+        text: "Calcule de cabeça: Se um triângulo possui um ângulo de 40º e outro ângulo de 60º, qual é a medida do terceiro ângulo?",
+        options: ["60º", "80º", "90º", "100º"],
+        correct: 1,
+        explanation: { correct: "A soma deve dar 180º. Se você já tem 40º + 60º = 100º, o que falta para 180º é 80º (180 - 100 = 80).", options: ["60 + 100 = 160 (falta para 180).", "Resposta correta.", "90 + 100 = 190 (passou de 180).", "100 + 100 = 200 (passou de 180)."] }
+    },
+    {
+        id: 7, level: "Fácil",
+        text: "Um fazendeiro quer cercar um terreno em formato de quadrado. Ele mediu um dos lados e viu que tem 15 metros. Sabendo que o perímetro é a soma de todos os lados do contorno, qual o perímetro desse terreno?",
+        options: ["15 m", "30 m", "45 m", "60 m"],
+        correct: 3,
+        explanation: { correct: "Um quadrado tem 4 lados iguais. O perímetro é 15 + 15 + 15 + 15 = 60 metros.", options: ["15 é apenas um lado.", "30 é a soma de dois lados.", "45 é a soma de três lados.", "Resposta correta."] }
+    },
+    {
+        id: 8, level: "Fácil",
+        text: "A área de um polígono representa o espaço de dentro dele. Se você tem um terreno retangular com 5 metros de base e 8 metros de altura, qual a Área total em metros quadrados?",
+        options: ["13 m²", "26 m²", "40 m²", "80 m²"],
+        correct: 2,
+        explanation: { correct: "A área do retângulo é calculada multiplicando a base pela altura: 5 × 8 = 40 m².", options: ["13 é a soma (5+8).", "26 é o perímetro.", "Resposta correta.", "80 é o dobro da área real."] }
+    },
+    /* STREAMING_CHUNK:Inserindo Questões com SVGs 9 a 12... */
+    {
+        id: 9, level: "Fácil",
+        text: "Observe o quadrilátero abaixo. Determine a medida do ângulo x, sabendo que a soma dos ângulos internos é 360º.",
+        image: `<svg viewBox="0 0 200 120" width="200" height="120">
+                <polygon points="20,20 120,40 180,100 40,100" fill="#F8FAFC" stroke="#3730A3" stroke-width="2"/>
+                <text x="30" y="35" font-size="11">90º</text>
+                <text x="100" y="55" font-size="11">80º</text>
+                <text x="50" y="90" font-size="11">40º</text>
+                <text x="150" y="90" font-size="12" font-weight="bold" fill="#BE123C">x</text>
+                </svg>`,
+        options: ["120º", "130º", "140º", "150º"],
+        correct: 3,
+        explanation: { correct: "A soma é 360º. Temos 90 + 80 + 40 = 210º. O ângulo x será 360 - 210 = 150º.", options: ["Conta incorreta.", "Conta incorreta.", "Conta incorreta.", "Resposta correta."] }
+    },
+    {
+        id: 10, level: "Fácil",
+        text: "Em Geometria, qual é a principal característica dos ângulos OPOSTOS de um paralelogramo?",
+        options: ["São sempre suplementares (somam 180º).", "São sempre complementares (somam 90º).", "Um ângulo é sempre o dobro do outro.", "Eles são congruentes, ou seja, possuem a mesma medida exata."],
+        correct: 3,
+        explanation: { correct: "A regra básica do paralelogramo é: ângulos que estão em lados opostos da diagonal são idênticos.", options: ["Quem soma 180º são os vizinhos (adjacentes).", "Falso.", "Falso.", "Resposta correta."] }
+    },
+    {
+        id: 11, level: "Médio",
+        text: "Neste paralelogramo, os dois ângulos internos adjacentes (vizinhos) medem 'x' e 'x + 40º'. Qual o valor numérico de 'x'?",
+        image: `<svg viewBox="0 0 200 100" width="200" height="100">
+                <polygon points="40,20 180,20 140,80 10,80" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+                <text x="45" y="40" font-size="12">x + 40º</text>
+                <text x="110" y="75" font-size="12">x</text>
+                </svg>`,
+        options: ["60º", "70º", "80º", "140º"],
+        correct: 1,
+        explanation: { correct: "Ângulos adjacentes de paralelogramo somam 180º. x + (x + 40) = 180 => 2x = 140 => x = 70º.", options: ["Se x=60, a soma daria 160.", "Resposta correta.", "Se x=80, a soma daria 200.", "140º é o valor de 2x."] }
+    },
+    {
+        id: 12, level: "Médio",
+        text: "Um triângulo ISÓSCELES tem os dois ângulos da base iguais. Se o ângulo do vértice desse triângulo mede 50º, qual é a medida de cada um dos ângulos da base?",
+        options: ["50º", "65º", "75º", "130º"],
+        correct: 1,
+        explanation: { correct: "180 - 50 = 130º. Dividindo para os dois lados iguais da base: 130 / 2 = 65º.", options: ["Falso.", "Resposta correta.", "Falso.", "130º é a soma dos dois."] }
+    },
+    /* STREAMING_CHUNK:Inserindo Questões com SVGs 13 a 16... */
+    {
+        id: 13, level: "Médio",
+        text: "A regra de existência ensina que o maior lado de um triângulo sempre fica oposto ao seu maior ângulo. Se um triângulo possui ângulos de 30º, 70º e 80º, onde está o seu MAIOR lado?",
+        options: ["Oposto ao ângulo de 30º.", "Oposto ao ângulo de 70º.", "Oposto ao ângulo de 80º.", "Todos os lados têm o mesmo tamanho."],
+        correct: 2,
+        explanation: { correct: "O ângulo de 80º é o maior. A 'abertura' dele é a mais larga, então o lado oposto precisa ser o mais longo.", options: ["Oposto ao 30º fica o MENOR lado.", "Oposto ao 70º é o lado médio.", "Resposta correta.", "Lados iguais só no triângulo equilátero."] }
+    },
+    {
+        id: 14, level: "Médio",
+        text: "Jorge vai revestir uma parede de 2m x 3m (60.000 cm²). Se cada azulejo quadrado tem 20cm x 20cm (400 cm²), quantos azulejos, no mínimo, ele usará?",
+        image: `<svg viewBox="0 0 200 120" width="200" height="120">
+                <rect x="20" y="20" width="160" height="80" fill="#F8FAFC" stroke="#3730A3" stroke-width="2"/>
+                <path d="M60,20 L60,100 M100,20 L100,100 M140,20 L140,100 M20,60 L180,60" stroke="#3730A3" stroke-dasharray="3" stroke-width="1" opacity="0.4"/>
+                <text x="100" y="15" font-size="10" text-anchor="middle">Parede 3m</text>
+                <text x="10" y="65" font-size="10" transform="rotate(-90 10,65)" text-anchor="middle">Altura 2m</text>
+                <rect x="25" y="65" width="20" height="20" fill="#F59E0B" stroke="#BE123C" stroke-width="1"/>
+                <text x="35" y="95" font-size="8" text-anchor="middle">Azulejo</text>
+                </svg>`,
+        options: ["100", "120", "150", "300"],
+        correct: 2,
+        explanation: { correct: "Dividimos a área da parede pela área de 1 azulejo. 60.000 / 400 = 150 azulejos.", options: ["Incorreto.", "Incorreto.", "Resposta correta.", "Incorreto."] }
+    },
+    {
+        id: 15, level: "Médio",
+        text: "O ponto de intersecção das Alturas é o Ortocentro. O das Mediatrizes é o Circuncentro. Qual segmento se associa ao Baricentro?",
+        options: ["Bissetriz.", "Mediana.", "Altura.", "Diagonal."],
+        correct: 1,
+        explanation: { correct: "O Baricentro é formado pelo cruzamento das Medianas.", options: ["Bissetriz forma Incentro.", "Resposta correta.", "Altura forma Ortocentro.", "Falso."] }
+    },
+    {
+        id: 16, level: "Médio",
+        text: "Os ângulos internos de um quadrilátero medem: x, 2x, 3x e 4x. Qual é o valor numérico do MAIOR ângulo dessa figura (4x)?",
+        options: ["36º", "72º", "108º", "144º"],
+        correct: 3,
+        explanation: { correct: "Somando tudo: 10x = 360 => x = 36. O maior é 4x = 4 × 36 = 144º.", options: ["36º é o x solto.", "72º é 2x.", "108º é 3x.", "Resposta correta."] }
+    },
+    /* STREAMING_CHUNK:Inserindo Questões com SVGs 17 a 20... */
+    {
+        id: 17, level: "Médio",
+        text: "Julgue a frase: 'Todo triângulo equilátero é também um triângulo isósceles'.",
+        options: ["Falsa. O isósceles não tem nenhum lado igual.", "Falsa. O isósceles possui ângulos retos.", "Verdadeira. O isósceles exige ter PELO MENOS 2 lados iguais. O equilátero atende ao requisito.", "Verdadeira. Porque ambos possuem ângulo de 90º."],
+        correct: 2,
+        explanation: { correct: "Isósceles é ter '2 ou mais lados congruentes'. O equilátero tem 3, logo entra na categoria.", options: ["Falso.", "Falso.", "Resposta correta.", "Falso."] }
+    },
+    {
+        id: 18, level: "Médio",
+        text: "Nesta figura, a linha tracejada é uma Bissetriz. Sabendo que as metades formadas são iguais, qual o valor de 'x'?",
+        image: `<svg viewBox="0 0 200 120" width="200" height="120">
+                <polygon points="20,100 100,20 180,100" fill="#F8FAFC" stroke="#3730A3" stroke-width="2"/>
+                <line x1="100" y1="20" x2="100" y2="100" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4"/>
+                <text x="65" y="55" font-size="11">2x+7º</text>
+                <text x="105" y="55" font-size="11">3x-7º</text>
+                </svg>`,
+        options: ["0º", "14º", "21º", "28º"],
+        correct: 1,
+        explanation: { correct: "Igualando as metades: 2x + 7 = 3x - 7 => 7 + 7 = 3x - 2x => 14 = x.", options: ["Incorreto.", "Resposta correta.", "Incorreto.", "Incorreto."] }
+    },
+    {
+        id: 19, level: "Médio",
+        text: "O perímetro de um terreno retangular é de 100 metros. O dono mediu a frente e o fundo e viu que medem 30 metros cada. Qual é a medida da largura desse terreno?",
+        options: ["10 m", "20 m", "30 m", "40 m"],
+        correct: 1,
+        explanation: { correct: "Perímetro = 30 + 30 + 2L = 100 => 60 + 2L = 100 => 2L = 40 => L = 20m.", options: ["Incorreto.", "Resposta correta.", "Incorreto.", "40m seria a soma das duas larguras."] }
+    },
+    {
+        id: 20, level: "Médio",
+        text: "A regra do Ângulo Externo diz que a medida do ângulo de fora é igual à soma dos dois internos opostos. Se o externo é 115º e um dos internos é 40º, qual o valor do outro?",
+        options: ["65º", "75º", "105º", "155º"],
+        correct: 1,
+        explanation: { correct: "Externo = Int1 + Int2. 115 = 40 + Int2 => Int2 = 115 - 40 = 75º.", options: ["Incorreto.", "Resposta correta.", "Incorreto.", "Incorreto."] }
+    },
+    /* STREAMING_CHUNK:Inserindo Questões com SVGs 21 a 25... */
+    {
+        id: 21, level: "Difícil",
+        text: "Parede de 3m x 4,2m (Área = 126.000 cm²). Azulejos de 10cm x 10cm (Área = 100 cm²). Se a caixa vem com 40 unidades, quantas caixas NO MÍNIMO comprar para cobrir tudo?",
+        options: ["28 caixas", "30 caixas", "31 caixas", "32 caixas"],
+        correct: 3,
+        explanation: { correct: "126.000 / 100 = 1.260 azulejos. 1260 / 40 = 31,5 caixas. Tem que levar 32 caixas para não faltar.", options: ["Incorreto.", "Faltam 60 peças.", "Faltam 20 peças.", "Resposta correta."] }
+    },
+    {
+        id: 22, level: "Difícil",
+        text: "O comprimento de um terreno retangular é 225m. O perímetro dele é IGUAL ao perímetro de um terreno quadrado de lado 185m. Calcule a ÁREA do terreno retangular:",
+        image: `<svg viewBox="0 0 300 100" width="100%" height="100">
+                <rect x="20" y="20" width="120" height="60" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+                <text x="60" y="55" font-size="10">225m x L</text>
+                <text x="150" y="55" font-size="12" font-weight="bold">Perímetros =</text>
+                <rect x="230" y="20" width="60" height="60" fill="#F8FAFC" stroke="#BE123C" stroke-width="2"/>
+                <text x="245" y="55" font-size="10">185m</text>
+                </svg>`,
+        options: ["30.000 m²", "32.625 m²", "34.225 m²", "40.000 m²"],
+        correct: 1,
+        explanation: { correct: "Perímetro Quadrado = 4×185 = 740m. Retângulo: 2(225) + 2L = 740 => 450 + 2L = 740 => 2L=290 => L=145m. Área = 225 × 145 = 32.625 m².", options: ["Incorreto.", "Resposta correta.", "Essa é a área do quadrado.", "Incorreto."] }
+    },
+    {
+        id: 23, level: "Difícil",
+        text: "Determine o valor de x no trapézio retângulo abaixo, sabendo que os ângulos transversais não-paralelos somam 180º:",
+        image: `<svg viewBox="0 0 200 120" width="200" height="120">
+                <polygon points="30,20 120,20 160,100 30,100" fill="#F8FAFC" stroke="#3730A3" stroke-width="2"/>
+                <path d="M30,35 L45,35 L45,20" fill="none" stroke="#3730A3"/>
+                <path d="M30,85 L45,85 L45,100" fill="none" stroke="#3730A3"/>
+                <text x="110" y="40" font-size="12">3x - 5°</text>
+                <text x="120" y="90" font-size="12">4x + 10°</text>
+                </svg>`,
+        options: ["x = 20", "x = 25", "x = 30", "x = 35"],
+        correct: 1,
+        explanation: { correct: "(3x - 5) + (4x + 10) = 180 => 7x + 5 = 180 => 7x = 175 => x = 25.", options: ["Incorreto.", "Resposta correta.", "Incorreto.", "Incorreto."] }
+    },
+    {
+        id: 24, level: "Difícil",
+        text: "O ângulo superior de um triângulo mede 40º. Traçamos as bissetrizes dos dois ângulos da base, que se cruzam no Incentro. Qual o valor do novo ângulo interno formado no cruzamento? (Dica: Incentro = 90º + Â/2)",
+        options: ["70º", "90º", "110º", "140º"],
+        correct: 2,
+        explanation: { correct: "Fórmula do Incentro: 90º + (40/2) = 90 + 20 = 110º.", options: ["Incorreto.", "Incorreto.", "Resposta correta.", "Incorreto."] }
+    },
+    {
+        id: 25, level: "Difícil",
+        text: "A figura é formada por cinco triângulos isósceles congruentes. A base plana forma um 'Ângulo Raso'. Determine a medida 'x' do bico central de cada triângulo:",
+        image: `<svg viewBox="0 0 200 110" width="200" height="110">
+                <path d="M 20,100 A 80,80 0 0,1 180,100 Z" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+                <line x1="100" y1="100" x2="35" y2="53" stroke="#3730A3" stroke-width="2"/>
+                <line x1="100" y1="100" x2="75" y2="23" stroke="#3730A3" stroke-width="2"/>
+                <line x1="100" y1="100" x2="125" y2="23" stroke="#3730A3" stroke-width="2"/>
+                <line x1="100" y1="100" x2="165" y2="53" stroke="#3730A3" stroke-width="2"/>
+                <path d="M 85,100 A 15,15 0 0,1 91,91" fill="none" stroke="#BE123C" stroke-width="2"/>
+                <text x="91" y="85" font-size="12" font-weight="bold" fill="#BE123C">x</text>
+                </svg>`,
+        options: ["18º", "30º", "36º", "72º"],
+        correct: 2,
+        explanation: { correct: "Um ângulo raso mede 180º. Como são 5 triângulos idênticos: 180 / 5 = 36º para cada bico.", options: ["Incorreto.", "Incorreto.", "Resposta correta.", "Incorreto."] }
+    },
+    /* STREAMING_CHUNK:Inserindo Questões Finais com SVGs 26 a 30... */
+    {
+        id: 26, level: "Difícil",
+        text: "Encontre o valor de 'y' utilizando a propriedade dos ângulos opostos do paralelogramo abaixo:",
+        image: `<svg viewBox="0 0 220 120" width="220" height="120">
+                <polygon points="50,20 190,20 170,100 30,100" fill="#F8FAFC" stroke="#3730A3" stroke-width="2"/>
+                <path d="M 60,20 A 15,15 0 0,0 45,35" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M 160,100 A 15,15 0 0,0 175,85" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                <text x="45" y="55" font-size="12">5y - 20°</text>
+                <text x="135" y="80" font-size="12">3y + 12°</text>
+                </svg>`,
+        options: ["y = 12", "y = 16", "y = 20", "y = 32"],
+        correct: 1,
+        explanation: { correct: "Ângulos opostos são iguais: 5y - 20 = 3y + 12 => 2y = 32 => y = 16.", options: ["Incorreto.", "Resposta correta.", "Incorreto.", "Incorreto."] }
+    },
+    {
+        id: 27, level: "Difícil",
+        text: "O que acontece com o ORTOCENTRO (encontro das alturas) num triângulo Obtusângulo (ângulo maior que 90º)?",
+        options: ["Funde-se com o Baricentro.", "Divide-se em três pontos.", "Cria uma mediatriz.", "Cai fisicamente para o lado de fora (exterior) da figura."],
+        correct: 3,
+        explanation: { correct: "Como o triângulo é tombado, a altura reta de 90º desce projetada fora da base. O Ortocentro fica externo.", options: ["Falso.", "Falso.", "Falso.", "Resposta correta."] }
+    },
+    {
+        id: 28, level: "Difícil",
+        text: "Os ângulos de um quadrilátero medem x, x+20º, x+40º e x+60º. Qual o valor do MAIOR ângulo interno (x+60)?",
+        options: ["60º", "100º", "120º", "160º"],
+        correct: 2,
+        explanation: { correct: "Soma = 360. x + (x+20) + (x+40) + (x+60) = 360 => 4x + 120 = 360 => 4x = 240 => x=60. Maior = 60 + 60 = 120º.", options: ["Incorreto.", "Incorreto.", "Resposta correta.", "Incorreto."] }
+    },
+    {
+        id: 29, level: "Difícil",
+        text: "Num Triângulo Retângulo, a soma dos dois ângulos agudos é de 90º. Se esses dois ângulos são '2x' e '3x', qual é a medida do MENOR ângulo da figura?",
+        image: `<svg viewBox="0 0 160 120" width="160" height="120">
+                <polygon points="20,20 20,100 120,100" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+                <path d="M20,85 L35,85 L35,100" fill="none" stroke="#BE123C"/>
+                <text x="30" y="40" font-size="11">3x</text>
+                <text x="95" y="95" font-size="11">2x</text>
+                </svg>`,
+        options: ["18º", "36º", "54º", "90º"],
+        correct: 1,
+        explanation: { correct: "2x + 3x = 90 => 5x = 90 => x = 18. O menor ângulo é 2x, portanto 2 × 18 = 36º.", options: ["Valor só do x.", "Resposta correta.", "Valor do 3x.", "Ângulo reto."] }
+    },
+    {
+        id: 30, level: "Difícil",
+        text: "Um triângulo escaleno possui os ângulos '2x + 10º', '3x - 5º' e 'x + 25º'. Prove qual é a medida em graus do seu MAIOR ângulo:",
+        image: `<svg viewBox="0 0 220 120" width="220" height="120">
+                <polygon points="30,100 100,20 190,100" fill="#F8FAFC" stroke="#3730A3" stroke-width="2"/>
+                <text x="45" y="95" font-size="10">2x+10°</text>
+                <text x="140" y="95" font-size="10">3x-5°</text>
+                <text x="95" y="45" font-size="10">x+25°</text>
+                </svg>`,
+        options: ["50º", "60º", "70º", "80º"],
+        correct: 2,
+        explanation: { correct: "(2x+10) + (3x-5) + (x+25) = 180 => 6x + 30 = 180 => 6x = 150 => x = 25. Os ângulos são 60º, 70º e 50º. O maior é 70º.", options: ["Incorreto.", "Incorreto.", "Resposta correta.", "Incorreto."] }
+    }
 ];
-const key='promover_matematica_8ano_geom',stored=JSON.parse(localStorage.getItem(key)||'null');let answers=stored||Array(30).fill(null),current=0;
-function setMode(mode){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(mode).classList.add('active');document.getElementById('theoryBtn').classList.toggle('active',mode==='theory');document.getElementById('practiceBtn').classList.toggle('active',mode==='practice');document.getElementById('footer').style.display=mode==='practice'?'flex':'none';if(mode==='practice'){render();renderMap()}window.scrollTo(0,0)}
-function render(){let q=questions[current],a=answers[current],letters='ABCD';document.getElementById('quiz').innerHTML=`<article class="question"><span class="level ${q[0]==='Fácil'?'easy':q[0]==='Médio'?'medium':'hard'}">${q[0]}</span><small style="display:block;color:var(--dark);font-weight:800;margin-top:8px">QUESTÃO ${current+1} DE 30</small><h2>${q[1]}</h2>${q[2].map((o,i)=>`<button class="option ${a!==null?(i===q[3]?'correct':i===a?'wrong':''):''}" onclick="answer(${i})" ${a!==null?'disabled':''}><span class="circle">${letters[i]}</span>${o}</button>`).join('')}${a!==null?`<div class="feedback"><strong>${a===q[3]?'☑ Resposta correta!':'☒ Resposta incorreta!'}</strong><p>${q[4]}</p><p><strong>Resposta certa:</strong> ${q[2][q[3]]}</p></div>`:''}</article>`;document.getElementById('next').textContent=current===29?'Finalizar Diagnóstico':'Próxima'}
-function renderMap(){document.getElementById('map').innerHTML=questions.map((q,i)=>`<button class="dot ${i===current?'active':''} ${answers[i]!==null?(answers[i]===q[3]?'ok':'bad'):''}" onclick="go(${i})">${i+1}</button>`).join('')}
-function answer(i){if(answers[current]!==null)return;answers[current]=i;localStorage.setItem(key,JSON.stringify(answers));if(i===questions[current][3]&&window.confetti)confetti({particleCount:80,spread:60,origin:{y:.7}});render();renderMap()}
-function go(i){current=i;render();renderMap();window.scrollTo(0,0)}function move(d){if(current===29&&d===1){finish();return}current=Math.max(0,Math.min(29,current+d));render();renderMap();window.scrollTo(0,0)}
-function finish(){let correct=answers.filter((a,i)=>a===questions[i][3]).length,percent=Math.round(correct/30*100);document.getElementById('percent').textContent=percent+'%';document.getElementById('score').textContent=`Você acertou ${correct} de 30 questões matemáticas.`;document.getElementById('stars').textContent=percent>=80?'⭐⭐⭐':percent>=60?'⭐⭐':'⭐';document.getElementById('review').innerHTML=percent<100?'<h3>Continue revisando</h3><p>Use o mapa para voltar às questões e confira as explicações.</p>':'<h3>Excelente desempenho!</h3><p>Você dominou os principais conceitos de geometria plana.</p>';setMode('result')}
-function resetQuiz(){localStorage.removeItem(key);answers=Array(30).fill(null);current=0;setMode('practice');render();renderMap()}
-document.getElementById('search').addEventListener('input',e=>{let term=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let groups=document.querySelectorAll('#theory .group'),visible=0;groups.forEach(g=>{let show=g.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(term);g.style.display=show?'flex':'none';if(show)visible++});document.getElementById('empty').classList.toggle('hidden',visible!==0)});if(stored)setMode('practice');
+
+/* STREAMING_CHUNK:Lógica do controle do quiz e localStorage... */
+const storageKey = 'promover_matematica_8ano_geom';
+let currentQuestion = 0;
+let savedAnswers = localStorage.getItem(storageKey);
+let userAnswers = savedAnswers ? JSON.parse(savedAnswers) : new Array(questions.length).fill(null);
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+
+    if(mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+    }
+    window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+    if(questions.length === 0) return;
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+
+    let badgeClass = '';
+    if(q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if(q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); padding: 15px; border-radius: 12px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+        </div>
+        
+        ${q.image ? `<div class="svg-wrapper">${q.image}</div>` : ''}
+
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `
+                <button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `
+            }).join('')}
+        </div>
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '☑ Resposta Correta!' : '☒ Resposta Incorreta!'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>A Resposta Certa:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top: 10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                ${q.explanation.correct}
+            </div>
+            <div style="margin-top:15px; border-top:1px dashed var(--theme-light); padding-top:10px;">
+                <small style="color:var(--theme-dark);"><strong>Por que as outras estão erradas:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>(${letters[i]})</strong> ${exp}</div>` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>
+    `;
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    userAnswers[currentQuestion] = idx;
+    localStorage.setItem(storageKey, JSON.stringify(userAnswers));
+
+    if (idx === questions[currentQuestion].correct) {
+        const duration = 1500;
+        const end = Date.now() + duration;
+        (function frame() {
+            confetti({ particleCount: 5, angle: 60, spread: 55, origin: {x: 0, y: 0.6 }, colors: ['#4338CA', '#4F46E5', '#6366F1', '#F59E0B'] });
+            confetti({ particleCount: 5, angle: 120, spread: 55, origin: {x: 1, y: 0.6 }, colors: ['#4338CA', '#4F46E5', '#6366F1', '#F59E0B'] });
+            if (Date.now() < end) { requestAnimationFrame(frame); }
+        }());
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    renderQuestion();
+    renderMap();
+}
+
+/* STREAMING_CHUNK:Renderizando Mapa e Navegação... */
+function renderMap() {
+    if(questions.length === 0) return;
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            activeDot.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (window.confetti) confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar Diagnóstico";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Avançar";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+/* STREAMING_CHUNK:Finalizando Relatório de Resultados... */
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct/questions.length) * 100);
+    if (window.confetti) confetti.reset();
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você acertou ${correct} de ${questions.length} questões matemáticas.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "⭐⭐⭐" : percent >= 60 ? "⭐⭐" : "⭐";
+
+    let summary = '<div style="text-align:left; margin-top:20px;">';
+    if (percent < 80) {
+        summary += '<div style="background:var(--wrong-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--wrong-border); color:var(--wrong-border);"><strong>⚠ Domínio Algébrico Insuficiente!</strong> O seu desempenho não atingiu a nota de corte (80%). Atingir a pontuação mínima é recomendável para gabaritar a prova. Revise a base e refaça os cálculos!</div>';
+        document.getElementById('action-buttons').innerHTML = '<button class="btn-action" onclick="reset()"> Limpar Histórico e Refazer Prova</button>';
+    } else {
+        summary += '<div style="background:var(--correct-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--correct-border); color:var(--correct-border);"><strong>🏆 Excelente Desempenho Matemático!</strong> Você demonstrou uma base extremamente sólida em Geometria, dominando as resoluções de incógnitas, perímetro e propriedades dos polígonos.</div>';
+        document.getElementById('action-buttons').innerHTML = '<button class="btn-action" onclick="reset()"> Refazer Prova (Zerar Histórico)</button>';
+    }
+
+    if (correct < questions.length) {
+        summary += '<h4 style="margin-bottom:10px; color:var(--text-color);">Revisão dos Cálculos Errados:</h4>';
+        questions.forEach((q, i) => {
+            if(userAnswers[i] !== q.correct && userAnswers[i] !== null) {
+                summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
+                <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
+                ${q.image ? `<div class="svg-wrapper" style="transform: scale(0.8);">${q.image}</div>` : ''}
+                <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">Seu Erro: ${q.options[userAnswers[i]]}</span>
+                <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">Matemática Correta: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    localStorage.removeItem(storageKey);
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+// Inicializando no modo correto
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
 </script>
 </body>
 </html>
+```eof
