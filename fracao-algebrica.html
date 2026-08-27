@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 8º Ano - Frações Algébricas - Promover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<!-- STREAMING_CHUNK:Carregando bibliotecas e fontes... -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+/* STREAMING_CHUNK:Definindo variáveis de estilo... */
+:root {
+    /* Paleta Álgebra (Esmeralda e Ardósia) */
+    --bg-color: #F8FAFC; 
+    --text-color: #0F172A;
+    --border-color: #047857; /* Esmeralda Escuro */
+    --white: #FFFFFF;
+    --theme-light: #D1FAE5; /* Esmeralda Claro */
+    --theme-medium: #10B981; /* Esmeralda Vibrante */
+    --theme-dark: #059669; /* Esmeralda Principal */
+    --theme-contrast: #0F766E; /* Teal Escuro (Destaque) */
+    --theme-accent: #059669;
+    --theme-text-active: #FFFFFF;
+
+    /* Cores de Feedback */
+    --correct-bg: #ECFCCB;
+    --correct-border: #4D7C0F;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #BE123C;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color);
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; padding-bottom: 100px;
+    background-image: linear-gradient(var(--theme-light) 1px, transparent 1px), linear-gradient(90deg, var(--theme-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* STREAMING_CHUNK:Configurando animações... */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+@keyframes fadeIn { from {opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from {transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; }}
+
+.pulse-effect { animation: pulse 1s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); color: var(--theme-contrast); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+
+/* STREAMING_CHUNK:Estilizando cabeçalho e layout base... */
+.logo-header { width: 100%; max-width: 600px; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px 0; }
+.css-logo { font-size: 1.6rem; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -1px; border: 3px solid var(--border-color); padding: 8px 20px; border-radius: 12px; background: var(--theme-dark); box-shadow: 4px 4px 0px var(--theme-contrast); text-align: center; margin-bottom: 15px; }
+h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); text-align: center; }
+.subtitle { font-size: 0.95rem; color: var(--theme-dark); font-weight: 600; text-align: center; }
+.container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+
+.toggle-container { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 50px; padding: 4px; display: flex; margin-bottom: 10px; box-shadow: 3px 3px 0px var(--border-color); }
+.toggle-btn { flex: 1; border: none; background: none; padding: 12px 0; border-radius: 40px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--theme-dark); cursor: pointer; transition: all 0.3s ease; }
+.toggle-btn.active { background-color: var(--theme-dark); color: var(--theme-text-active); box-shadow: 0px 2px 5px rgba(0,0,0,0.2); }
+.view-section { display: none; animation: fadeIn 0.4s ease; flex-direction: column; gap: 20px; }
+
+/* STREAMING_CHUNK:Formatando boxes de teoria e botões... */
+.content-group { display: flex; flex-direction: column; gap: 12px; }
+.section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
+.theory-box h3 {font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
+
+.svg-wrapper { display: flex; justify-content: center; margin: 10px 0; padding: 15px; background: var(--bg-color); border: 2px dashed var(--theme-medium); border-radius: 12px; }
+.svg-wrapper svg { max-width: 100%; height: auto; }
+
+.highlight-box { background-color: var(--theme-light); border-left: 4px solid var(--theme-contrast); padding: 15px; border-radius: 6px; font-size: 0.9rem; color: var(--text-color); }
+.highlight-box.warning { background-color: #FEF2F2; border-left-color: #BE123C; color: #881337; }
+
+.difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+.dif-facil {background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+
+/* STREAMING_CHUNK:Estilizando o quiz e as opções... */
+.question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.question-map::-webkit-scrollbar { display: none; }
+.map-dot {min-width: 35px; height: 35px; border: 2px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--theme-dark); background: white; cursor: pointer; transition: all 0.2s; }
+.map-dot.active { background-color: var(--theme-dark); color: white; box-shadow: 2px 2px 0px var(--theme-contrast); transform: scale(1.1); }
+.map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
+.map-dot.answered-wrong {background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
+
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
+.option-btn.correct {background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
+.option-btn.correct .opt-circle {background-color: var(--correct-border); color: white; border-color: var(--correct-border); }
+.option-btn.wrong {background-color: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.9; box-shadow: none; }
+.option-btn.wrong .opt-circle {background-color: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+.option-btn.disabled {pointer-events: none; opacity: 0.7; }
+
+/* STREAMING_CHUNK:Finalizando CSS do relatório... */
+.feedback-box { display: block; margin-top: 20px; background-color: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 12px; padding: 20px; animation: slideUp 0.3s ease-out; }
+.feedback-title { font-weight: 900; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 10px; display: flex; align-items:center; gap:8px; color: var(--theme-dark); }
+.feedback-item { margin-bottom: 8px; font-size: 0.85rem; padding-left: 10px; border-left: 3px solid #CBD5E1; line-height: 1.5; color: #0F172A; }
+.feedback-item.correct-opt {border-left-color: var(--correct-border); font-weight: 700; color: var(--correct-border); background: var(--correct-bg); padding: 10px; border-radius: 0 6px 6px 0; }
+.feedback-item.wrong-opt { border-left-color: var(--wrong-border); color: #7F1D1D; }
+
+.result-card {background: white; border: 3px solid var(--border-color); border-radius: 20px; padding: 30px; box-shadow: 6px 6px 0px var(--border-color); margin-bottom: 30px; text-align: center; }
+.stars-container { font-size: 3.5rem; margin: 10px 0; letter-spacing: 5px; }
+.percentage-big {font-size: 4.5rem; font-weight: 900; color: var(--theme-dark); line-height: 1; margin: 10px 0; text-shadow: 3px 3px 0px var(--theme-contrast); }
+.btn-action { width: 100%; padding: 18px; background-color: var(--theme-dark); color: white; border: 3px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 4px 4px 0px var(--theme-contrast); transition: all 0.1s; text-transform: uppercase; margin-top: 20px; }
+.btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); }
+.quiz-footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--bg-color); border-top: 3px solid var(--border-color); padding: 15px 20px; display: none; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
+.btn-next { background-color: var(--theme-dark); color: white; }
+.btn-prev { background-color: white; color: var(--text-color); }
+</style>
+</head>
+<body>
+
+<!-- STREAMING_CHUNK:Estruturando HTML principal e cabeçalho... -->
+<div class="container">
+    <header class="logo-header">
+        <div class="css-logo"><span class="pulse-effect">𝑥²</span> PROMOVER</div>
+        <h1>MATEMÁTICA / 8º ANO</h1>
+        <p class="subtitle">Frações Algébricas: Expressões, MMC e Fatoração</p>
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">Teoria e Fórmulas</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">Lista de Exercícios (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        
+        <!-- STREAMING_CHUNK:Montando Teoria 1 com SVG... -->
+        <div class="content-group">
+            <span class="section-badge">1. Condição de Existência</span>
+            <div class="theory-box">
+                <h3>O Mandamento da Fração</h3>
+                <p>Na matemática, <strong>NUNCA se divide por ZERO</strong>. Em uma fração algébrica (que tem letras no denominador), precisamos garantir que a parte de baixo nunca zere.</p>
+                <div class="svg-wrapper">
+                    <svg viewBox="0 0 200 100" width="100%" height="100">
+                        <text x="100" y="35" font-size="24" font-weight="bold" font-family="monospace" fill="#047857" text-anchor="middle">5x + 2</text>
+                        <line x1="40" y1="50" x2="160" y2="50" stroke="#047857" stroke-width="4"/>
+                        <text x="100" y="85" font-size="24" font-weight="bold" font-family="monospace" fill="#047857" text-anchor="middle">x - 7</text>
+                        <!-- Bloqueio -->
+                        <circle cx="100" cy="75" r="20" fill="none" stroke="#BE123C" stroke-width="4"/>
+                        <line x1="86" y1="61" x2="114" y2="89" stroke="#BE123C" stroke-width="4"/>
+                    </svg>
+                </div>
+                <div class="highlight-box warning">
+                    <strong>Como encontrar o valor proibido?</strong><br>
+                    Pegue TUDO que está no denominador (embaixo), iguale a ZERO e resolva a equação. O resultado é o valor que o `x` <strong>NÃO PODE</strong> ser.<br>
+                    <em>Exemplo:</em> x - 7 = 0  →  <strong>x ≠ 7</strong>.
+                </div>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK:Montando Teoria 2 com SVG... -->
+        <div class="content-group">
+            <span class="section-badge">2. Produtos Notáveis Essenciais</span>
+            <div class="theory-box">
+                <h3>Fatoração Salva Vidas</h3>
+                <p>Para simplificar frações gigantes, você precisa desmanchá-las (fatorar). Memorize estes dois clássicos que despencam em prova:</p>
+                <ul>
+                    <li><strong>Diferença de Quadrados:</strong><br>
+                    <code>a² - b² = (a + b) · (a - b)</code><br>
+                    <em>Ex:</em> x² - 25 = (x + 5)(x - 5)
+                    </li>
+                    <li style="margin-top: 10px;"><strong>Trinômio Quadrado Perfeito:</strong><br>
+                    <code>a² ± 2ab + b² = (a ± b)²</code><br>
+                    <em>Ex:</em> x² - 10x + 25 = (x - 5)² = (x - 5)(x - 5)
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK:Montando Teoria 3 com SVG... -->
+        <div class="content-group">
+            <span class="section-badge">3. Operações Geométricas</span>
+            <div class="theory-box">
+                <h3>Área e Multiplicação</h3>
+                <p>Na geometria, a <strong>Área do Retângulo = Base × Altura</strong>. Se os lados forem frações, basta multiplicar!</p>
+                <div class="svg-wrapper">
+                    <svg viewBox="0 0 250 120" width="100%" height="120">
+                        <rect x="50" y="20" width="150" height="80" fill="#D1FAE5" stroke="#047857" stroke-width="3"/>
+                        <text x="125" y="12" font-size="14" font-weight="bold" fill="#0F766E" text-anchor="middle">Comprimento: 6/x</text>
+                        <text x="25" y="65" font-size="14" font-weight="bold" fill="#0F766E" text-anchor="middle" transform="rotate(-90 25 65)">Largura: x/3</text>
+                        <text x="125" y="65" font-size="18" font-weight="bold" fill="#047857" text-anchor="middle">Área = ?</text>
+                    </svg>
+                </div>
+                <div class="highlight-box">
+                    <strong>Multiplicação de Frações:</strong><br>
+                    Multiplica o de cima pelo de cima, e o de baixo pelo de baixo.<br>
+                    Área = <code>(6/x) · (x/3) = 6x / 3x</code>. Simplificando os `x` e dividindo 6 por 3, a Área = <strong>2</strong>!
+                </div>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK:Montando Teoria 4... -->
+        <div class="content-group">
+            <span class="section-badge">4. Adição e Divisão</span>
+            <div class="theory-box">
+                <h3>Regras de Ouro</h3>
+                <p><strong>Soma/Subtração com Denominadores Diferentes:</strong> Você NÃO pode simplesmente somar em cima e embaixo. Precisa fazer o MMC Algébrico (multiplicar os denominadores entre si e cruzar os numeradores).</p>
+                <p><strong>Divisão de Frações:</strong> Repita a primeira fração, troque o sinal de divisão (÷) por multiplicação (·) e INVERTA a segunda fração (o de baixo vai pra cima).</p>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="setMode('practice')">Iniciar Simulado VP5 (30 Q) →</button>
+    </div>
+
+    <!-- STREAMING_CHUNK:Preparando a área prática... -->
+    <div id="viewPractice" class="view-section">
+        <div style="margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 12px; border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color);">
+            <h2 style="color:var(--theme-dark); font-weight:900; margin-bottom: 5px;">Revisão VP5 - 8º Ano</h2>
+            <p style="color: #0F172A; font-size: 0.95rem; font-weight:600;">Adaptado das suas avaliações impressas. Pegue papel e lápis para resolver as equações. Meta de aprovação: <strong>80% (24/30)</strong>.</p>
+        </div>
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">Relatório de Desempenho</h2>
+            <div class="stars-container" id="finalStars"></div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.2rem; font-weight:700; color:#555;" id="finalScoreText"></p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+</footer>
+
+<script>
+/* STREAMING_CHUNK:Inicializando banco de questões de Frações Algébricas... */
+// Banco de 30 Questões adaptadas exatamente da prova VP5 enviada nas imagens
+const questions = [
+    // FÁCEIS (1-10) - Conceitos, Condição de Existência Simples, Multiplicação Básica
+    {
+        id: 1, level: "Fácil",
+        text: "Na matemática, qual é a principal regra que define a CONDIÇÃO DE EXISTÊNCIA de qualquer fração algébrica?",
+        options: ["O numerador (em cima) não pode ser zero.", "O denominador (embaixo) nunca pode ser igual a zero.", "A variável x deve sempre ser um número positivo.", "O numerador e o denominador devem ser iguais."],
+        correct: 1,
+        explanation: { correct: "Não existe divisão por zero na matemática. Portanto, o denominador nunca pode ser zero.", options: ["O numerador pode ser zero sem problemas (0 dividido por 5 é 0).", "Resposta correta.", "O 'x' pode ser negativo desde que não zere o denominador.", "Eles não precisam ser iguais."] }
+    },
+    {
+        id: 2, level: "Fácil",
+        text: "Com base na lista (Exercício 01-A), determine o valor que a variável NÃO PODE assumir para que a fração exista: (5x + 2) / (x - 7)",
+        options: ["x ≠ 7", "x ≠ -7", "x ≠ 5", "x ≠ 2"],
+        correct: 0,
+        explanation: { correct: "Pegamos o denominador e igualamos a zero: x - 7 = 0. Resolvendo, passamos o -7 para o outro lado: x = 7. Portanto, x não pode ser 7.", options: ["Resposta correta.", "Se x for -7, ficaria -7 - 7 = -14 (é válido).", "5 está no numerador, não afeta a restrição.", "2 está no numerador."] }
+    },
+    {
+        id: 3, level: "Fácil",
+        text: "No Exercício 01-B da revisão, a fração é (3x - 8) / (2x + 6). Qual valor deve ser EXCLUÍDO (condição de existência)?",
+        options: ["x ≠ 3", "x ≠ -3", "x ≠ 8", "x ≠ -8"],
+        correct: 1,
+        explanation: { correct: "Denominador igual a zero: 2x + 6 = 0  →  2x = -6  →  x = -6 / 2  →  x = -3. Logo, x não pode ser -3.", options: ["Se x = 3, o denominador é 2(3)+6 = 12 (válido).", "Resposta correta.", "8 é do numerador.", "Erro de sinal/localização."] }
+    },
+    {
+        id: 4, level: "Fácil",
+        text: "Julgue a afirmação (Baseado na Questão 3): 'Na fração (x + 3) / (x - 5), o valor de x deve ser diferente de 5'. Essa afirmação é verdadeira ou falsa?",
+        options: ["Falsa, pois x deve ser diferente de -3.", "Falsa, pois x pode ser qualquer número real.", "Verdadeira, pois se x = 5, o denominador será 0, e não existe divisão por 0.", "Verdadeira, pois 5 é o único número ímpar da equação."],
+        correct: 2,
+        explanation: { correct: "A afirmação é Verdadeira. Se substituirmos x por 5, o denominador fica (5 - 5) = 0, destruindo a fração.", options: ["-3 zeraria o numerador, o que é permitido.", "Não pode ser qualquer número, o 5 quebra a fração.", "Resposta correta.", "Não tem relação com números ímpares."] }
+    },
+    {
+        id: 5, level: "Fácil",
+        text: "Julgue a afirmação (Baseado na Questão 3): 'A expressão (6x) / (3x), para x ≠ 0, pode ser simplificada para o número inteiro 2'.",
+        options: ["Falsa, a simplificação resulta em 3x.", "Falsa, a simplificação resulta em x.", "Verdadeira, pois 6 dividido por 3 é 2, e os 'x' se cancelam.", "Verdadeira, mas apenas se x for igual a 1."],
+        correct: 2,
+        explanation: { correct: "Verdadeira. (6x) / (3x). O 'x' do numerador cancela com o 'x' do denominador. Fica apenas 6/3, que é exatamente 2.", options: ["Erro na divisão básica.", "Erro no cancelamento.", "Resposta correta.", "Vale para qualquer x (desde que não seja zero, conforme a regra da questão)."] }
+    },
+    {
+        id: 6, level: "Fácil",
+        text: "No Exercício 02 da revisão, temos um painel retangular onde o Comprimento = 6/x e a Largura = x/3. Como escrevemos a MULTIPLICAÇÃO que representa a área desse painel?",
+        options: ["(6/x) + (x/3)", "(6/x) · (x/3)", "(6/x) ÷ (x/3)", "(6/x) - (x/3)"],
+        correct: 1,
+        explanation: { correct: "A área de um retângulo é calculada pela multiplicação (vezes) da base pela altura (ou comprimento pela largura).", options: ["Sinal de adição.", "Resposta correta.", "Sinal de divisão.", "Sinal de subtração."] }
+    },
+    {
+        id: 7, level: "Fácil",
+        text: "Efetue a multiplicação da questão anterior: Área = (6/x) · (x/3). Qual é o resultado SIMPLIFICADO dessa expressão?",
+        options: ["6x / 3x", "2x", "2", "18/x²"],
+        correct: 2,
+        explanation: { correct: "Multiplica em cima: 6 · x = 6x. Multiplica embaixo: x · 3 = 3x. A fração fica 6x / 3x. Cortando o 'x' com 'x', e dividindo 6 por 3, o resultado é 2.", options: ["Faltou simplificar.", "Sobrou um x incorreto.", "Resposta correta.", "Multiplicação em cruz errada."] }
+    },
+    {
+        id: 8, level: "Fácil",
+        text: "O problema do painel retangular define que o comprimento é 6/x e afirma que 'x ≠ 0'. Qual é a explicação MATEMÁTICA para o x não poder ser zero nessa situação?",
+        options: ["Porque retângulos não podem ter lados negativos.", "Porque o 0 não pode ser multiplicado por 6.", "Porque se x=0, teríamos 6/0, e não existe divisão por zero na matemática.", "Porque o zero anula a área do retângulo."],
+        correct: 2,
+        explanation: { correct: "A condição fundamental das frações algébricas dita que não existe divisão por zero. O 'x' está no denominador da fração 6/x.", options: ["0 não é negativo, é neutro.", "Zero pode sim multiplicar o 6 (daria 0), o problema é dividir.", "Resposta correta.", "O problema principal antes da área é a existência da fração do lado."] }
+    },
+    {
+        id: 9, level: "Fácil",
+        text: "Regra teórica (Baseado na Questão 3): 'Dividir por uma fração algébrica é exatamente a mesma coisa que multiplicar pelo seu inverso'. Isso é Verdadeiro ou Falso?",
+        options: ["Verdadeiro. Para dividir frações, repetimos a primeira e multiplicamos pelo inverso da segunda.", "Falso. Devemos multiplicar as duas frações diretamente sem inverter nada.", "Falso. O correto é somar os denominadores e dividir os numeradores.", "Verdadeiro, mas apenas se os denominadores forem iguais."],
+        correct: 0,
+        explanation: { correct: "Regra clássica de frações: Divisão vira multiplicação invertendo a fração que vem depois do sinal. Ex: (A/B) ÷ (C/D) = (A/B) · (D/C).", options: ["Resposta correta.", "Não se multiplica direto.", "Não se faz isso em divisão.", "Aplica-se para denominadores iguais ou diferentes."] }
+    },
+    {
+        id: 10, level: "Fácil",
+        text: "Regra Teórica (Questão 3): 'Para adicionar 2/x + 3/y, basta somar os numeradores (2+3) e os denominadores (x+y), obtendo 5/(x+y)'. Isso está correto?",
+        options: ["Sim, essa é a regra básica de adição.", "Sim, mas só funciona se x e y forem pares.", "Não, isso é Falso. Quando os denominadores são diferentes, devemos achar o MMC (mínimo múltiplo comum) e cruzar os valores.", "Não, pois o numerador resultante seria 6, não 5."],
+        correct: 2,
+        explanation: { correct: "Você NUNCA deve somar denominadores diferentes. O correto seria o MMC algébrico, ficando (2y + 3x) / xy.", options: ["Errado, só podemos somar direto se o denominador for IDÊNTICO.", "Falso.", "Resposta correta.", "Não se multiplica 2x3 na soma direta dos numeradores (o que também estaria errado)."] }
+    },
+
+    // MÉDIAS (11-20) - Produtos Notáveis, Simplificações Intermediárias, Geometria e Área
+    {
+        id: 11, level: "Médio",
+        text: "Condição de existência avançada (Q01-C): Na fração (x + 5) / (x² - 16), o denominador possui um 'x' ao quadrado. Quais valores de x tornam essa expressão inexistente (zeram o denominador)?",
+        options: ["Apenas x ≠ 16", "x ≠ 4 e x ≠ -4", "Apenas x ≠ -5", "x ≠ 8 e x ≠ -8"],
+        correct: 1,
+        explanation: { correct: "Iguale a zero: x² - 16 = 0  →  x² = 16. O 'x' pode ser a raiz quadrada positiva (+4) ou a negativa (-4), pois ambos ao quadrado dão 16.", options: ["16 é o quadrado de 4.", "Resposta correta.", "-5 zera o numerador, o que é válido.", "8 ao quadrado daria 64."] }
+    },
+    {
+        id: 12, level: "Médio",
+        text: "Baseado na Questão 3: 'A fração (x² - 25) / (x - 5) pode ser simplificada para a expressão (x + 5)'. Isso é Verdadeiro ou Falso? Dica: Fatore o numerador (diferença de quadrados).",
+        options: ["Falso, pois o numerador não pode ser fatorado.", "Falso, a resposta correta é (x - 5).", "Verdadeiro. Fatorando o numerador temos (x+5)(x-5). Cortando o (x-5) de cima com o de baixo, sobra apenas (x+5).", "Verdadeiro, porque 25 dividido por 5 é 5, e a letra x é mantida."],
+        correct: 2,
+        explanation: { correct: "x² - 25 é um produto notável. Ele vira (x + 5) · (x - 5). Ao dividir por (x - 5), cancelamos os termos idênticos e resta (x + 5).", options: ["Pode ser fatorado sim.", "Cancelaria o errado.", "Resposta correta.", "O raciocínio matemático para chegar na resposta correta (fatoração e corte) não é 'dividir o 25 pelo 5'."] }
+    },
+    {
+        id: 13, level: "Médio",
+        text: "Simplifique a fração algébrica do exercício 05-A: (x² - 36) / (x - 6). Utilize a técnica da diferença de quadrados.",
+        options: ["x - 30", "x + 6", "x - 6", "x² - 6"],
+        correct: 1,
+        explanation: { correct: "O numerador x² - 36 fatora para (x + 6)(x - 6). Ao dividir por (x - 6), o termo negativo é cancelado em cima e embaixo, restando apenas (x + 6).", options: ["Conta sem sentido matemático.", "Resposta correta.", "Se sobrasse x-6, o numerador teria que ser (x-6)². ", "A potência é destruída na fatoração e cancelamento."] }
+    },
+    {
+        id: 14, level: "Médio",
+        text: "Simplifique a fração da questão 05-B: (x² + 8x + 16) / (x + 4). Dica: O numerador é um Trinômio Quadrado Perfeito.",
+        options: ["x + 4", "x + 8", "x - 4", "x² + 4"],
+        correct: 0,
+        explanation: { correct: "O numerador x² + 8x + 16 equivale a (x + 4)². Ou seja, (x + 4)(x + 4). Cortando um (x + 4) de cima com o de baixo, sobra exatamente (x + 4).", options: ["Resposta correta.", "8 é o termo central somado, não a base.", "O sinal do termo central é positivo (+8x), então a base é (+4).", "A potência não se mantém assim."] }
+    },
+    {
+        id: 15, level: "Médio",
+        text: "Na questão 01-D, determine os valores que a variável NÃO pode assumir para a fração: (2x - 1) / (x² - 9x + 20). Dica: Resolva a equação do 2º grau x² - 9x + 20 = 0 (Soma=9 e Produto=20).",
+        options: ["x ≠ 2 e x ≠ 10", "x ≠ -4 e x ≠ -5", "x ≠ 4 e x ≠ 5", "x ≠ 9 e x ≠ 20"],
+        correct: 2,
+        explanation: { correct: "As raízes da equação do denominador indicam os valores proibidos. Dois números que somados dão 9 e multiplicados dão 20 são 4 e 5. Portanto, x ≠ 4 e x ≠ 5.", options: ["Soma dá 12, Produto 20.", "Soma daria -9 e Produto 20.", "Resposta correta.", "Confusão com os coeficientes da equação."] }
+    },
+    {
+        id: 16, level: "Médio",
+        text: "A questão 06 fala da área de uma praça cujos lados medem 9/(2x) e 4x/3. Ao multiplicar essas frações para achar a área: (9/2x) · (4x/3), qual a expressão OBTIDA e SIMPLIFICADA?",
+        options: ["13x / 5x", "36x / 6x, que simplifica para 6", "6x / 36, que simplifica para x/6", "36x² / 6x²"],
+        correct: 1,
+        explanation: { correct: "Numerador: 9 · 4x = 36x. Denominador: 2x · 3 = 6x. A fração fica 36x / 6x. Cortando o 'x' e dividindo 36 por 6, obtemos a constante 6.", options: ["Isso seria se você tentasse somar em cima e embaixo.", "Resposta correta.", "A ordem da fração foi invertida.", "A multiplicação de constantes por x não gera x²."] }
+    },
+    {
+        id: 17, level: "Médio",
+        text: "Continuando a questão anterior da praça: Sabendo que a área simplificada resultou no número 6, determine o valor numérico dessa área se a prefeitura decidir que o x = 5.",
+        options: ["30", "11", "6", "Não existe área para x=5."],
+        correct: 2,
+        explanation: { correct: "Como a expressão original foi totalmente simplificada e o 'x' foi cancelado, a área da praça será sempre 6, não importando o valor de x (desde que x ≠ 0). Logo, se x=5, a área continua sendo 6.", options: ["Seria se a área fosse 6x (6*5=30).", "Seria se fosse 6+x.", "Resposta correta.", "O x não está zerando o denominador, então a área existe."] }
+    },
+    {
+        id: 18, level: "Médio",
+        text: "No exercício do Painel (Q02), você descobriu que a expressão da Área resultava no número 2. A questão 02-C pergunta: Qual será a área do painel quando x = 4?",
+        options: ["8", "6", "4", "2"],
+        correct: 3,
+        explanation: { correct: "Novamente, a expressão 6x / 3x foi simplificada cortando os 'x', resultando na constante 2. Não importa o valor que você dê para 'x', a resposta final é sempre 2.", options: ["Multiplicou por 4.", "Somou com 4.", "Achou que a área virava o próprio x.", "Resposta correta."] }
+    },
+    {
+        id: 19, level: "Médio",
+        text: "No treino de ciclismo (Q07), o tempo no primeiro trecho é 4 / (x + 2) e no segundo trecho é 3 / (x - 1). Quais valores numéricos devem ser EXCLUÍDOS para que as expressões do tempo existam?",
+        options: ["x ≠ 4 e x ≠ 3", "x ≠ 2 e x ≠ -1", "x ≠ -2 e x ≠ 1", "Nenhum valor precisa ser excluído."],
+        correct: 2,
+        explanation: { correct: "Avaliamos os denominadores de cada trecho. Trecho 1: x + 2 = 0 → x ≠ -2. Trecho 2: x - 1 = 0 → x ≠ 1. Esses são os dois valores excluídos.", options: ["Confundiu os numeradores com as restrições.", "Inverteu os sinais.", "Resposta correta.", "Toda fração com letra no denominador exige exclusão de raízes."] }
+    },
+    {
+        id: 20, level: "Médio",
+        text: "Exercício 04 (Adição com x no denominador): Para achar o tempo total das camisetas, some as etapas: (3 / x) + (2 / (x + 1)). Qual o denominador comum (MMC Algébrico) para juntar essas frações?",
+        options: ["x + (x + 1)", "x · (x + 1)", "2x + 1", "Apenas 'x'"],
+        correct: 1,
+        explanation: { correct: "Quando os denominadores não têm nada em comum, o MMC é simplesmente a multiplicação deles: x multiplicado por (x + 1).", options: ["O MMC algébrico é multiplicação, não soma.", "Resposta correta.", "Isso seria se você somasse x com x+1.", "Não abrange a segunda fração."] }
+    },
+
+    // DIFÍCEIS (21-30) - Adição Complexa, Subtração, Divisão e Fatoração Dupla
+    {
+        id: 21, level: "Difícil",
+        text: "Resolvendo a adição do tempo das camisetas (Q04): (3 / x) + (2 / (x + 1)). Com o MMC sendo x(x+1), qual a FRAÇÃO ÚNICA resultante na parte de cima (numerador) da resposta?",
+        image: `<svg viewBox="0 0 200 60" width="200" height="60">
+                <text x="10" y="35" font-size="20" font-weight="bold" fill="#047857">3/x</text>
+                <text x="60" y="35" font-size="20" font-weight="bold" fill="#0F766E">+</text>
+                <text x="80" y="35" font-size="20" font-weight="bold" fill="#047857">2/(x+1)</text>
+                </svg>`,
+        options: ["5", "3x + 2", "5x + 3", "5x + 2"],
+        correct: 2,
+        explanation: { correct: "Cruzando e multiplicando: O 3 multiplica o (x+1) ficando (3x + 3). O 2 multiplica o x ficando (2x). Juntando os dois em cima: 3x + 3 + 2x = 5x + 3.", options: ["Somou só numeradores (erro crasso).", "Multiplicação incompleta.", "Resposta correta.", "Esqueceu de multiplicar o 3 pelo 1."] }
+    },
+    {
+        id: 22, level: "Difícil",
+        text: "A questão 04-C pede para determinar o tempo total das camisetas usando a fração algébrica que você encontrou: (5x + 3) / [x(x + 1)], sabendo que o valor de x = 2.",
+        options: ["13 / 6", "10 / 4", "13 / 2", "5 / 6"],
+        correct: 0,
+        explanation: { correct: "Substitua o x por 2. Numerador: 5(2) + 3 = 10 + 3 = 13. Denominador: 2(2 + 1) = 2(3) = 6. Resultado: 13 / 6.", options: ["Resposta correta.", "Substituição errada no denominador (fez x+x).", "Denominador multiplicou apenas pelo x externo.", "Soma errada no numerador."] }
+    },
+    {
+        id: 23, level: "Difícil",
+        text: "A questão 07 pede para somar os tempos de ciclismo: 4 / (x + 2) + 3 / (x - 1). Qual será a fração única no numerador dessa operação?",
+        options: ["7", "7x - 4", "7x + 2", "7x + 10"],
+        correct: 2,
+        explanation: { correct: "MMC é (x+2)(x-1). Cruzando: 4(x - 1) + 3(x + 2) = 4x - 4 + 3x + 6. Juntando os iguais: 4x + 3x = 7x. E os números: -4 + 6 = 2. Logo, 7x + 2.", options: ["Somou diretamente numeradores.", "Errou o sinal do 3x2.", "Resposta correta.", "Somou +4 com +6, errando o sinal da multiplicação 4(-1)."] }
+    },
+    {
+        id: 24, level: "Difícil",
+        text: "Questão 09 (Pacote de Formatura): Um estudante resolveu subtrair o Pacote 1 (180/x) pelo Pacote 2 (120/(x+5)). Como fica o NUMERADOR dessa diferença (180/x) - (120/(x+5))?",
+        options: ["60", "60x + 900", "300x + 900", "180x - 600"],
+        correct: 1,
+        explanation: { correct: "MMC é x(x+5). Cruzando: 180(x + 5) - 120(x) = 180x + 900 - 120x = 60x + 900.", options: ["Subtraiu apenas os números (180-120).", "Resposta correta.", "Somou o 180x com o 120x, mas era subtração.", "Errou a conta básica e cruzamento."] }
+    },
+    {
+        id: 25, level: "Difícil",
+        text: "Na Questão 10 da foto (VP5), você recebeu a seguinte fração para simplificar utilizando dupla fatoração: (x² - 10x + 25) / (x² - 25). Qual a resposta final após o corte?",
+        image: `<svg viewBox="0 0 200 60" width="200" height="60">
+                <text x="100" y="20" font-size="16" font-weight="bold" font-family="monospace" fill="#047857" text-anchor="middle">x² - 10x + 25</text>
+                <line x1="10" y1="30" x2="190" y2="30" stroke="#0F766E" stroke-width="2"/>
+                <text x="100" y="50" font-size="16" font-weight="bold" font-family="monospace" fill="#047857" text-anchor="middle">x² - 25</text>
+                </svg>`,
+        options: ["-10x", "(x - 5) / (x + 5)", "(x + 5) / (x - 5)", "1"],
+        correct: 1,
+        explanation: { correct: "O numerador vira (x-5)². O denominador vira (x+5)(x-5). A montagem é: (x-5)(x-5) / (x+5)(x-5). Cortando um (x-5) de cada, sobram (x-5) no topo e (x+5) na base.", options: ["Cancelamento incorreto direto das pontas.", "Resposta correta.", "Inverteu o numerador e denominador (sinal).", "Os sinais das bases são diferentes, não cancelam tudo."] }
+    },
+    {
+        id: 26, level: "Difícil",
+        text: "Na mesma fração anterior: (x² - 10x + 25) / (x² - 25), o desafio exigia indicar QUAIS valores de x NÃO PODEM ser utilizados na expressão original.",
+        options: ["x ≠ 10 e x ≠ 25", "x ≠ 25 e x ≠ -25", "x ≠ 5 e x ≠ -5", "Nenhum."],
+        correct: 2,
+        explanation: { correct: "O denominador original é x² - 25. Fatorando ele, temos (x+5)(x-5). Se x for 5, a segunda parte zera. Se x for -5, a primeira parte zera. Ambos os valores quebram a fração.", options: ["Analisou a parte de cima, não de baixo.", "Analisou o 25 como raiz e não quadrado.", "Resposta correta.", "Raízes de denominador sempre devem ser excluídas."] }
+    },
+    {
+        id: 27, level: "Difícil",
+        text: "Questão 08 (A Mais Complexa da Prova): Temos a divisão: [(x² - 16) / (x² + 5x + 4)] ÷ [(x - 4) / (x + 1)]. O primeiro passo é fatorar. Como fica o primeiro bloco (x²-16)/(x²+5x+4) totalmente fatorado?",
+        options: ["(x - 16) / (x + 4)", "(x + 4)(x - 4) / (x + 4)(x + 1)", "x² / (x + 1)", "(x - 4) / (x + 5)"],
+        correct: 1,
+        explanation: { correct: "Numerador: x²-16 vira (x+4)(x-4). Denominador: x²+5x+4 precisa de dois números que somam 5 e multiplicam 4 (que são 4 e 1), virando (x+4)(x+1).", options: ["Fatoração errada.", "Resposta correta.", "Cancelamento forçado.", "Não usou as propriedades de soma e produto."] }
+    },
+    {
+        id: 28, level: "Difícil",
+        text: "Continuando a questão 08. O primeiro bloco fatorado e simplificado ficou: (x - 4) / (x + 1). Agora, divida isso pelo segundo bloco: [(x - 4) / (x + 1)] ÷ [(x - 4) / (x + 1)]. Qual o resultado oficial?",
+        options: ["(x - 4)² / (x + 1)²", "1", "-1", "0"],
+        correct: 1,
+        explanation: { correct: "Qualquer coisa (exceto zero) dividida por ela mesma é sempre 1! (Ou, virando pra multiplicação: o primeiro vezes o segundo de cabeça para baixo = corta tudo e sobra 1).", options: ["Isso seria se estivesse multiplicando sem inverter.", "Resposta correta.", "Os sinais são idênticos.", "Divisão de idênticos dá 1."] }
+    },
+    {
+        id: 29, level: "Difícil",
+        text: "Desafio extra de Fatoração: Para simplificar a fração (x² - 9) / (x² + 6x + 9), você usará os mesmos produtos notáveis das provas. Qual o resultado final?",
+        options: ["(x - 3) / (x + 3)", "(x + 3) / (x - 3)", "-1", "(x - 9) / (x + 6)"],
+        correct: 0,
+        explanation: { correct: "Numerador: Diferença (x+3)(x-3). Denominador: Quadrado perfeito (x+3)². Cortando o (x+3), fica (x-3) em cima e (x+3) embaixo.", options: ["Resposta correta.", "Inverteu a posição dos sinais (cortou errado).", "Sinais não espelham negativo exato.", "Erro grosseiro de fatoração."] }
+    },
+    {
+        id: 30, level: "Difícil",
+        text: "Análise Conceitual Profunda: Se uma fração algébrica como (6x) / (3x) é totalmente simplificada cortando os 'x' e resultando no número '2', a regra de condição de existência (x ≠ 0) deixa de valer para essa conta?",
+        options: ["Sim, pois o 'x' sumiu, então não há mais perigo.", "Não! A regra é feita na expressão ORIGINAL. Como ela nasceu com x embaixo, o x=0 continua sendo proibido para todo o processo da conta.", "Sim, a simplificação serve justamente para consertar divisões por zero.", "Não existe regra de condição de existência para resultados números inteiros."],
+        correct: 1,
+        explanation: { correct: "A essência (DNA) da fração sempre importa! A restrição e análise são feitas no problema original. Se x era zero no início, a conta nunca poderia ter começado para você poder cortar o x depois.", options: ["O desaparecimento na simplificação não apaga o passado algébrico.", "Resposta correta.", "Nenhuma regra matemática conserta a divisão por zero.", "A regra é da fração original."] }
+    }
+];
+
+const storageKey = 'promover_matematica_8ano_fracoes';
+let currentQuestion = 0;
+let savedAnswers = localStorage.getItem(storageKey);
+let userAnswers = savedAnswers ? JSON.parse(savedAnswers) : null;
+
+// TRAVA DE SEGURANÇA
+if (!userAnswers || userAnswers.length !== questions.length) {
+    userAnswers = new Array(questions.length).fill(null);
+}
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+
+    if(mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+    }
+    window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+    if(questions.length === 0) return;
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+
+    let badgeClass = '';
+    if(q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if(q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); padding: 15px; border-radius: 12px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+        </div>
+        
+        ${q.image ? `<div class="svg-wrapper">${q.image}</div>` : ''}
+
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `
+                <button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `
+            }).join('')}
+        </div>
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '☑ Resposta Correta!' : '☒ Resposta Incorreta!'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>O Correto é:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top: 10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                ${q.explanation.correct}
+            </div>
+            <div style="margin-top:15px; border-top:1px dashed var(--border-color); padding-top:10px;">
+                <small style="color:var(--theme-dark);"><strong>Análise dos Erros:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>(${letters[i]})</strong> ${exp}</div>` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>
+    `;
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    userAnswers[currentQuestion] = idx;
+    localStorage.setItem(storageKey, JSON.stringify(userAnswers));
+
+    if (idx === questions[currentQuestion].correct) {
+        const duration = 1500;
+        const end = Date.now() + duration;
+        (function frame() {
+            confetti({ particleCount: 5, angle: 60, spread: 55, origin: {x: 0, y: 0.6 }, colors: ['#047857', '#10B981', '#0F766E', '#ECFCCB'] });
+            confetti({ particleCount: 5, angle: 120, spread: 55, origin: {x: 1, y: 0.6 }, colors: ['#047857', '#10B981', '#0F766E', '#ECFCCB'] });
+            if (Date.now() < end) { requestAnimationFrame(frame); }
+        }());
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    renderQuestion();
+    renderMap();
+}
+
+function renderMap() {
+    if(questions.length === 0) return;
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            activeDot.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (window.confetti) confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar Revisão VP5";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Avançar";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct/questions.length) * 100);
+    if (window.confetti) confetti.reset();
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você acertou ${correct} de ${questions.length} questões algébricas.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "⭐⭐⭐" : percent >= 60 ? "⭐⭐" : "⭐";
+
+    let summary = '<div style="text-align:left; margin-top:20px;">';
+    if (percent < 80) {
+        summary += '<div style="background:var(--wrong-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--wrong-border); color:var(--wrong-border);"><strong>⚠ Atenção na Base Algébrica!</strong> Seu desempenho ficou abaixo de 80%. Para gabaritar a VP5, você precisa treinar mais a fatoração e os cancelamentos. Use papel para refazer as questões erradas!</div>';
+        document.getElementById('action-buttons').innerHTML = '<button class="btn-action" onclick="reset()"> Limpar Histórico e Refazer Revisão</button>';
+    } else {
+        summary += '<div style="background:var(--correct-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--correct-border); color:var(--correct-border);"><strong>🏆 Domínio Algébrico Excelente!</strong> Você demonstrou uma visão afiada sobre MMC algébrico, restrições matemáticas e fatoração de trinômios. Muito bem!</div>';
+        document.getElementById('action-buttons').innerHTML = '<button class="btn-action" onclick="reset()"> Refazer Revisão (Zerar Histórico)</button>';
+    }
+
+    if (correct < questions.length) {
+        summary += '<h4 style="margin-bottom:10px; color:var(--text-color);">Mapa dos seus erros para correção em caderno:</h4>';
+        questions.forEach((q, i) => {
+            if(userAnswers[i] !== q.correct && userAnswers[i] !== null) {
+                summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
+                <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
+                <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">O que você marcou: ${q.options[userAnswers[i]]}</span>
+                <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">Fatoração Correta: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    localStorage.removeItem(storageKey);
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
+</script>
+</body>
+</html>
+```eof
