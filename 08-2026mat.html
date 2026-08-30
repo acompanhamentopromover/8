@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8º Ano - Razão, Proporção e Regra de Três</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --text-color: #111111;
+            --border-color: #111111;
+            --white: #FFFFFF;
+            
+            --theme-light: #bfdbfe; /* Azul pastel */
+            --theme-medium: #60a5fa; /* Azul médio */
+            --theme-dark: #111111; /* Preto sólido */
+            --theme-contrast: #fbbf24; /* Amarelo vibrante */
+            
+            --correct-bg: #86efac;
+            --wrong-bg: #fca5a5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; padding: 20px 15px 120px 15px;
+            background-image: linear-gradient(#e5e5e5 1px, transparent 1px), linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .container { 
+            width: 100%; max-width: 650px; display: flex; flex-direction: column; gap: 20px; 
+        }
+
+        .logo-header { text-align: left; margin-bottom: 10px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+        
+        h1 { 
+            font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: -0.5px;
+        }
+        
+        .subtitle { 
+            font-size: 1rem; font-weight: 600; color: #555;
+        }
+
+        .toggle-container { 
+            display: flex; gap: 10px; position: sticky; top: 10px; z-index: 50; 
+        }
+        
+        .toggle-btn { 
+            flex: 1; padding: 12px 0; border: 2px solid var(--border-color);
+            background: var(--white); font-weight: 700; font-size: 1rem;
+            box-shadow: 3px 3px 0px var(--border-color); cursor: pointer;
+            transition: all 0.1s; border-radius: 4px;
+        }
+        
+        .toggle-btn.active { 
+            background: var(--theme-dark); color: var(--white);
+            transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--border-color); 
+        }
+        
+        .view-section { display: none; flex-direction: column; gap: 25px; }
+        .view-section.active { display: flex; }
+
+        .theory-box { 
+            background: var(--white); border: 2px solid var(--border-color);
+            padding: 25px; box-shadow: 4px 4px 0px var(--border-color);
+            border-radius: 6px; font-weight: 500; line-height: 1.6;
+        }
+        
+        .theory-box h3 { 
+            font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem;
+            border-bottom: 2px solid #000; padding-bottom: 8px;
+            margin-bottom: 15px; display: inline-block;
+        }
+        
+        .highlight-box { 
+            background: var(--theme-light); border: 2px solid #000;
+            padding: 15px; font-weight: 600; border-radius: 4px;
+            margin: 15px 0; 
+        }
+        
+        .example-box {
+            background: var(--white); border: 2px dashed #666;
+            padding: 15px; font-size: 0.95rem; margin-top: 15px; border-radius: 4px;
+        }
+
+        .svg-container {
+            width: 100%; display: flex; justify-content: center; margin: 15px 0;
+            background: var(--bg-color); border: 2px solid #000; border-radius: 4px; padding: 15px;
+        }
+
+        .frac {
+            display: inline-flex; flex-direction: column; align-items: center;
+            vertical-align: middle; margin: 0 2px; font-size: 0.9em; line-height: 1.2;
+        }
+        .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px; width: 100%; text-align: center; }
+        .frac .den { padding: 0 3px; width: 100%; text-align: center; }
+
+        .quiz-question-card { 
+            background: var(--white); border: 2px solid #000; border-radius: 6px;
+            padding: 25px; box-shadow: 4px 4px 0px #000; margin-bottom: 10px;
+        }
+        
+        .difficulty-badge { 
+            font-size: 0.8rem; border: 1px solid #000; background: var(--theme-contrast);
+            padding: 3px 10px; font-weight: 700; text-transform: uppercase;
+            display: inline-block; margin-bottom: 15px; border-radius: 20px;
+        }
+        
+        .option-btn { 
+            width: 100%; text-align: left; background: var(--bg-color);
+            border: 2px solid #000; padding: 12px; margin-bottom: 10px; font-weight: 600;
+            font-size: 0.95rem; cursor: pointer; border-radius: 4px;
+            display: flex; align-items: center; transition: all 0.1s;
+        }
+        
+        .option-btn:hover:not(:disabled) { 
+            background: var(--white); box-shadow: 2px 2px 0px var(--theme-medium); 
+        }
+        
+        .option-btn.correct { background: var(--correct-bg); border-color: #000; }
+        .option-btn.wrong { background: var(--wrong-bg); opacity: 0.7;}
+        .option-btn.disabled { pointer-events: none; }
+        
+        .opt-circle { 
+            width: 28px; height: 28px; border: 2px solid #000; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-weight: 700;
+            margin-right: 12px; background: var(--white); flex-shrink: 0; font-size: 0.85rem;
+        }
+        
+        .btn-action { 
+            width: 100%; background: var(--theme-medium); border: 2px solid #000; 
+            padding: 15px; font-weight: 700; color: #000; text-transform: uppercase; 
+            box-shadow: 4px 4px 0px #000; font-size: 1.1rem; cursor: pointer; 
+            transition: all 0.1s; border-radius: 4px;
+        }
+        
+        .btn-action:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0px #000; }
+
+        .quiz-footer { 
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: var(--white); border-top: 2px solid #000; padding: 15px;
+            display: none; justify-content: space-between; z-index: 100;
+            box-shadow: 0px -4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .nav-btn { 
+            background: var(--white); border: 2px solid #000; padding: 8px 20px;
+            font-weight: 700; border-radius: 4px; cursor: pointer; 
+        }
+
+        .progress-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+            background: #e5e5e5;
+        }
+        .progress-fill {
+            height: 100%; background: var(--theme-medium); width: 0%;
+            transition: width 0.3s ease;
+        }
+        .results-box {
+            text-align: center; padding: 30px; background: var(--white);
+            border: 2px solid #000; border-radius: 6px; box-shadow: 4px 4px 0px #000;
+            margin-top: 20px; display: none; flex-direction: column; gap: 15px;
+            align-items: center;
+        }
+        .reset-btn {
+            background: var(--wrong-bg); border: 2px solid #000; padding: 12px 20px;
+            font-weight: 700; border-radius: 4px; cursor: pointer;
+            box-shadow: 2px 2px 0px #000; margin-top: 10px; max-width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="logo-header">
+            <h1>Matemática 1 - 8º Ano</h1>
+            <div class="subtitle">Razão, Proporção e Regra de Três</div>
+        </header>
+
+        <div class="toggle-container">
+            <button class="toggle-btn active" id="btnExp" onclick="changeView('explanation')">Resumo & Teoria</button>
+            <button class="toggle-btn" id="btnPrac" onclick="changeView('practice')">Simulado (15Q)</button>
+        </div>
+
+        <main id="viewExplanation" class="view-section active">
+            
+            <div class="theory-box">
+                <h3>1. Razão e Razões Especiais</h3>
+                <p><strong>Razão</strong> é a comparação entre duas grandezas por meio de uma divisão. Lemos "a está para b".</p>
+                <div class="highlight-box" style="text-align: center;">
+                    Razão = <span class="frac"><span class="num">a</span><span class="den">b</span></span>
+                </div>
+                
+                <p style="margin-top: 10px;">Existem razões tão comuns que recebem nomes especiais:</p>
+                <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                    <li><strong>Velocidade Média:</strong> Razão entre distância e tempo. <br>V<sub>m</sub> = <span class="frac"><span class="num">Distância</span><span class="den">Tempo</span></span></li>
+                    <li><strong>Densidade:</strong> Razão entre massa e volume. <br>d = <span class="frac"><span class="num">Massa</span><span class="den">Volume</span></span></li>
+                    <li><strong>Escala:</strong> Razão entre a medida no desenho (mapa) e a medida real. <br>E = <span class="frac"><span class="num">Desenho</span><span class="den">Real</span></span></li>
+                </ul>
+            </div>
+
+            <div class="theory-box">
+                <h3>2. Grandezas: GDP e GDI</h3>
+                <p>Uma <strong>Proporção</strong> é a igualdade entre duas razões. Aplicamos a regra do "cruzamento" para resolver. Ao analisar problemas, observe o comportamento das grandezas:</p>
+                
+                <div class="svg-container">
+                    <svg viewBox="0 0 300 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg">
+                        <!-- GDP -->
+                        <rect x="10" y="10" width="130" height="140" fill="#bfdbfe" rx="8" stroke="#000" stroke-width="2"/>
+                        <text x="75" y="30" text-anchor="middle" font-weight="bold" font-size="14">GDP</text>
+                        <text x="75" y="45" text-anchor="middle" font-size="11">Diretamente Proporcional</text>
+                        <path d="M 50 120 L 50 65" stroke="#16a34a" stroke-width="4" marker-end="url(#arrow-green)"/>
+                        <path d="M 100 120 L 100 65" stroke="#16a34a" stroke-width="4" marker-end="url(#arrow-green)"/>
+                        <text x="75" y="145" text-anchor="middle" font-size="11">Ambas sobem ou descem</text>
+
+                        <!-- GDI -->
+                        <rect x="160" y="10" width="130" height="140" fill="#fca5a5" rx="8" stroke="#000" stroke-width="2"/>
+                        <text x="225" y="30" text-anchor="middle" font-weight="bold" font-size="14">GDI</text>
+                        <text x="225" y="45" text-anchor="middle" font-size="11">Inversamente Proporc.</text>
+                        <path d="M 200 120 L 200 65" stroke="#16a34a" stroke-width="4" marker-end="url(#arrow-green)"/>
+                        <path d="M 250 65 L 250 120" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow-red)"/>
+                        <text x="225" y="145" text-anchor="middle" font-size="11">Uma sobe, a outra desce</text>
+
+                        <defs>
+                            <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+                            </marker>
+                            <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="example-box">
+                    <strong>Exemplo GDI:</strong> Velocidade e Tempo. Se você dobra a velocidade (Sobe ⬆️), o tempo da viagem cai pela metade (Desce ⬇️). Quando montamos a proporção da GDI, devemos <strong>inverter</strong> uma das frações!
+                </div>
+            </div>
+
+            <div class="theory-box">
+                <h3>3. Regra de Três (RTS e RTC)</h3>
+                <p>A <strong>Regra de Três Simples (RTS)</strong> envolve duas grandezas. A <strong>Composta (RTC)</strong> envolve três ou mais.</p>
+                
+                <div class="highlight-box">
+                    <strong>O Passo a Passo da Regra de Três:</strong><br>
+                    1. Separe as grandezas em colunas.<br>
+                    2. Coloque uma seta (⬆️) na coluna do "x".<br>
+                    3. Compare cada grandeza com a do "x" (é GDP ou GDI?).<br>
+                    4. Monte a equação igualando a fração do "x" ao produto das outras (invertendo as GDIs).
+                </div>
+                
+                <div class="example-box">
+                    <strong>Exemplo RTC:</strong> 4 pedreiros constroem 20m de muro em 5 dias. 5 pedreiros farão 30m em quantos dias?<br><br>
+                    <strong>Tabela:</strong><br>
+                    Pedreiros ⬇️ | Muro ⬆️ | Dias (x) ⬆️<br>
+                    4 ....................| 20 ...........| 5<br>
+                    5 ....................| 30 ...........| x<br><br>
+                    
+                    <strong>Comparando com DIAS:</strong><br>
+                    - Mais dias ➔ Constrói MAIS muro (GDP).<br>
+                    - Mais dias ➔ Precisa de MENOS pedreiros (GDI, inverte).<br><br>
+                    
+                    <span class="frac"><span class="num">5</span><span class="den">x</span></span> = <span class="frac"><span class="num">5</span><span class="den">4</span></span> (invertido) × <span class="frac"><span class="num">20</span><span class="den">30</span></span>
+                </div>
+            </div>
+
+            <button class="btn-action" onclick="changeView('practice')">
+                Ir Para as 15 Questões
+            </button>
+        </main>
+
+        <main id="viewPractice" class="view-section">
+            <div id="quizContainer"></div>
+            <div id="resultsContainer" class="results-box"></div>
+        </main>
+    </div>
+
+    <!-- RODAPÉ DE NAVEGAÇÃO -->
+    <footer class="quiz-footer" id="quizFooter">
+        <div class="progress-container"><div class="progress-fill" id="progressFill"></div></div>
+        <button class="nav-btn" id="btnPrev" onclick="navigate(-1)">← Anterior</button>
+        <span id="qCount" style="font-weight: 700; align-self: center;">1/15</span>
+        <button class="nav-btn" style="background: var(--theme-contrast);" id="btnNext" onclick="navigate(1)">Próxima →</button>
+    </footer>
+
+    <script>
+        const questionsDatabase = [
+            {
+                level: "Razão",
+                text: "Em uma sala de aula há 15 meninos e 20 meninas. Qual é a razão entre o número de meninos e o total de alunos da sala?",
+                options: [
+                    '<span class="frac"><span class="num">3</span><span class="den">4</span></span>',
+                    '<span class="frac"><span class="num">3</span><span class="den">7</span></span>',
+                    '<span class="frac"><span class="num">4</span><span class="den">7</span></span>',
+                    '<span class="frac"><span class="num">15</span><span class="den">20</span></span>'
+                ],
+                correctIndex: 1,
+                explanation: { correctText: "O total de alunos é 15 + 20 = 35. A razão meninos/total é 15/35. Simplificando por 5, obtemos 3/7." }
+            },
+            {
+                level: "Razão",
+                text: "Um terreno retangular tem 50 cm de comprimento no desenho e 2 metros de largura. Para achar a razão do comprimento para a largura, que cuidado devemos ter antes?",
+                options: [
+                    "Apenas dividir 50 por 2, obtendo 25.",
+                    "Somar as duas medidas.",
+                    "Igualar as unidades de medida (ex: transformar 2 m em 200 cm).",
+                    "Multiplicar 50 por 2."
+                ],
+                correctIndex: 2,
+                explanation: { correctText: "Para criar uma razão entre grandezas de mesma espécie (comprimento), elas OBRIGATORIAMENTE devem estar na mesma unidade." }
+            },
+            {
+                level: "Razões Especiais: Densidade",
+                text: "Um cubo maciço de ferro possui uma massa de 780 g e um volume de 100 cm³. Qual é a densidade desse cubo?",
+                options: [
+                    "7,8 g/cm³",
+                    "78 g/cm³",
+                    "0,78 g/cm³",
+                    "7800 g/cm³"
+                ],
+                correctIndex: 0,
+                explanation: { correctText: "Densidade = Massa / Volume. 780 / 100 = 7,8 g/cm³." }
+            },
+            {
+                level: "Razões Especiais: Velocidade",
+                text: "Durante uma viagem de férias, a família de João percorreu a distância de 240 km em 3 horas ininterruptas. Qual foi a velocidade média do carro?",
+                options: [
+                    "70 km/h",
+                    "90 km/h",
+                    "80 km/h",
+                    "120 km/h"
+                ],
+                correctIndex: 2,
+                explanation: { correctText: "Velocidade = Distância / Tempo. 240 km / 3 h = 80 km/h." }
+            },
+            {
+                level: "Razões Especiais: Escala",
+                text: "Em um mapa construído na escala 1 : 500.000, a distância entre duas cidades A e B é de 4 cm. Qual a distância real entre essas cidades em quilômetros?",
+                options: [
+                    "200 km",
+                    "2.000 km",
+                    "20 km",
+                    "2 km"
+                ],
+                correctIndex: 2,
+                explanation: { correctText: "Real = Desenho × Escala. 4 × 500.000 = 2.000.000 cm. Convertendo cm para km (cortando 5 zeros), temos 20 km." }
+            },
+            {
+                level: "Proporção",
+                text: 'Determine o valor de x na seguinte proporção: <span class="frac"><span class="num">x</span><span class="den">12</span></span> = <span class="frac"><span class="num">5</span><span class="den">6</span></span>',
+                options: [
+                    "x = 10",
+                    "x = 12",
+                    "x = 8",
+                    "x = 6"
+                ],
+                correctIndex: 0,
+                explanation: { correctText: "Multiplicando cruzado: 6x = 12 × 5 ➔ 6x = 60 ➔ x = 10." }
+            },
+            {
+                level: "Classificação de Grandezas",
+                text: "Analise a relação entre as grandezas 'Quantidade de operários trabalhando' e 'Tempo para concluir uma obra'. Essa relação classifica-se como:",
+                options: [
+                    "Grandezas Diretamente Proporcionais (GDP)",
+                    "Não há proporcionalidade",
+                    "Grandezas Inversamente Proporcionais (GDI)",
+                    "Regra de três composta"
+                ],
+                correctIndex: 2,
+                explanation: { correctText: "Mais operários trabalhando (Sobe) concluem a obra em menos tempo (Desce). Se uma sobe e a outra desce na mesma proporção, é GDI." }
+            },
+            {
+                level: "RTS - GDP",
+                text: "Num açougue, 5 kg de carne custam R$ 150,00. Quanto custarão 8 kg da mesma carne?",
+                options: [
+                    "R$ 200,00",
+                    "R$ 240,00",
+                    "R$ 210,00",
+                    "R$ 300,00"
+                ],
+                correctIndex: 1,
+                explanation: { correctText: "As grandezas (Massa e Preço) são Diretamente Proporcionais. 5/8 = 150/x ➔ 5x = 1200 ➔ x = 240." }
+            },
+            {
+                level: "RTS - GDI",
+                text: "Uma única torneira gasta 6 horas para encher completamente um tanque. Se fossem utilizadas 3 torneiras iguais, em quanto tempo o tanque estaria cheio?",
+                options: [
+                    "2 horas",
+                    "18 horas",
+                    "3 horas",
+                    "4 horas"
+                ],
+                correctIndex: 0,
+                explanation: { correctText: "Grandezas Inversamente Proporcionais (mais torneiras = menos tempo). 1/3 = x/6 (inverte o x). 3x = 6 ➔ x = 2 horas." }
+            },
+            {
+                level: "Regra de Três Simples",
+                text: "Um operário recebe R$ 900,00 trabalhando durante 15 dias. Quanto ele receberá se trabalhar por 20 dias nas mesmas condições?",
+                options: [
+                    "R$ 1.100,00",
+                    "R$ 1.250,00",
+                    "R$ 1.200,00",
+                    "R$ 1.000,00"
+                ],
+                correctIndex: 2,
+                explanation: { correctText: "Mais dias = Mais dinheiro (GDP). 15/20 = 900/x ➔ 15x = 18000 ➔ x = 1200." }
+            },
+            {
+                level: "RTS - GDI",
+                text: "Viajando a uma velocidade de 80 km/h, um trem faz um percurso em 3 horas. Se a velocidade fosse aumentada para 120 km/h, em quanto tempo ele faria esse mesmo percurso?",
+                options: [
+                    "4,5 horas",
+                    "2,5 horas",
+                    "1,5 horas",
+                    "2 horas"
+                ],
+                correctIndex: 3,
+                explanation: { correctText: "Mais velocidade = Menos tempo (GDI). 80/120 = x/3 (inverte o tempo). 120x = 240 ➔ x = 2 horas." }
+            },
+            {
+                level: "Regra de Três Composta",
+                text: "Se 4 pedreiros constroem um muro de 20 m em 5 dias, quantos dias levarão 5 pedreiros para construir um muro de 30 m?",
+                options: [
+                    "7 dias",
+                    "6 dias",
+                    "8 dias",
+                    "4 dias"
+                ],
+                correctIndex: 1,
+                explanation: { correctText: "Dias é GDI com Pedreiros (inverte 4/5 para 5/4) e GDP com Muro (mantém 20/30). 5/x = (5/4) * (20/30) ➔ 5/x = 100/120 ➔ 5/x = 5/6 ➔ x = 6." }
+            },
+            {
+                level: "Regra de Três Composta",
+                text: "Em uma fábrica, 6 máquinas produzem 400 peças em 2 horas. Quantas máquinas serão necessárias para produzir 1000 peças em 5 horas?",
+                options: [
+                    "6 máquinas",
+                    "8 máquinas",
+                    "5 máquinas",
+                    "4 máquinas"
+                ],
+                correctIndex: 0,
+                explanation: { correctText: "Máquinas e Peças (GDP, mantém). Máquinas e Horas (GDI, inverte 2/5 para 5/2). 6/x = (400/1000)*(5/2) ➔ 6/x = (2/5)*(5/2) = 1 ➔ x = 6." }
+            },
+            {
+                level: "Regra de Três Composta",
+                text: "Para alimentar 15 cavalos durante 8 dias, são necessários 120 kg de ração. Quantos kg de ração serão necessários para alimentar 10 cavalos durante 12 dias?",
+                options: [
+                    "150 kg",
+                    "100 kg",
+                    "120 kg",
+                    "140 kg"
+                ],
+                correctIndex: 2,
+                explanation: { correctText: "Ração e Cavalos (GDP). Ração e Dias (GDP). Ambas mantêm. 120/x = (15/10) * (8/12) ➔ 120/x = (3/2) * (2/3) ➔ 120/x = 1 ➔ x = 120 kg." }
+            },
+            {
+                level: "Regra de Três Simples",
+                text: "Uma roda dá 80 voltas completas em 20 minutos. Mantendo o mesmo ritmo, quantas voltas ela dará em 1 hora?",
+                options: [
+                    "240 voltas",
+                    "160 voltas",
+                    "320 voltas",
+                    "400 voltas"
+                ],
+                correctIndex: 0,
+                explanation: { correctText: "Primeiro, converta 1 hora para 60 minutos. Tempo e Voltas são GDP. 20/60 = 80/x ➔ 1/3 = 80/x ➔ x = 240." }
+            }
+        ];
+
+        const SAVED_KEY = 'ifce_math_progress_8ano_p1';
+        let savedAnswers = new Array(15).fill(null);
+        try {
+            const localData = localStorage.getItem(SAVED_KEY);
+            if (localData) savedAnswers = JSON.parse(localData);
+        } catch (e) { console.error("Erro ao ler localStorage", e); }
+
+        const state = { currentIndex: 0, answers: savedAnswers };
+
+        function changeView(view) {
+            document.getElementById('viewExplanation').classList.remove('active');
+            document.getElementById('viewPractice').classList.remove('active');
+            document.getElementById('btnExp').classList.remove('active');
+            document.getElementById('btnPrac').classList.remove('active');
+            document.getElementById('quizFooter').style.display = 'none';
+
+            if (view === 'explanation') {
+                document.getElementById('viewExplanation').classList.add('active');
+                document.getElementById('btnExp').classList.add('active');
+            } else {
+                document.getElementById('viewPractice').classList.add('active');
+                document.getElementById('btnPrac').classList.add('active');
+                document.getElementById('quizFooter').style.display = 'flex';
+                renderQ();
+                updateProgress();
+                window.scrollTo(0,0);
+            }
+        }
+
+        function renderQ() {
+            const q = questionsDatabase[state.currentIndex];
+            const ans = state.answers[state.currentIndex];
+
+            const html = `
+                <div class="quiz-question-card">
+                    <div class="difficulty-badge">${q.level}</div>
+                    <h3 style="font-size:1.15rem; font-weight:700; margin-bottom: 20px; line-height: 1.4;">
+                        ${state.currentIndex + 1}. ${q.text}
+                    </h3>
+                    ${q.options.map((opt, i) => {
+                        let cls = '';
+                        if (ans !== null) {
+                            if (i === q.correctIndex) cls = 'correct';
+                            else if (i === ans) cls = 'wrong';
+                            else cls = 'disabled';
+                        }
+                        return `<button class="option-btn ${cls}" 
+                            onclick="answer(${i})" ${ans !== null ? 'disabled' : ''}>
+                            <div class="opt-circle">${['A', 'B', 'C', 'D'][i]}</div>
+                            <div>${opt}</div>
+                        </button>`;
+                    }).join('')}
+                    ${ans !== null ? `<div class="highlight-box" style="margin-top: 20px; border: 2px dashed #000; background: var(--bg-color);">
+                        <strong>Resolução Rápida:</strong> <br>${q.explanation.correctText}
+                    </div>` : ''}
+                </div>
+            `;
+            document.getElementById('quizContainer').innerHTML = html;
+            
+            document.getElementById('btnPrev').disabled = state.currentIndex === 0;
+            document.getElementById('qCount').textContent = `${state.currentIndex + 1}/15`;
+            const btnN = document.getElementById('btnNext');
+            btnN.textContent = state.currentIndex === 14 ? "Finalizar" : "Próxima →";
+            
+            if(ans === q.correctIndex) {
+                confetti({
+                    particleCount: 80,
+                    spread: 60,
+                    origin: { y: 0.7 },
+                    colors: ['#86efac', '#38bdf8', '#fbbf24']
+                });
+            }
+        }
+
+        function answer(idx) {
+            if (state.answers[state.currentIndex] !== null) return;
+            state.answers[state.currentIndex] = idx;
+            
+            try {
+                localStorage.setItem(SAVED_KEY, JSON.stringify(state.answers));
+            } catch(e) {}
+
+            renderQ();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = state.answers.filter(a => a !== null).length;
+            const pct = (answered / 15) * 100;
+            document.getElementById('progressFill').style.width = pct + '%';
+            
+            if (answered === 15) {
+                showResults();
+            } else {
+                document.getElementById('resultsContainer').style.display = 'none';
+            }
+        }
+
+        function showResults() {
+            const corrects = state.answers.reduce((acc, ans, i) => acc + (ans === questionsDatabase[i].correctIndex ? 1 : 0), 0);
+            const resHtml = `
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; margin-bottom: 5px;">Simulado Concluído!</h2>
+                <p style="font-size: 1.1rem; font-weight: 500;">Você acertou <strong>${corrects}</strong> de 15 questões.</p>
+                <button class="reset-btn" onclick="resetProgress()">Zerar e Refazer Prova</button>
+            `;
+            const rContainer = document.getElementById('resultsContainer');
+            rContainer.innerHTML = resHtml;
+            rContainer.style.display = 'flex';
+            
+            if (state.currentIndex === 14) {
+                setTimeout(() => rContainer.scrollIntoView({ behavior: 'smooth', block: 'end' }), 300);
+            }
+        }
+
+        function resetProgress() {
+            try { localStorage.removeItem(SAVED_KEY); } catch(e) {}
+            state.answers = new Array(15).fill(null);
+            state.currentIndex = 0;
+            document.getElementById('resultsContainer').style.display = 'none';
+            renderQ();
+            updateProgress();
+            window.scrollTo(0,0);
+        }
+
+        function navigate(dir) {
+            const n = state.currentIndex + dir;
+            if (n >= 0 && n < 15) {
+                state.currentIndex = n;
+                renderQ();
+                if(state.answers.filter(a => a !== null).length === 15) showResults();
+            }
+        }
+    </script>
+</body>
+</html>
