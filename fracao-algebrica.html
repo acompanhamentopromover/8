@@ -93,15 +93,19 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 .dif-dificil { background: #FECACA; color: #7F1D1D; }
 
 .fraction {
-    display: inline-flex;
-    flex-direction: column;
+    display: inline-grid;
+    grid-template-rows: auto auto;
     align-items: center;
-    justify-content: center;
+    justify-items: center;
     vertical-align: middle;
     margin: 0 0.12em;
     line-height: 1.1;
     font-weight: 800;
     color: var(--theme-dark);
+    background: rgba(209, 250, 229, 0.3);
+    border-radius: 8px;
+    padding: 0.08em 0.12em;
+    min-width: 0;
     word-break: normal;
     overflow-wrap: normal;
 }
@@ -109,14 +113,15 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 .fraction .den {
     display: block;
     text-align: center;
-    padding: 0 0.18em;
+    padding: 0.02em 0.16em;
     word-break: break-word;
     overflow-wrap: anywhere;
+    white-space: normal;
 }
 .fraction .den {
     border-top: 2px solid var(--theme-dark);
     margin-top: 2px;
-    padding-top: 2px;
+    padding-top: 0.12em;
 }
 
 /* STREAMING_CHUNK:Estilizando o quiz e as opções... */
@@ -397,9 +402,17 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 <script>
 function formatFractionMarkup(text) {
     if (!text || typeof text !== 'string') return text;
-    return text.replace(/([A-Za-z0-9²+\-()]+)\s*\/\s*([A-Za-z0-9²+\-()]+)/g, (match, numerator, denominator) => {
+
+    let formatted = text;
+
+    formatted = formatted.replace(/(\([^()]*\)|[A-Za-z0-9²]+(?:\s*[+\-]\s*[A-Za-z0-9²]+)*)\s*\/\s*(\([^()]*\)|[A-Za-z0-9²]+(?:\s*[+\-]\s*[A-Za-z0-9²]+)*)/g, (match, numerator, denominator) => {
+        if (match.includes('(') && match.includes(')') && numerator.startsWith('(') && denominator.startsWith('(')) {
+            return `<span class="fraction"><span class="num">${numerator}</span><span class="den">${denominator}</span></span>`;
+        }
         return `<span class="fraction"><span class="num">${numerator}</span><span class="den">${denominator}</span></span>`;
     });
+
+    return formatted;
 }
 
 /* STREAMING_CHUNK:Inicializando banco de questões de Frações Algébricas... */
