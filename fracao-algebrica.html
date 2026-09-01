@@ -77,7 +77,7 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 /* STREAMING_CHUNK:Formatando boxes de teoria e botões... */
 .content-group { display: flex; flex-direction: column; gap: 12px; }
 .section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
-.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; word-break: break-word; overflow-wrap: anywhere; }
 .theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
 .theory-box h3 {font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
 
@@ -102,12 +102,16 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
     line-height: 1.1;
     font-weight: 800;
     color: var(--theme-dark);
+    word-break: normal;
+    overflow-wrap: normal;
 }
 .fraction .num,
 .fraction .den {
     display: block;
     text-align: center;
     padding: 0 0.18em;
+    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 .fraction .den {
     border-top: 2px solid var(--theme-dark);
@@ -123,7 +127,7 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 .map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
 .map-dot.answered-wrong {background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
 
-.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); word-break: break-word; overflow-wrap: anywhere; }
 .option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
 .opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
 .option-btn.correct {background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
@@ -148,6 +152,124 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 .nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
 .btn-next { background-color: var(--theme-dark); color: white; }
 .btn-prev { background-color: white; color: var(--text-color); }
+
+@media (max-width: 520px) {
+    body {
+        padding: 12px 12px 90px;
+        background-size: 16px 16px;
+    }
+
+    .container {
+        max-width: 100%;
+        gap: 16px;
+    }
+
+    .logo-header {
+        padding-top: 10px;
+    }
+
+    .css-logo {
+        font-size: 1.25rem;
+        padding: 8px 14px;
+        box-shadow: 3px 3px 0px var(--theme-contrast);
+    }
+
+    h1 {
+        font-size: 1.3rem;
+        letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+
+    .toggle-container {
+        border-radius: 18px;
+        padding: 4px;
+    }
+
+    .toggle-btn {
+        font-size: 0.78rem;
+        padding: 10px 6px;
+    }
+
+    .theory-box {
+        padding: 16px 14px 16px 18px;
+        font-size: 0.9rem;
+    }
+
+    .theory-box h3 {
+        font-size: 1.07rem;
+    }
+
+    .highlight-box {
+        padding: 12px;
+        font-size: 0.83rem;
+    }
+
+    .svg-wrapper {
+        padding: 10px 8px;
+        overflow-x: auto;
+    }
+
+    .fraction {
+        margin: 0 0.08em;
+        font-size: 0.9em;
+    }
+
+    .fraction .num,
+    .fraction .den {
+        padding: 0 0.12em;
+    }
+
+    .option-btn {
+        padding: 12px 10px;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.88rem;
+    }
+
+    .opt-circle {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        margin-right: 0;
+        font-size: 0.82rem;
+    }
+
+    .option-btn > div:last-child {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .feedback-box {
+        padding: 14px;
+    }
+
+    .feedback-item {
+        font-size: 0.8rem;
+    }
+
+    .result-card {
+        padding: 18px 14px;
+    }
+
+    .percentage-big {
+        font-size: 3rem;
+    }
+
+    .quiz-footer {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .nav-btn {
+        flex: 1;
+        padding: 12px 10px;
+        font-size: 0.8rem;
+    }
+}
 </style>
 </head>
 <body>
