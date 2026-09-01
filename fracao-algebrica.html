@@ -92,6 +92,29 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 .dif-medio { background: #FEF08A; color: #713F12; }
 .dif-dificil { background: #FECACA; color: #7F1D1D; }
 
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 0 0.12em;
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--theme-dark);
+}
+.fraction .num,
+.fraction .den {
+    display: block;
+    text-align: center;
+    padding: 0 0.18em;
+}
+.fraction .den {
+    border-top: 2px solid var(--theme-dark);
+    margin-top: 2px;
+    padding-top: 2px;
+}
+
 /* STREAMING_CHUNK:Estilizando o quiz e as opções... */
 .question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
 .question-map::-webkit-scrollbar { display: none; }
@@ -204,7 +227,7 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
                 <div class="highlight-box">
                     <strong>Multiplicação de Frações:</strong><br>
                     Multiplica o de cima pelo de cima, e o de baixo pelo de baixo.<br>
-                    Área = <code>(6/x) · (x/3) = 6x / 3x</code>. Simplificando os `x` e dividindo 6 por 3, a Área = <strong>2</strong>!
+                    Área = <span class="fraction"><span class="num">6</span><span class="den">x</span></span> · <span class="fraction"><span class="num">x</span><span class="den">3</span></span> = <span class="fraction"><span class="num">6x</span><span class="den">3x</span></span>. Simplificando os x e dividindo 6 por 3, a Área = <strong>2</strong>!
                 </div>
             </div>
         </div>
@@ -250,6 +273,13 @@ h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transfo
 </footer>
 
 <script>
+function formatFractionMarkup(text) {
+    if (!text || typeof text !== 'string') return text;
+    return text.replace(/([A-Za-z0-9²+\-()]+)\s*\/\s*([A-Za-z0-9²+\-()]+)/g, (match, numerator, denominator) => {
+        return `<span class="fraction"><span class="num">${numerator}</span><span class="den">${denominator}</span></span>`;
+    });
+}
+
 /* STREAMING_CHUNK:Inicializando banco de questões de Frações Algébricas... */
 // Banco de 30 Questões adaptadas exatamente da prova VP5 enviada nas imagens
 const questions = [
@@ -519,6 +549,7 @@ function renderQuestion() {
     const container = document.getElementById('quizContainer');
     const letters = ['A', 'B', 'C', 'D'];
     const ans = userAnswers[currentQuestion];
+    const textMarkup = formatFractionMarkup(q.text);
 
     let badgeClass = '';
     if(q.level === 'Fácil') badgeClass = 'dif-facil';
@@ -530,7 +561,7 @@ function renderQuestion() {
         <span class="difficulty-badge ${badgeClass}">${q.level}</span>
         <div style="margin-bottom: 20px;">
             <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
-            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${textMarkup}</h2>
         </div>
         
         ${q.image ? `<div class="svg-wrapper">${q.image}</div>` : ''}
@@ -546,7 +577,7 @@ function renderQuestion() {
                 return `
                 <button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
                     <div class="opt-circle">${letters[i]}</div>
-                    <div>${opt}</div>
+                    <div>${formatFractionMarkup(opt)}</div>
                 </button>
                 `
             }).join('')}
@@ -556,13 +587,13 @@ function renderQuestion() {
             <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
                 ${ans === q.correct ? '☑ Resposta Correta!' : '☒ Resposta Incorreta!'}
             </div>
-            <div class="feedback-item correct-opt"><strong>O Correto é:</strong> ${q.options[q.correct]}</div>
+            <div class="feedback-item correct-opt"><strong>O Correto é:</strong> ${formatFractionMarkup(q.options[q.correct])}</div>
             <div style="margin-top: 10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
-                ${q.explanation.correct}
+                ${formatFractionMarkup(q.explanation.correct)}
             </div>
             <div style="margin-top:15px; border-top:1px dashed var(--border-color); padding-top:10px;">
                 <small style="color:var(--theme-dark);"><strong>Análise dos Erros:</strong></small>
-                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>(${letters[i]})</strong> ${exp}</div>` : '').join('')}
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>(${letters[i]})</strong> ${formatFractionMarkup(exp)}</div>` : '').join('')}
             </div>
         </div>
         ` : ''}
@@ -661,9 +692,9 @@ function finish() {
         questions.forEach((q, i) => {
             if(userAnswers[i] !== q.correct && userAnswers[i] !== null) {
                 summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
-                <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
-                <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">O que você marcou: ${q.options[userAnswers[i]]}</span>
-                <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">Fatoração Correta: ${q.options[q.correct]}</span>
+                <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${formatFractionMarkup(q.text)}<br>
+                <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">O que você marcou: ${formatFractionMarkup(q.options[userAnswers[i]])}</span>
+                <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">Fatoração Correta: ${formatFractionMarkup(q.options[q.correct])}</span>
                 </div>`;
             }
         });
