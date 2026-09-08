@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciências 8º Ano - Promover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+    --bg-color: #F0FDF4;
+    --text-color: #0F172A;
+    --border-color: #064E3B;
+    --white: #FFFFFF;
+    
+    --theme-light: #D1FAE5;
+    --theme-medium: #34D399;
+    --theme-dark: #059669;
+    --theme-contrast: #FBBF24;
+    --theme-accent: #EF4444;
+    --theme-text-active: #FFFFFF;
+
+    --correct-bg: #D1FAE5;
+    --correct-border: #059669;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #E11D48;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 100px;
+    background-image: radial-gradient(var(--theme-medium) 1.5px, transparent 1.5px);
+    background-size: 25px 25px;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+
+@keyframes fadeIn { from {opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.pulse-effect { animation: pulse 1.5s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+
+.logo-header {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 0 15px 0;
+}
+
+.css-logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    border: 3px solid var(--border-color);
+    padding: 10px 25px;
+    border-radius: 16px;
+    background: var(--theme-dark);
+    box-shadow: 5px 5px 0px var(--theme-contrast);
+    text-align: center;
+    margin-bottom: 15px;
+    transform: rotate(-2deg);
+}
+
+h1 {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px var(--white);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--theme-dark);
+    font-weight: 700;
+    text-align: center;
+    margin-top: 5px;
+    background: var(--white);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 2px solid var(--border-color);
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.toggle-container {
+    background-color: var(--white);
+    border: 3px solid var(--border-color);
+    border-radius: 50px;
+    padding: 6px;
+    display: flex;
+    margin-bottom: 5px;
+    box-shadow: 4px 4px 0px var(--border-color);
+}
+
+.toggle-btn {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 12px 0;
+    border-radius: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--theme-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+    background-color: var(--theme-dark);
+    color: var(--theme-text-active);
+    box-shadow: 0px 3px 0px rgba(0,0,0,0.2) inset;
+}
+
+.view-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-container { position: relative; width: 100%; }
+
+.search-input {
+    width: 100%;
+    padding: 16px 20px 16px 55px;
+    border: 3px solid var(--border-color);
+    border-radius: 50px;
+    background-color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-color);
+    box-shadow: 4px 4px 0px var(--theme-medium);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-input:focus {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--theme-contrast);
+    border-color: var(--theme-dark);
+}
+
+.search-icon {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+}
+
+#no-results {
+    text-align: center;
+    background: var(--white);
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px dashed var(--theme-accent);
+    color: var(--theme-accent);
+    font-weight: 700;
+    display: none;
+}
+
+.content-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--theme-contrast);
+    color: var(--border-color);
+    font-size: 1rem;
+    font-weight: 900;
+    border-radius: 12px;
+    border: 3px solid var(--border-color);
+    box-shadow: 4px 4px 0px var(--border-color);
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-bottom: 5px;
+    transform: rotate(-1deg);
+}
+
+.theory-box {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border-radius: 20px;
+    background-color: var(--white);
+    border: 3px solid var(--border-color);
+    box-shadow: 6px 6px 0px var(--border-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    position: relative;
+    overflow: hidden;
+    gap: 15px;
+    transition: transform 0.2s ease;
+}
+
+.theory-box:hover {
+    transform: translateY(-3px);
+}
+
+.theory-box h3 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--theme-dark);
+    margin-bottom: 5px;
+    padding-bottom: 8px;
+    border-bottom: 3px dashed var(--theme-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.card-item {
+    background: #F8FAFC;
+    border: 2px solid var(--border-color);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0px var(--theme-light);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-item strong {
+    color: var(--theme-dark);
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.visual-area {
+    background: #FFFBEB;
+    border: 3px dashed var(--theme-contrast);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #B45309;
+    text-align: center;
+}
+
+.highlight-box {
+    background-color: #E0F2FE;
+    border: 3px solid var(--theme-dark);
+    border-left-width: 8px;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: #075985;
+}
+
+.highlight-box.warning {
+    background-color: #FEF2F2;
+    border-color: var(--theme-accent);
+    color: #991B1B;
+    box-shadow: 3px 3px 0px var(--theme-accent);
+}
+
+.difficulty-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0px var(--border-color);
+}
+
+.dif-facil {background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+
+.question-map {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 5px 15px 5px;
+    margin-bottom: 20px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+.question-map::-webkit-scrollbar { height: 8px; }
+.question-map::-webkit-scrollbar-track { background: var(--theme-light); border-radius: 10px; border: 1px solid var(--border-color); }
+.question-map::-webkit-scrollbar-thumb { background: var(--theme-dark); border-radius: 10px; border: 1px solid var(--border-color); }
+
+.map-dot {
+    min-width: 40px;
+    height: 40px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: var(--border-color);
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 2px 2px 0px var(--border-color);
+}
+
+.map-dot.active {
+    background-color: var(--theme-dark);
+    color: white;
+    box-shadow: 3px 3px 0px var(--theme-contrast);
+    transform: scale(1.15) translateY(-2px);
+}
+
+.map-dot.answered-correct {
+    background-color: var(--correct-bg);
+    color: var(--correct-border);
+}
+
+.map-dot.answered-wrong {
+    background-color: var(--wrong-bg);
+    color: var(--wrong-border);
+}
+
+.q-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0 25px 0;
+    background: #FAFAFA;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px dashed var(--theme-dark);
+}
+
+.option-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 18px;
+    background-color: var(--white);
+    border: 3px solid var(--border-color);
+    border-radius: 16px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--text-color);
+}
+
+.option-btn:hover:not(:disabled) {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px var(--theme-medium);
+}
+
+.opt-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid var(--border-color);
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    background: var(--theme-light);
+    color: var(--border-color);
+}
+
+.option-btn.correct {
+    background-color: var(--correct-bg);
+    border-color: var(--correct-border);
+    box-shadow: 4px 4px 0px var(--correct-border);
+}
+
+.option-btn.correct .opt-circle {
+    background-color: var(--correct-border);
+    color: white;
+    border-color: var(--correct-border);
+}
+
+.option-btn.wrong {
+    background-color: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    opacity: 0.95;
+    box-shadow: 4px 4px 0px var(--wrong-border);
+}
+
+.option-btn.wrong .opt-circle {
+    background-color: var(--wrong-border);
+    color: white;
+    border-color: var(--wrong-border);
+}
+
+.option-btn.disabled {pointer-events: none; opacity: 0.7; }
+
+.feedback-box {
+    display: block;
+    margin-top: 25px;
+    background-color: #F8FAFC;
+    border: 3px dashed var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+    animation: slideUp 0.3s ease-out;
+}
+
+.feedback-title {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.feedback-item {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    padding-left: 12px;
+    border-left: 4px solid #CBD5E1;
+    line-height: 1.6;
+}
+
+.feedback-item.correct-opt {
+    border-left-color: var(--correct-border);
+    font-weight: 700;
+    color: var(--correct-border);
+    background: var(--white);
+    border: 2px solid var(--correct-border);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0px var(--correct-bg);
+}
+
+.feedback-item.wrong-opt {
+    border-left-color: var(--wrong-border);
+    color: #9F1239;
+    background: var(--white);
+    padding: 10px;
+    border-radius: 0 8px 8px 0;
+}
+
+.result-card {
+    background: white;
+    border: 3px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 8px 8px 0px var(--border-color);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.stars-container { font-size: 4rem; margin: 15px 0; letter-spacing: 5px; }
+
+.percentage-big {
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--theme-dark);
+    line-height: 1;
+    margin: 15px 0;
+    text-shadow: 4px 4px 0px var(--theme-contrast);
+}
+
+.btn-action {
+    width: 100%;
+    padding: 20px;
+    background-color: var(--theme-dark);
+    color: white;
+    border: 3px solid var(--border-color);
+    border-radius: 16px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 5px 5px 0px var(--theme-contrast);
+    transition: all 0.1s;
+    text-transform: uppercase;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-action:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px var(--theme-contrast);
+}
+
+.quiz-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    border-top: 3px solid var(--border-color);
+    padding: 15px 25px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0px -5px 15px rgba(0,0,0,0.05);
+}
+
+.nav-btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 900;
+    border: 3px solid var(--border-color);
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--border-color);
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    transition: transform 0.1s;
+}
+.nav-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--border-color); }
+
+.btn-next { background-color: var(--theme-contrast); color: var(--border-color); }
+.btn-prev { background-color: var(--theme-light); color: var(--border-color); }
+
+.prova-banner {
+    margin-bottom: 25px;
+    background-color: var(--theme-dark);
+    color: var(--white);
+    padding: 25px;
+    border-radius: 16px;
+    border: 3px solid var(--border-color);
+    box-shadow: 6px 6px 0px var(--theme-contrast);
+    text-align: center;
+}
+
+.prova-banner h2 {
+    font-weight: 900;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px var(--border-color);
+}
+
+.prova-banner p {
+    font-size: 1rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px dashed rgba(255,255,255,0.5);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header class="logo-header">
+        <div class="css-logo" style="background: var(--theme-dark);"><span class="pulse-effect">🧬</span> PROMOVER</div>
+        <h1>CIÊNCIAS<br>8º ANO</h1>
+        <p class="subtitle">✨ Genética e Citologia ✨</p>
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">📚 Estudar a Teoria</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">✍️ Fazer Exercícios (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        <div class="search-container">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" aria-label="Pesquisar conteúdo" placeholder="Pesquisar matéria ou palavra...">
+        </div>
+        
+        <div id="no-results"><p>Esta palavra não foi encontrada.</p></div>
+
+        <div class="content-group">
+            <div class="section-badge">O Cariótipo Humano 🧬</div>
+            
+            <div class="theory-box">
+                <h3>👥 1. Células Diploides e Haploides</h3>
+                <p>O <strong>cariótipo</strong> é o conjunto completo de cromossomos de uma pessoa. Eles armazenam a informação genética do indivíduo (como cor dos olhos, tipo de cabelo, etc).</p>
+                
+                <div class="grid-2">
+                    <div class="card-item">
+                        <strong>👩🏽‍𱍢 Células Diploides (2n)</strong>
+                        <p>São as células somáticas (pele, músculo). Elas possuem <strong>pares</strong> de cromossomos.</p>
+                        <p>Fórmula: <strong>2n = 46</strong></p>
+                        <div style="text-align: center; margin-top: 10px;">
+                            <svg width="80" height="80" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="#D1FAE5" stroke="#059669" stroke-width="4"/>
+                                <path d="M 35 30 Q 40 50 35 70 M 45 30 Q 40 50 45 70" stroke="#059669" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                <path d="M 55 30 Q 60 50 55 70 M 65 30 Q 60 50 65 70" stroke="#059669" stroke-width="6" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-item">
+                        <strong>🥚 Células Haploides (n)</strong>
+                        <p>São as <strong>células reprodutivas</strong> (espermatozoide e óvulo). Apresentam <strong>metade</strong> do número de cromossomos.</p>
+                        <p>Fórmula: <strong>n = 23</strong></p>
+                        <div style="text-align: center; margin-top: 10px;">
+                            <svg width="80" height="80" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/>
+                                <path d="M 45 30 Q 50 50 45 70 M 55 30 Q 50 50 55 70" stroke="#0284C7" stroke-width="6" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <strong>💡 Por que as células reprodutivas têm a metade dos cromossomos?</strong><br>
+                    Porque na fecundação, a união do espermatozoide (n=23) com o óvulo (n=23) resulta em um zigoto com o número diploide completo da espécie humana (2n=46).
+                </div>
+            </div>
+
+            <div class="theory-box">
+                <h3>⚕️ 2. Síndromes Genéticas</h3>
+                <p>Anomalias ocorrem quando há erros na separação dos cromossomos durante a divisão celular, resultando em indivíduos com cromossomos a mais ou a menos.</p>
+                
+                <div class="grid-2">
+                    <div class="card-item" style="border-color: #3B82F6; box-shadow: 3px 3px 0px #BFDBFE;">
+                        <strong>💙 Síndrome de Down</strong>
+                        <p>Ocorre quando o indivíduo apresenta <strong>um cromossomo adicional no par 21</strong> (Trissomia do 21).</p>
+                        <p><strong>Características fenotípicas:</strong></p>
+                        <ul>
+                            <li>Fendas palpebrais oblíquas (olhos amendoados).</li>
+                            <li>Hipotonia (fraqueza muscular).</li>
+                            <li>Atraso no desenvolvimento neurológico.</li>
+                        </ul>
+                    </div>
+                    <div class="card-item" style="border-color: #8B5CF6; box-shadow: 3px 3px 0px #DDD6FE;">
+                        <strong>💜 Síndrome de Klinefelter</strong>
+                        <p>Afeta <strong>indivíduos do sexo biológico masculino</strong> que possuem um cromossomo X adicional (cariótipo <strong>XXY</strong>).</p>
+                        <p><strong>Características fenotípicas:</strong></p>
+                        <ul>
+                            <li>Redução de massa muscular.</li>
+                            <li>Ginecomastia (desenvolvimento de tecido mamário).</li>
+                            <li>Infertilidade na maioria dos casos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <div class="section-badge" style="background-color: var(--theme-dark); color: white;">Citologia Molecular 🔬</div>
+
+            <div class="theory-box">
+                <h3>🌱 3. Células Indiferenciadas (Células-Tronco)</h3>
+                
+                <p>As <strong>células indiferenciadas</strong> ou células-tronco são células que ainda não passaram pelo processo de diferenciação celular para compor tecidos específicos.</p>
+                
+                <div class="highlight-box warning" style="background-color: #FEF3C7; border-color: #F59E0B; color: #92400E; box-shadow: 3px 3px 0px #FCD34D;">
+                    <strong>Qual é a principal característica biológica dessas células?</strong><br>
+                    Por não possuírem uma função definida, elas mantêm a capacidade biológica de <strong>se diferenciar em diversos outros tipos celulares</strong> (como hemácias, miócitos ou neurônios).
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>Aplicações na Medicina:</strong></p>
+                <p>Devido à sua capacidade de regeneração celular e diferenciação, pesquisadores estudam o uso clínico dessas células no tratamento de doenças degenerativas, como a <strong>Doença de Alzheimer</strong>, onde ocorre morte neuronal progressiva.</p>
+            </div>
+
+            <div class="theory-box">
+                <h3>🧬 4. DNA e RNA (Ácidos Nucleicos)</h3>
+                <p>O DNA e o RNA são as macromoléculas biológicas responsáveis por armazenar e transmitir a informação genética. Eles são polímeros formados por unidades químicas menores denominadas <strong>nucleotídeos</strong>.</p>
+
+                <p>A estrutura básica de um nucleotídeo é composta por 3 moléculas conectadas: um <strong>Grupo Fosfato</strong>, uma <strong>Pentose (Açúcar)</strong> e uma Base Nitrogenada.</p>
+
+                <div class="grid-2">
+                    <div class="card-item">
+                        <strong>🔵 DNA (Ácido Desoxirribonucleico)</strong>
+                        <p>É a molécula que armazena a informação genética primária do organismo, localizada no núcleo da célula.</p>
+                        <ul>
+                            <li><strong>Estrutura:</strong> Dupla hélice (duas fitas pareadas em espiral).</li>
+                            <li><strong>Pentose:</strong> Desoxirribose.</li>
+                        </ul>
+                        <div style="margin-top:10px; display:flex; justify-content:center;">
+                            <svg width="60" height="80" viewBox="0 0 60 80">
+                                <path d="M 10 0 C 10 20, 50 20, 50 40 C 50 60, 10 60, 10 80" stroke="#0284C7" stroke-width="4" fill="none"/>
+                                <path d="M 50 0 C 50 20, 10 20, 10 40 C 10 60, 50 60, 50 80" stroke="#38BDF8" stroke-width="4" fill="none"/>
+                                <line x1="16" y1="10" x2="44" y2="10" stroke="#94A3B8" stroke-width="3"/>
+                                <line x1="30" y1="20" x2="30" y2="20" stroke="#94A3B8" stroke-width="3"/>
+                                <line x1="16" y1="30" x2="44" y2="30" stroke="#94A3B8" stroke-width="3"/>
+                                <line x1="16" y1="50" x2="44" y2="50" stroke="#94A3B8" stroke-width="3"/>
+                                <line x1="30" y1="60" x2="30" y2="60" stroke="#94A3B8" stroke-width="3"/>
+                                <line x1="16" y1="70" x2="44" y2="70" stroke="#94A3B8" stroke-width="3"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-item">
+                        <strong>🔴 RNA (Ácido Ribonucleico)</strong>
+                        <p>É a molécula sintetizada a partir do DNA, responsável por transportar o código genético do núcleo para o citoplasma.</p>
+                        <ul>
+                            <li><strong>Estrutura:</strong> Fita simples (uma única fita polimérica).</li>
+                            <li><strong>Pentose:</strong> Ribose.</li>
+                        </ul>
+                        <div style="margin-top:10px; display:flex; justify-content:center;">
+                            <svg width="60" height="80" viewBox="0 0 60 80">
+                                <path d="M 10 0 C 10 20, 50 20, 50 40 C 50 60, 10 60, 10 80" stroke="#DC2626" stroke-width="4" fill="none"/>
+                                <line x1="16" y1="10" x2="25" y2="10" stroke="#F87171" stroke-width="3"/>
+                                <line x1="30" y1="20" x2="40" y2="20" stroke="#F87171" stroke-width="3"/>
+                                <line x1="44" y1="30" x2="35" y2="30" stroke="#F87171" stroke-width="3"/>
+                                <line x1="50" y1="40" x2="40" y2="40" stroke="#F87171" stroke-width="3"/>
+                                <line x1="44" y1="50" x2="35" y2="50" stroke="#F87171" stroke-width="3"/>
+                                <line x1="30" y1="60" x2="20" y2="60" stroke="#F87171" stroke-width="3"/>
+                                <line x1="16" y1="70" x2="25" y2="70" stroke="#F87171" stroke-width="3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual-area" style="margin-top: 15px;">
+                    <strong>Fórmula Estrutural do Nucleotídeo:</strong>
+                    <svg width="240" height="100" viewBox="0 0 240 100" style="margin-top:10px;">
+                        <circle cx="40" cy="50" r="25" fill="#FDE047" stroke="#CA8A04" stroke-width="3"/>
+                        <text x="40" y="55" font-size="14" text-anchor="middle" font-weight="bold" fill="#713F12">Fosfato</text>
+                        <line x1="65" y1="50" x2="90" y2="50" stroke="#000" stroke-width="3"/>
+                        
+                        <polygon points="120,25 150,45 140,80 100,80 90,45" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+                        <text x="120" y="60" font-size="12" text-anchor="middle" font-weight="bold" fill="#0369A1">Pentose</text>
+                        
+                        <line x1="150" y1="45" x2="175" y2="35" stroke="#000" stroke-width="3"/>
+                        
+                        <rect x="175" y="15" width="45" height="40" fill="#FECACA" stroke="#DC2626" stroke-width="3"/>
+                        <text x="197" y="39" font-size="14" text-anchor="middle" font-weight="bold" fill="#7F1D1D">Base</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="setMode('practice')">
+            🚀 Iniciar os Exercícios (30 Q)
+        </button>
+    </div>
+
+    <div id="viewPractice" class="view-section">
+        <div class="prova-banner">
+            <h2>🔥 Exercícios de Fixação</h2>
+            <p>
+                Aqui estão 30 questões sobre a teoria. Tente atingir pelo menos <strong>80% de acertos (24/30)</strong>. Analise a explicação de cada erro para reforçar o conhecimento.
+            </p>
+        </div>
+
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">📊 Relatório Final</h2>
+            <div class="stars-container" id="finalStars">★</div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.3rem; font-weight:800; color:var(--text-color);" id="finalScoreText">Você acertou 0 de 30</p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">⬅️ Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima ➡️</button>
+</footer>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const contentGroups = document.querySelectorAll('.content-group');
+const noResultsMsg = document.getElementById('no-results');
+
+searchInput.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let totalVisible = 0;
+    
+    contentGroups.forEach(group => {
+        const textContent = group.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (textContent.includes(term)) {
+            group.style.display = 'flex';
+            totalVisible++;
+        } else {
+            group.style.display = 'none';
+        }
+    });
+    
+    noResultsMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+});
+
+const questions = [
+    {
+        id: 1, level: "Fácil",
+        text: "Qual é a definição correta para 'Cariótipo Humano'?",
+        options: ["O conjunto dos sistemas fisiológicos do corpo.", "O conjunto completo de cromossomos presentes nas células de um indivíduo.", "O volume total de tecido adiposo no organismo.", "A quantidade de células-tronco no sistema nervoso central."],
+        correct: 1,
+        explanation: {
+            correct: "O cariótipo é o registro completo de todos os cromossomos presentes nas células de um indivíduo.",
+            options: ["Órgãos compõem sistemas, e não o cariótipo genético.", "A resposta correta é a B.", "Tecido adiposo refere-se ao armazenamento de gordura.", "Células-tronco são tipos celulares, não a coleção de cromossomos."]
+        }
+    },
+    {
+        id: 2, level: "Fácil",
+        text: "Qual é a quantidade de cromossomos em uma célula diploide humana, como as células que formam a epiderme (pele)?",
+        illustration: `
+            <svg width="80" height="80" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#D1FAE5" stroke="#059669" stroke-width="4"/>
+                <path d="M 35 30 Q 40 50 35 70 M 45 30 Q 40 50 45 70" stroke="#059669" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <path d="M 55 30 Q 60 50 55 70 M 65 30 Q 60 50 65 70" stroke="#059669" stroke-width="6" stroke-linecap="round" fill="none"/>
+            </svg>`,
+        options: ["23 cromossomos.", "46 cromossomos.", "21 cromossomos.", "47 cromossomos."],
+        correct: 1,
+        explanation: {
+            correct: "As células diploides (somáticas) humanas possuem 46 cromossomos, estruturados em 23 pares (2n=46).",
+            options: ["23 é o número presente nas células reprodutivas (haploides).", "A resposta correta é a B.", "21 identifica o par cromossômico associado à Síndrome de Down, não o total da célula.", "47 cromossomos indica uma anomalia cromossômica."]
+        }
+    },
+    {
+        id: 3, level: "Fácil",
+        text: "As células reprodutivas (espermatozoide e óvulo) são classificadas como haploides. Qual fórmula matemática representa essa condição biológica?",
+        options: ["2n = 46", "n = 46", "n = 23", "2n = 23"],
+        correct: 2,
+        explanation: {
+            correct: "Células haploides (n) apresentam um único conjunto de cromossomos, que na espécie humana corresponde a 23 cromossomos isolados.",
+            options: ["Esta é a fórmula para as células diploides.", "A fórmula haploide humana não totaliza 46 cromossomos.", "A resposta correta é a C.", "Não existe a condição 2n=23 no desenvolvimento biológico normal humano."]
+        }
+    },
+    {
+        id: 4, level: "Fácil",
+        text: "Quais características fenotípicas são associadas à Síndrome de Down?",
+        options: ["Fendas palpebrais oblíquas e hipotonia muscular.", "Aumento da densidade óssea e estatura elevada.", "Ausência congênita de visão e audição.", "Deleção total de cromossomos sexuais."],
+        correct: 0,
+        explanation: {
+            correct: "Fendas palpebrais oblíquas (olhos amendoados) e hipotonia (fraqueza muscular) são manifestações fenotípicas diretas da Trissomia do 21.",
+            options: ["A resposta correta é a A.", "A síndrome não promove aumento ósseo ou estatural excessivo.", "A condição genética não resulta em cegueira ou surdez direta imediata.", "Ocorre a adição de um cromossomo autossômico, não ausência de sexuais."]
+        }
+    },
+    {
+        id: 5, level: "Fácil",
+        text: "A Síndrome de Klinefelter manifesta-se predominantemente em qual grupo biológico?",
+        options: ["Apenas indivíduos do sexo biológico feminino.", "Apenas indivíduos do sexo biológico masculino.", "Indivíduos na fase senil.", "Recém-nascidos sem histórico de anomalias cromossômicas familiares."],
+        correct: 1,
+        explanation: {
+            correct: "A Síndrome de Klinefelter ocorre devido à presença de um cromossomo X adicional em indivíduos portadores do cromossomo Y (cariótipo XXY), afetando exclusivamente o sexo biológico masculino.",
+            options: ["Indivíduos do sexo feminino não possuem o cromossomo Y necessário para a formação do cariótipo XXY.", "A resposta correta é a B.", "Trata-se de uma condição genética estabelecida na fertilização, não adquirida na velhice.", "Esta afirmação não especifica a anomalia."]
+        }
+    },
+    {
+        id: 6, level: "Fácil",
+        text: "O que define biologicamente uma célula como 'indiferenciada' (célula-tronco)?",
+        options: ["Uma célula que possui a mesma estrutura celular em todos os organismos.", "Uma célula que já completou seu ciclo de transformação em neurônio.", "Uma célula desprovida de núcleo celular.", "Uma célula que ainda não sofreu diferenciação para exercer função específica em um tecido."],
+        correct: 3,
+        explanation: {
+            correct: "Células indiferenciadas são aquelas que mantêm o potencial de diferenciação, ou seja, ainda não adquiriram as características estruturais e funcionais de um tecido específico.",
+            options: ["As células variam substancialmente entre as espécies.", "O neurônio é uma célula terminalmente diferenciada.", "Células-tronco humanas possuem núcleo íntegro.", "A resposta correta é a D."]
+        }
+    },
+    {
+        id: 7, level: "Fácil",
+        text: "Qual doença neurodegenerativa é objeto primário em pesquisas científicas envolvendo terapias de regeneração com células-tronco?",
+        options: ["Gripe.", "Alzheimer.", "Dengue.", "Diabetes tipo 1."],
+        correct: 1,
+        explanation: {
+            correct: "A Doença de Alzheimer envolve a degeneração progressiva e morte de neurônios. As células-tronco são pesquisadas por seu potencial de diferenciação neuronal para repor o tecido cerebral perdido.",
+            options: ["A gripe é uma infecção viral respiratória.", "A resposta correta é a B.", "A dengue é uma infecção viral sistêmica.", "Embora existam estudos para diabetes, o Alzheimer é o foco neurodegenerativo principal citado no texto base."]
+        }
+    },
+    {
+        id: 8, level: "Fácil",
+        text: "As moléculas poliméricas de DNA e RNA são estruturadas a partir de unidades químicas fundamentais denominadas:",
+        illustration: `
+            <svg width="150" height="60" viewBox="0 0 240 100">
+                <circle cx="40" cy="50" r="25" fill="#FDE047" stroke="#CA8A04" stroke-width="3"/>
+                <line x1="65" y1="50" x2="90" y2="50" stroke="#000" stroke-width="3"/>
+                <polygon points="120,25 150,45 140,80 100,80 90,45" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+                <line x1="150" y1="45" x2="175" y2="35" stroke="#000" stroke-width="3"/>
+                <rect x="175" y="15" width="45" height="40" fill="#FECACA" stroke="#DC2626" stroke-width="3"/>
+            </svg>`,
+        options: ["Células-tronco.", "Cromossomos.", "Nucleotídeos.", "Proteínas sintetizadas."],
+        correct: 2,
+        explanation: {
+            correct: "Os nucleotídeos são as unidades estruturais básicas (monômeros) que se ligam quimicamente para formar as extensas cadeias de DNA e RNA.",
+            options: ["Células-tronco são unidades biológicas completas.", "Cromossomos são formados pela macromolécula de DNA condensada, e não a subunidade química.", "A resposta correta é a C.", "O DNA codifica a produção de proteínas, mas não é composto por elas."]
+        }
+    },
+    {
+        id: 9, level: "Fácil",
+        text: "O 'Grupo Fosfato' atua quimicamente como uma das três partes formadoras do:",
+        options: ["Nucleotídeo estrutural.", "Cromossomo sexual X.", "Fosfolipídio da membrana celular.", "Cariótipo mutante."],
+        correct: 0,
+        explanation: {
+            correct: "Todo nucleotídeo possui uma organização trimolecular: um grupo fosfato, uma pentose (açúcar) e uma base nitrogenada.",
+            options: ["A resposta correta é a A.", "O cromossomo é uma estrutura macromolecular imensamente maior.", "Fosfolipídios compõem a membrana, mas a questão foca nos ácidos nucleicos.", "O cariótipo é o conjunto genético visualizado."]
+        }
+    },
+    {
+        id: 10, level: "Fácil",
+        text: "Qual é a molécula de açúcar (pentose) exclusiva da composição estrutural do RNA?",
+        options: ["Desoxirribose.", "Glicose celular.", "Ribose.", "Frutose biológica."],
+        correct: 2,
+        explanation: {
+            correct: "A letra 'R' na sigla RNA refere-se ao Ácido Ribonucleico, denotando a presença da Ribose como a pentose formadora de sua cadeia.",
+            options: ["A desoxirribose é a pentose estrutural do DNA.", "A glicose é um carboidrato voltado para metabolismo energético.", "A resposta correta é a C.", "A frutose atua no metabolismo energético, não na estrutura do RNA."]
+        }
+    },
+    {
+        id: 11, level: "Médio",
+        text: "Qual a justificativa biológica para as células reprodutivas manterem a condição haploide (n=23)?",
+        options: ["Para permitir que o desenvolvimento embrionário ocorra com um limite de 23 cromossomos.", "Para garantir que a fusão celular durante a fecundação restaure o número diploide da espécie (2n=46).", "Devido à restrição de volume citoplasmático nos gametas.", "Para prevenir a ocorrência de síndromes cromossômicas na formação do zigoto."],
+        correct: 1,
+        explanation: {
+            correct: "A condição haploide é imperativa para que a união de dois gametas resulte no número exato de cromossomos fisiológicos para a espécie humana (23 + 23 = 46).",
+            options: ["O desenvolvimento embrionário humano regular exige 46 cromossomos.", "A resposta correta é a B.", "O volume citoplasmático do óvulo é extenso e não interfere na capacidade cromossômica.", "Síndromes ocorrem por falhas na disjunção durante a meiose, não pelo fato dos gametas serem haploides."]
+        }
+    },
+    {
+        id: 12, level: "Médio",
+        text: "A nomenclatura científica direta e exata para a Síndrome de Down é:",
+        options: ["Trissomia do par 21.", "Monossomia do cromossomo X.", "Trissomia do cromossomo 23.", "Duplicação do cromossomo Y."],
+        correct: 0,
+        explanation: {
+            correct: "A condição é categorizada como Trissomia do 21, indicando a presença de três cromossomos na posição 21, em vez do par homólogo normal.",
+            options: ["A resposta correta é a A.", "A Monossomia do X define a Síndrome de Turner.", "O par 23 é o par de cromossomos sexuais.", "Isso configuraria o cariótipo XYY, diferente da Síndrome de Down."]
+        }
+    },
+    {
+        id: 13, level: "Médio",
+        text: "A identificação de um cariótipo com 47 cromossomos e constituição sexual XXY indica o diagnóstico genético de:",
+        options: ["Síndrome de Down com fenótipo feminino.", "Síndrome de Klinefelter.", "Desenvolvimento embrionário feminino típico.", "Desenvolvimento embrionário masculino típico."],
+        correct: 1,
+        explanation: {
+            correct: "A presença de 47 cromossomos onde o par sexual exibe a constituição XXY é o marcador cromossômico exato para a Síndrome de Klinefelter.",
+            options: ["A Trissomia do 21 não altera a constituição sexual base para XXY.", "A resposta correta é a B.", "O cariótipo feminino típico é 46, XX.", "O cariótipo masculino típico é 46, XY."]
+        }
+    },
+    {
+        id: 14, level: "Médio",
+        text: "Qual é a principal capacidade biológica das células-tronco que atrai o interesse em terapias médicas regenerativas?",
+        options: ["Sua capacidade superior de fagocitar agentes virais no plasma.", "A ausência de demanda por oxigenação celular.", "O potencial biológico de diferenciação em múltiplos tipos celulares e tecidos do organismo.", "A liberação de proteínas que revertem mutações cromossômicas ligadas a síndromes."],
+        correct: 2,
+        explanation: {
+            correct: "A pluripotência ou multipotência das células-tronco permite que elas sejam induzidas a formar células especializadas, reparando tecidos danificados.",
+            options: ["A defesa fagocitária é função dos leucócitos.", "Todas as células somáticas ativas demandam oxigênio metabólico.", "A resposta correta é a C.", "Anomalias cromossômicas numéricas não são passíveis de reversão por ação de proteínas produzidas por células-tronco."]
+        }
+    },
+    {
+        id: 15, level: "Médio",
+        text: "As três unidades químicas que estruturam o monômero de nucleotídeo são:",
+        options: ["Fosfato inorgânico, cadeia proteica e lipídio complexo.", "Grupo fosfato, molécula de pentose e base nitrogenada.", "Membrana plasmática, pentose e ácido ascórbico.", "Molécula de DNA, molécula de RNA e base nitrogenada."],
+        correct: 1,
+        explanation: {
+            correct: "A análise química de um nucleotídeo comprova a ligação covalente entre um grupo fosfato, um açúcar de 5 carbonos (pentose) e uma base nitrogenada.",
+            options: ["Proteínas e lipídios são polímeros distintos dos ácidos nucleicos.", "A resposta correta é a B.", "Ácido ascórbico e membrana plasmática não participam da síntese de nucleotídeos.", "O nucleotídeo é a subunidade que compõe o DNA e o RNA, não o inverso."]
+        }
+    },
+    {
+        id: 16, level: "Médio",
+        text: "Qual distinção estrutural é biologicamente correta na comparação entre a molécula de DNA e a molécula de RNA?",
+        illustration: `<div style="display:flex; justify-content:center; gap: 20px; font-weight:bold; color: #0284C7; font-size: 1.5rem;"><span>DNA 🧬</span> <span>vs</span> <span style="color:#DC2626;">RNA 〰️</span></div>`,
+        options: ["A molécula de DNA consiste em uma fita simples; a de RNA consiste em dupla hélice.", "Ambos apresentam configuração de fita simples na matriz nuclear.", "A molécula de DNA apresenta estrutura de dupla hélice; o RNA apresenta configuração de fita simples.", "As macromoléculas não apresentam distinções estruturais tridimensionais."],
+        correct: 2,
+        explanation: {
+            correct: "O DNA é estruturado por duas fitas polinucleotídicas pareadas e torcidas em hélice dupla, enquanto o RNA sintetizado celularmente atua como uma fita polinucleotídica simples.",
+            options: ["As definições anatômicas das moléculas estão invertidas.", "O DNA não assume a conformação de fita simples no genoma humano.", "A resposta correta é a C.", "A diferença conformacional é o fator principal para suas respectivas funções e estabilidades."]
+        }
+    },
+    {
+        id: 17, level: "Médio",
+        text: "A pentose presente na cadeia do DNA é a Desoxirribose. O que justifica a presença da letra 'D' na sigla biológica DNA?",
+        options: ["Referência ao termo 'Dióxido'.", "Identificação direta do Ácido Desoxirribonucleico, baseada em sua pentose constituinte.", "Indicação estrutural de filamento 'Duplo'.", "Referência à capacidade de célula 'Diferenciada'."],
+        correct: 1,
+        explanation: {
+            correct: "A nomenclatura Ácido Desoxirribonucleico (DNA) deriva diretamente do nome do carboidrato que estabiliza sua estrutura: a desoxirribose.",
+            options: ["Terminologia não aplicável; utilizada na química inorgânica de gases (ex: CO2).", "A resposta correta é a B.", "A sigla identifica a química da molécula, não a sua tridimensionalidade dupla.", "A diferenciação celular é um estado do tecido, não da molécula genética."]
+        }
+    },
+    {
+        id: 18, level: "Médio",
+        text: "Na ocorrência de degeneração neuronal (como na Doença de Alzheimer), a injeção local de células epidérmicas (pele) não promove a restauração do tecido nervoso. Por qual motivo biológico?",
+        options: ["A restrição ocorre pois células da pele apresentam cariótipo haploide.", "Células epidérmicas são células especializadas que não possuem potencial biológico para se diferenciar em neurônios.", "Células epidérmicas não mantêm moléculas de DNA em seu citoplasma.", "O sistema nervoso central desencadeia apoptose imediata da derme humana."],
+        correct: 1,
+        explanation: {
+            correct: "Uma célula somaticamente especializada já concluiu seu processo de diferenciação gênica. Ela não detém a plasticidade biológica para transmutar-se na arquitetura complexa de um neurônio.",
+            options: ["Células da epiderme são estruturalmente diploides (2n).", "A resposta correta é a B.", "As células somáticas apresentam genoma completo alocado em seus núcleos.", "O impedimento central reside na restrição de diferenciação, não exclusivamente em processos de rejeição primária."]
+        }
+    },
+    {
+        id: 19, level: "Médio",
+        text: "A avaliação cromossômica de um óvulo viável, oriundo de uma mulher com cariótipo típico, indicará a presença de:",
+        options: ["Uma configuração total de 46 cromossomos.", "Um total de 23 cromossomos, constituídos exclusivamente por cromossomos X.", "Um total de 23 cromossomos, constituídos por 22 autossomos e obrigatoriamente 1 cromossomo sexual X.", "Uma configuração trissômica de 47 cromossomos."],
+        correct: 2,
+        explanation: {
+            correct: "O gameta feminino (n=23) aloja 22 cromossomos não-sexuais (autossomos) e apenas um cromossomo definidor de sexo, que na oocitogênese humana normal é sempre o cromossomo X.",
+            options: ["A dotação de 46 é específica das células somáticas.", "O óvulo abriga um conjunto integral da genômica, e não múltiplas cópias exclusivas do cromossomo X.", "A resposta correta é a C.", "O número 47 caracteriza disjunção incorreta, resultando em gameta anômalo e futuro embrião sindrômico."]
+        }
+    },
+    {
+        id: 20, level: "Médio",
+        text: "Qual das seguintes características fenotípicas NÃO é um marcador clínico associado à Síndrome de Klinefelter?",
+        options: ["Ginecomastia (desenvolvimento de tecido mamário).", "Infertilidade por falência testicular.", "Redução no desenvolvimento de massa muscular esquelética.", "Fendas palpebrais oblíquas e microcefalia."],
+        correct: 3,
+        explanation: {
+            correct: "As fendas palpebrais oblíquas são um traço morfológico clássico da Síndrome de Down (Trissomia do 21), e não guardam relação genética com a Síndrome de Klinefelter.",
+            options: ["Ocorre frequentemente pela alteração no equilíbrio hormonal (aumento relativo da proporção estrogênica).", "É o diagnóstico endócrino mais frequente nessa síndrome.", "Decorre da menor síntese de testosterona pelos testículos.", "A resposta correta é a D."]
+        }
+    },
+    {
+        id: 21, level: "Difícil",
+        text: "A fusão de um espermatozoide contendo 24 cromossomos (erro de disjunção na espermatogênese) com um ovócito de cariótipo normótico (23 cromossomos) produzirá um zigoto caracterizado por:",
+        illustration: `
+            <div style="font-size: 1.5rem; font-weight: 900; color: #0369A1;">
+                24 <span style="color:#64748B;">+</span> 23 <span style="color:#64748B;">=</span> ?
+            </div>`,
+        options: ["Manutenção biológica do cariótipo de 46 cromossomos, anulando a falha.", "Constituição genética de 47 cromossomos, definindo o quadro biológico de uma trissomia.", "Constituição genética de 45 cromossomos, caracterizando uma monossomia celular.", "Fragmentação celular em blocos haploides de 23 cromossomos."],
+        correct: 1,
+        explanation: {
+            correct: "A fecundação soma as dotações cromossômicas dos gametas. O encontro genético de (n=24) e (n=23) gera um zigoto com 47 cromossomos, materializando uma trissomia no cariótipo.",
+            options: ["Células não possuem mecanismos de descarte espontâneo de cromossomos inteiros durante a fase de zigoto.", "A resposta correta é a B.", "A monossomia (45 cromossomos) derivaria de um gameta contendo apenas 22 cromossomos.", "A fecundação resulta na unificação nuclear, não na clivagem reversa ao estado haploide."]
+        }
+    },
+    {
+        id: 22, level: "Difícil",
+        text: "A análise espectrométrica de uma molécula biológica acusou a presença simultânea e estrutural de Grupo Fosfato, Ribose e Bases Nitrogenadas. Conclui-se que a amostra refere-se a:",
+        options: ["Uma hélice cromossômica condensada.", "Um filamento do Ácido Desoxirribonucleico (DNA).", "Um filamento do Ácido Ribonucleico (RNA).", "Uma unidade celular classificada como multipotente."],
+        correct: 2,
+        explanation: {
+            correct: "A identificação espectrométrica do carboidrato Ribose integrado ao grupo fosfato e bases nitrogenadas atesta inequivocamente a presença da molécula de RNA.",
+            options: ["A estrutura cromossômica baseia-se em DNA (Desoxirribose).", "A molécula de DNA é estabilizada pela presença da Desoxirribose.", "A resposta correta é a C.", "A análise discriminou constituintes de nível molecular, não características de organelas ou células inteiras."]
+        }
+    },
+    {
+        id: 23, level: "Difícil",
+        text: "A Doença de Alzheimer promove degeneração progressiva das redes neurais. A viabilidade teórica das células-tronco no tratamento desta patologia fundamenta-se biológicamente em:",
+        options: ["Sua capacidade intrínseca de contornar a incapacidade mitótica dos neurônios maduros, sofrendo diferenciação e reconstituindo a massa encefálica perdida.", "Sua ação direta como agentes antivirais que bloqueiam a proliferação do agente etiológico do Alzheimer.", "Sua capacidade de alterar os nucleotídeos da cadeia original de DNA das células adjacentes no córtex.", "Sua elevada produção e secreção do açúcar ribose no microambiente neural."],
+        correct: 0,
+        explanation: {
+            correct: "Neurônios maduros entram em senescência proliferativa e perdem a capacidade de realizar mitose. A terapia visa implantar células indiferenciadas que possam originar novos neurônios e restabelecer as sinapses.",
+            options: ["A resposta correta é a A.", "A patogênese do Alzheimer não está atrelada à atividade de agentes virais infecciosos.", "O foco terapêutico primário é a substituição tecidual, não a edição e mutação genética in vivo.", "O metabolismo de ribose não possui ação reversora sobre a degeneração neural em curso."]
+        }
+    },
+    {
+        id: 24, level: "Difícil",
+        text: "O laudo citogenético de um paciente indicou a fórmula XXY. Avalie biologicamente a condição e assinale a afirmativa tecnicamente correta:",
+        options: ["O indivíduo possui o sexo biológico feminino, aliado ao quadro clínico de Síndrome de Down.", "Trata-se de um indivíduo do sexo biológico masculino dotado de ovariogênese e produção viável de óvulos.", "Refere-se a um indivíduo do sexo biológico masculino acometido pela Síndrome de Klinefelter, passível de exibir características fenotípicas feminilizadas.", "O diagnóstico atesta a deleção completa de cromossomos determinantes do sexo fenotípico."],
+        correct: 2,
+        explanation: {
+            correct: "A inserção do cromossomo Y desencadeia o desenvolvimento do sexo masculino. A presença supressora do cromossomo X adicional caracteriza a Síndrome de Klinefelter, promovendo falhas hormonais na puberdade.",
+            options: ["Fenótipo genético de Down em indivíduos femininos resulta em cariótipo 47, XX, +21.", "A presença do Y condiciona a formação testicular basal, impedindo a organogênese ovariana.", "A resposta correta é a C.", "Os cromossomos XXY são, por definição biológica estrutural, cromossomos sexuais expressivos."]
+        }
+    },
+    {
+        id: 25, level: "Difícil",
+        text: "As células-tronco embrionárias são categorizadas cientificamente como superiores em plasticidade quando comparadas às células-tronco do sangue do cordão umbilical. Esse conceito biológico indica que:",
+        options: ["Sua taxa de divisão por mitose excede as células maduras.", "Elas armazenam um maior quantitativo de pares cromossômicos autossômicos.", "Elas ostentam o estado de pluripotência, sendo capazes de originar linhagens celulares de absolutamente qualquer tecido do organismo.", "Elas operam exclusivamente em regime genômico haploide até o nascimento do feto."],
+        correct: 2,
+        explanation: {
+            correct: "O estado biológico de pluripotência (exclusivo da fase embrionária) garante a essas células a inexistência de barreiras de diferenciação, capacitando a gênese de qualquer tecido humano.",
+            options: ["A classificação se baseia no potencial de conversão do tecido, não na taxa temporal de mitose.", "Todas as linhagens diploides humanas estacionam seu quantitativo genético em 46 cromossomos.", "A resposta correta é a C.", "Células-tronco humanas operam sua diferenciação tecidual a partir da configuração somática diploide completa (2n=46)."]
+        }
+    },
+    {
+        id: 26, level: "Difícil",
+        text: "O obstáculo fisiológico e genético que impede a fusão reprodutiva de duas células somáticas regulares da pele (diploide 2n=46) baseia-se na premissa de que:",
+        options: ["A unificação cromossômica geraria um núcleo com 92 cromossomos, quadro de poliploidia letal que inviabiliza o desenvolvimento celular humano.", "A especialização do tecido epidérmico consome totalmente a presença química dos grupos fosfatos celulares.", "Haveria a indução obrigatória da Síndrome de Klinefelter no desenvolvimento inicial.", "A fusão estrutural ocorreria, mas a ausência permanente de nucleotídeos inviabilizaria as mitoses subsequentes."],
+        correct: 0,
+        explanation: {
+            correct: "A soma de dois conjuntos celulares diploides (46 + 46) ocasiona tetraploidia (92 cromossomos). As células humanas entram em colapso e morte biológica frente a esse desarranjo massivo, exigindo o formato gamético haploide.",
+            options: ["A resposta correta é a A.", "A molécula do grupo fosfato mantém-se íntegra e ativa no metabolismo de toda célula com núcleo genético.", "Mutações específicas de síndromes não são os vetores primários que bloqueiam a reprodução somática direta.", "O DNA citoplasmático epidérmico permanece estável e presente, não sendo eliminado na diferenciação da pele."]
+        }
+    },
+    {
+        id: 27, level: "Difícil",
+        text: "Durante a transcrição biológica nuclear, caso uma anomalia genética suprima diretamente a síntese da PENTOSE celular, a consequência estrutural imediata recairá sobre:",
+        options: ["A arquitetura morfológica visível dos cromossomos sexuais X e Y durante a intérfase.", "A integridade e cadeia de sustentação principal das moléculas de DNA e RNA, desestruturando-as.", "O desvio das células-tronco, forçando-as ao estado fisiológico de indiferenciação.", "O disparo agudo do fenótipo da Síndrome de Down, via hipertrofia gonadal."],
+        correct: 1,
+        explanation: {
+            correct: "A pentose (desoxirribose/ribose) compõe a cadeia de sustentação primária e longitudinal do DNA e do RNA. Sua supressão causa a quebra imediata da estrutura de ligação dos nucleotídeos.",
+            options: ["A visualização dos cromossomos requer integridade celular que já estaria comprometida no nível molecular.", "A resposta correta é a B.", "Diferenciação celular engloba ativação gênica avançada, afetada tardiamente pela falha molecular básica.", "Down origina-se do tráfego disjuntivo de um cromossomo completo na meiose, não da supressão enzimática da pentose."]
+        }
+    },
+    {
+        id: 28, level: "Difícil",
+        text: "O mapeamento cariotípico intrauterino revelou a distribuição de três cromossomos no pareamento de número 21 fetal. Qual deve ser o delineamento médico apresentado à família?",
+        options: ["O feto evoluirá para a Síndrome de Klinefelter, apresentando quadro crônico de esterilidade na idade adulta.", "A falha cromossômica atesta a ausência de cromossomos estruturais sexuais na formação embrionária atual.", "A avaliação comprova o desenvolvimento da Síndrome de Down, demandando acompanhamento multidisciplinar focando no desenvolvimento cognitivo e no tônus muscular.", "O laudo prescreve a infusão imediata de células-tronco na cavidade amniótica para reverter a triplicação do par 21."],
+        correct: 2,
+        explanation: {
+            correct: "A confirmação citogenética da Trissomia do 21 encerra o diagnóstico da Síndrome de Down, requerendo preparo clínico para as manifestações fenotípicas sistêmicas e motoras (hipotonia) características da condição.",
+            options: ["A variação cariotípica de Klinefelter demanda a disfunção da distribuição de cromossomos do par XXY.", "Todo embrião desenvolve cromossomos sexuais normais independentemente da anomalia no par 21 em questão.", "A resposta correta é a C.", "A biologia moderna ainda não possui métodos fundamentados de edição in vivo de uma trissomia utilizando manipulação de células-tronco."]
+        }
+    },
+    {
+        id: 29, level: "Difícil",
+        text: "Qual é o fator biológico que exige a conformação estrutural de fita simples para a molécula de RNA, em contraposição à conformação de dupla hélice do DNA?",
+        options: ["A fita de RNA deve ser desprovida do grupo químico fosfato que enrijece o polímero.", "Sua configuração de fita polinucleotídica única confere a flexibilidade espacial necessária para transpor os poros nucleares e transportar a informação genética até o citoplasma.", "A fita polimérica de RNA é restrita biológicamente apenas à adição de bases nitrogenadas puras.", "A fita simples destina-se a induzir falhas de recombinação e síndromes no microambiente citoplasmático celular."],
+        correct: 1,
+        explanation: {
+            correct: "A molécula de DNA, espessa e de fita dupla, retém e preserva o genoma isolado no núcleo. A síntese do RNA em fita simples proporciona a maleabilidade estrutural requerida para que este polímero transpasse as restritas fendas da membrana nuclear (carioteca).",
+            options: ["A estrutura polimérica do RNA exige a ligação fosfodiéster do grupo fosfato.", "A resposta correta é a B.", "Toda a configuração da molécula de RNA inclui a obrigatoriedade da integração da ribose e fosfato em sua base.", "Os processos transcricionais exercem funções biológicas de manutenção vitais, alheios à finalidade primária de causar síndromes sistêmicas."]
+        }
+    },
+    {
+        id: 30, level: "Difícil",
+        text: "Num cenário experimental de laboratório, pesquisadores conseguem reprogramar e induzir a diferenciação de uma célula epidérmica diploide isolada de um paciente com Alzheimer em uma nova rede celular de neurônios. Qual a viabilidade biológica que justifica o procedimento prático?",
+        options: ["A rede celular induzida possuirá carga genômica idêntica à do doador base, inibindo reações imunológicas de rejeição a transplantes teciduais no paciente.", "A manipulação técnica promoverá a inserção enzimática para que o genoma da amostra assuma estavelmente um formato de 47 cromossomos intracelulares.", "A extração total dos complexos de nucleotídeo e moléculas de fosfato impedirá a senescência (envelhecimento) da nova rede nervosa e a perda das conexões celulares.", "A alteração na base genética reverterá simultaneamente as manifestações sintomáticas periféricas da Síndrome de Down."],
+        correct: 0,
+        explanation: {
+            correct: "A tecnologia biológica baseada na indução de células iPS (células-tronco de pluripotência induzida) permite derivar linhagens funcionais especializadas a partir de células adultas somáticas. Devido à preservação integral do DNA original do doador, as novas células não evocam a ativação severa do sistema imunológico receptor humano.",
+            options: ["A resposta correta é a A.", "A quantificação somática e estabilidade fisiológica é assegurada exclusivamente pelo conjunto biológico regular de 46 cromossomos (2n).", "Sem o arcabouço estrutural do DNA (exigindo presença fundamental dos fosfatos), nenhuma rede de tecido nervoso seria sustentável.", "O mecanismo é de substituição direcionada celular, ausente de implicações terapêuticas para suprimir distúrbios de desequilíbrio numérico cromossômico já instalados no ser."]
+        }
+    }
+];
+
+const storageKey = 'promover_quiz_ciencias_8ano_v1';
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+
+const savedAnswers = localStorage.getItem(storageKey);
+if (savedAnswers) {
+    try {
+        const parsed = JSON.parse(savedAnswers);
+        if (Array.isArray(parsed)) {
+            for (let i = 0; i < Math.min(parsed.length, questions.length); i++) {
+                userAnswers[i] = parsed[i] !== null && parsed[i] !== undefined ? parsed[i] : null;
+            }
+        }
+    } catch (e) {}
+}
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+
+    if (mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+        window.scrollTo(0,0);
+    }
+}
+
+function renderQuestion() {
+    if (questions.length === 0) return;
+    
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+    
+    let badgeClass = '';
+    if (q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if (q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 6px 6px 0px var(--border-color); padding: 25px; border-radius: 16px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        
+        <div style="margin-bottom: 25px;">
+            <span style="font-size: 0.85rem; font-weight: 900; color: var(--theme-dark); text-transform: uppercase; letter-spacing: 1px;">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.25rem; margin-top: 8px; color: var(--text-color); font-weight: 900; line-height: 1.4;">${q.text}</h2>
+        </div>
+        
+        ${q.illustration ? `<div class="q-illustration">${q.illustration}</div>` : ''}
+        
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `
+                <button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+        
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '✅ Diagnóstico Correto!' : '❌ Diagnóstico Incorreto:'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>Apenas esta afirmativa é verdadeira:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top:12px; font-size:1rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                💡 ${q.explanation.correct}
+            </div>
+            
+            <div style="margin-top:15px; border-top:2px dashed #CBD5E1; padding-top:15px;">
+                <small style="color:var(--theme-dark); font-size:0.9rem; text-transform: uppercase;"><strong>🔎 Análise dos distratores das demais opções:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `
+                <div class="feedback-item wrong-opt" style="margin-top:10px;"><strong>${letters[i]})</strong> ${exp}</div>
+                ` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>`;
+    
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    
+    userAnswers[currentQuestion] = idx;
+    localStorage.setItem(storageKey, JSON.stringify(userAnswers));
+    
+    if (idx === questions[currentQuestion].correct) {
+        if (typeof window.confetti === 'function') {
+            const duration = 1500;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: {x: 0, y: 0.6}, colors: ['#059669', '#34D399', '#FBBF24'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: {x: 1, y: 0.6}, colors: ['#059669', '#34D399', '#FBBF24'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    
+    renderQuestion();
+    renderMap();
+}
+
+function renderMap() {
+    if (questions.length === 0) return;
+    
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i + 1}</div>`;
+    }).join('');
+    
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            activeDot.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (typeof window.confetti === 'function') confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar 🎯";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Próxima ➡️";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct / questions.length) * 100);
+    
+    if (typeof window.confetti === 'function') confetti.reset();
+    
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você atingiu a marca de ${correct} acertos entre ${questions.length} questões.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "🏆⭐⭐⭐" : percent >= 60 ? "⭐⭐" : "⭐";
+    
+    let summary = '<div style="text-align:left; margin-top:25px;">';
+    
+    if (percent < 80) {
+        summary += `<div style="background:var(--wrong-bg); padding:20px; border-radius:12px; margin-bottom:25px; border:3px solid var(--wrong-border); color:var(--wrong-border);">
+        <strong style="font-size: 1.1rem;">⚠️ Domínio de Conteúdo Insuficiente!</strong><br><br>O aproveitamento não atingiu a meta de corte de 80%. Retorne à visualização da Teoria e refaça a leitura estrutural da matriz celular antes de submeter-se a um novo teste.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = '<button class="btn-action" onclick="reset()">🔄 Apagar Registros e Executar Novo Teste</button>';
+    } else {
+        summary += `<div style="background:var(--correct-bg); padding:20px; border-radius:12px; margin-bottom:25px; border:3px solid var(--correct-border); color:var(--correct-border);">
+        <strong style="font-size: 1.1rem;">🎉 Desempenho Biológico Excelente!</strong><br><br>Você demonstrou controle e conhecimento profundo sobre arquitetura de cariótipos, divisão cromossômica e estrutura molecular dos nucleotídeos. O aprendizado técnico foi concluído com eficácia.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = '<button class="btn-action" onclick="reset()">🔄 Refazer a Bateria de Exercícios</button>';
+    }
+    
+    if (correct < questions.length) {
+        summary += '<h3 style="margin-bottom:15px; color:var(--text-color); font-weight:900;">Relatório de Correção dos Erros Biológicos:</h3>';
+        questions.forEach((q, i) => {
+            if (userAnswers[i] !== q.correct && userAnswers[i] !== null) {
+                summary += `<div style="margin-bottom:15px; padding:20px; background:var(--white); border-radius:12px; border:3px dashed var(--theme-dark);">
+                <strong style="color:var(--theme-dark); font-size:1.1rem;">Análise da Questão ${i + 1}:</strong> <span style="font-weight: 600;">${q.text}</span><br><br>
+                <span style="color:var(--wrong-border); font-size:0.95rem; font-weight:700; display:block; margin-bottom:5px;">❌ A afirmativa selecionada: ${q.options[userAnswers[i]]}</span>
+                <span style="color:var(--correct-border); font-size:0.95rem; font-weight:700; display:block;">✅ A realidade estrutural: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    localStorage.removeItem(storageKey);
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
+
+</script>
+</body>
+</html>
