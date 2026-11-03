@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ZONA 1 INICIO: TITULO DA ABA -->
+<title>Porcentagem e Juros 8º Ano - Promover</title>
+<!-- ZONA 1 FIM -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- BLOCO TRAVADO: CSS DO MOTOR. COPIE IGUAL. -->
+<style id="css-motor">
+:root {
+    --border-color: #000000;
+    --white: #FFFFFF;
+    --theme-text-active: #FFFFFF;
+    --correct-bg: #D1FAE5;
+    --correct-border: #059669;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #BE123C;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color);
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; padding-bottom: 100px;
+    background-image: linear-gradient(var(--theme-light) 1px, transparent 1px), linear-gradient(90deg, var(--theme-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.pulse-effect { animation: pulse 1s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); color: var(--theme-contrast); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+.logo-header { width: 100%; max-width: 600px; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px 0; }
+.css-logo { font-size: 1.6rem; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -1px; border: 3px solid var(--border-color); padding: 8px 20px; border-radius: 12px; background: var(--theme-dark); box-shadow: 4px 4px 0px var(--theme-contrast); text-align: center; margin-bottom: 15px; }
+h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); text-align: center; }
+.subtitle { font-size: 0.95rem; color: var(--theme-dark); font-weight: 600; text-align: center;}
+.container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.toggle-container { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 50px; padding: 4px; display: flex; margin-bottom: 10px; box-shadow: 3px 3px 0px var(--border-color); }
+.toggle-btn { flex: 1; border: none; background: none; padding: 12px 0; border-radius: 40px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--theme-dark); cursor: pointer; transition: all 0.3s ease; }
+.toggle-btn.active { background-color: var(--theme-dark); color: var(--theme-text-active); box-shadow: 0px 2px 5px rgba(0,0,0,0.2); }
+.view-section { display: none; animation: fadeIn 0.4s ease; flex-direction: column; gap: 20px; }
+.search-container { position: relative; width: 100%; }
+.search-input { width: 100%; padding: 15px 20px 15px 50px; border: 2px solid var(--border-color); border-radius: 50px; background-color: var(--white); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-color); box-shadow: 4px 4px 0px var(--border-color); outline: none; transition: all 0.2s ease; }
+.search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; opacity: 0.7; }
+#no-results { text-align: center; color: var(--theme-dark); font-weight: 600; display: none; }
+.content-group { display: flex; flex-direction: column; gap: 12px; }
+.section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
+.theory-box h3 { font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
+.visual-area { background: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 8px; padding: 15px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; font-weight: bold; font-size: 1.5rem; color: var(--theme-contrast); text-align: center; }
+.highlight-box { background-color: #E0F2FE; border-left: 4px solid var(--theme-contrast); padding: 15px; border-radius: 6px; font-size: 0.9rem; color: #075985; }
+.highlight-box.warning { background-color: #FEF2F2; border-left-color: #BE123C; color: #881337; }
+.difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+.dif-facil { background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+.question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.question-map::-webkit-scrollbar { display: none; }
+.map-dot { min-width: 35px; height: 35px; border: 2px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--theme-dark); background: white; cursor: pointer; transition: all 0.2s; }
+.map-dot.active { background-color: var(--theme-dark); color: white; box-shadow: 2px 2px 0px var(--theme-contrast); transform: scale(1.1); }
+.map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
+.map-dot.answered-wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
+.option-btn.correct { background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
+.option-btn.correct .opt-circle { background-color: var(--correct-border); color: white; border-color: var(--correct-border); }
+.option-btn.wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.9; box-shadow: none; }
+.option-btn.wrong .opt-circle { background-color: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+.option-btn.disabled { pointer-events: none; opacity: 0.7; }
+.feedback-box { display: block; margin-top: 20px; background-color: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 12px; padding: 20px; animation: slideUp 0.3s ease-out; }
+.feedback-title { font-weight: 900; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 10px; display:flex; align-items:center; gap:8px; color: var(--theme-dark); }
+.feedback-item { margin-bottom: 8px; font-size: 0.85rem; padding-left: 10px; border-left: 3px solid #CBD5E1; line-height: 1.5; color: #0F172A; }
+.feedback-item.correct-opt { border-left-color: var(--correct-border); font-weight: 700; color: var(--correct-border); background: var(--correct-bg); padding: 10px; border-radius: 0 6px 6px 0; }
+.feedback-item.wrong-opt { border-left-color: var(--wrong-border); color: #7F1D1D; }
+.result-card { background: white; border: 3px solid var(--border-color); border-radius: 20px; padding: 30px; box-shadow: 6px 6px 0px var(--border-color); margin-bottom: 30px; text-align: center; }
+.stars-container { font-size: 3.5rem; margin: 10px 0; letter-spacing: 5px; }
+.percentage-big { font-size: 4.5rem; font-weight: 900; color: var(--theme-dark); line-height: 1; margin: 10px 0; text-shadow: 3px 3px 0px var(--theme-contrast); }
+.btn-action { width: 100%; padding: 18px; background-color: var(--theme-dark); color: white; border: 3px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 4px 4px 0px var(--theme-contrast); transition: all 0.1s; text-transform: uppercase; margin-top: 20px; }
+.btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); }
+.quiz-footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--bg-color); border-top: 3px solid var(--border-color); padding: 15px 20px; display: none; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
+.btn-next { background-color: var(--theme-dark); color: white; }
+.btn-prev { background-color: white; color: var(--text-color); }
+.nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.feedback-box { scroll-margin-top: 12px; scroll-margin-bottom: 90px; }
+.question-map { scroll-margin-top: 8px; }
+td, th { padding: 6px 8px; }
+#bancoQuestoes { display: none; }
+.visual-area.texto { font-size: 0.95rem; flex-direction: column; gap: 8px; }
+.tabela { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+.tabela th { background: var(--theme-light); }
+.tabela th, .tabela td { border: 1px solid var(--border-color); }
+.lista { padding-left: 20px; }
+.desenho { width: 100%; max-width: 420px; height: auto; display: block; margin: 10px auto; }
+.d-cor1 { fill: var(--theme-dark); }
+.d-cor2 { fill: var(--theme-contrast); }
+.d-cor3 { fill: var(--theme-medium); }
+.d-fundo { fill: var(--theme-light); stroke: var(--text-color); stroke-width: 2; }
+.d-linha { fill: none; stroke: var(--text-color); stroke-width: 2; }
+.d-texto { fill: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; }
+</style>
+<!-- ZONA 2 INICIO: CORES E CSS EXTRA -->
+<style id="css-tema">
+:root {
+    --bg-color: #ECFEFF;
+    --text-color: #0F172A;
+    --theme-light: #CFFAFE;
+    --theme-medium: #22D3EE;
+    --theme-dark: #155E75;
+    --theme-contrast: #C2410C;
+    --theme-accent: #0891B2;
+}
+</style>
+<!-- ZONA 2 FIM -->
+</head>
+<body>
+<div id="avisoMotor" style="display:block; max-width:600px; width:100%; margin:0 auto 16px; padding:14px; background:#FFE4E6; color:#881337; border:3px solid #BE123C; border-radius:12px; font-family:sans-serif; font-size:15px; font-weight:600; line-height:1.5;">⚠️ Este arquivo está incompleto ou com erro no código. Não envie aos alunos. Peça ao Gemini para gerar o arquivo completo de novo.</div>
+<div class="container">
+    <header class="logo-header">
+        <div class="css-logo"><span class="pulse-effect">🚀</span> PROMOVER</div>
+        <!-- ZONA 3 INICIO: CABECALHO -->
+        <h1>Matemática – 8º&nbsp;Ano</h1>
+        <p class="subtitle">Porcentagem, Juros Simples e Compostos, e Princípio Fundamental da Contagem</p>
+        <!-- ZONA 3 FIM -->
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">📘 Teoria</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">🧠 Prática (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        <div class="search-container">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" aria-label="Pesquisar conteúdo" placeholder="Pesquisar conceito...">
+        </div>
+        <div id="no-results"><p>😕 Termo não encontrado.</p></div>
+
+        <!-- ZONA 4 INICIO: TEORIA -->
+        <div class="content-group">
+            <span class="section-badge">1. Fundamentos da Porcentagem</span>
+            <div class="theory-box">
+                <h3>📊 O que é Porcentagem?</h3>
+                <p>A <strong>porcentagem</strong> representa uma razão centesimal, ou seja, uma fração de denominador 100. Ela indica quantas partes são tomadas em cada grupo de 100 partes iguais.</p>
+                <div class="visual-area texto">
+                    <span>Parte do total = (taxa percentual ÷ 100) × valor total</span>
+                    <span>Exemplo: 30% de 60 = 0,30 × 60 = 18</span>
+                </div>
+                <p>Para descobrir a <strong>taxa percentual</strong> que uma parte representa em relação a um todo, realizamos a razão da parte pelo total multiplicada por 100:</p>
+                <div class="visual-area texto">
+                    <span>Taxa percentual = (parte ÷ total) × 100</span>
+                    <span>Exemplo: 9 de 36 = 9 ÷ 36 = 0,25 = 25%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">2. Aumentos e Descontos Sucessivos</span>
+            <div class="theory-box">
+                <h3>📈 Fatores Multiplicativos</h3>
+                <p>Para reajustar valores de forma direta, utilizamos os <strong>fatores multiplicativos</strong>:</p>
+                <ul class="lista">
+                    <li><strong>Fator de aumento:</strong> Fator = 1 + (taxa de aumento ÷ 100). Exemplo: aumento de 20% equivale a multiplicar por 1,20.</li>
+                    <li><strong>Fator de desconto:</strong> Fator = 1 − (taxa de desconto ÷ 100). Exemplo: desconto de 20% equivale a multiplicar por 0,80.</li>
+                </ul>
+                <div class="highlight-box warning">
+                    <strong>Cuidado – Nunca some ou subtraia taxas sucessivas:</strong> Em variações sucessivas, <strong>multiplicamos os fatores</strong>. A taxa final resulta de: Variação total = Fator final − 1.<br>
+                    • Aumento de 10% seguido de aumento de 10%: 1,10 × 1,10 = 1,21 (aumento real de <strong>21%</strong>, e não 20%).<br>
+                    • Aumento de 20% seguido de desconto de 20%: 1,20 × 0,80 = 0,96 (queda real de <strong>4%</strong>, e não retorno a 0%).
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">3. Juros Simples versus Juros Compostos</span>
+            <div class="theory-box">
+                <h3>💰 Comparação dos Regimes Financeiros</h3>
+                <p>O rendimento de um capital aplicado ao longo do tempo depende do regime de capitalização adotado:</p>
+                <ul class="lista">
+                    <li><strong>Juros Simples:</strong> O rendimento é calculado sempre sobre o capital inicial. O valor adicionado em cada período é rigorosamente constante, descrevendo um crescimento em <strong>linha reta</strong>.<br>
+                    Juros = capital × taxa decimal × tempo<br>
+                    Montante = capital + juros</li>
+                    <li><strong>Juros Compostos:</strong> Os juros de cada período são incorporados ao saldo, e o novo rendimento incide sobre o montante acumulado anterior ("juros sobre juros"), descrevendo uma <strong>curva exponencial</strong>.<br>
+                    Montante = capital × (1 + taxa decimal) elevado ao tempo</li>
+                </ul>
+                <svg class="desenho" viewBox="0 0 320 180" role="img" aria-label="Gráfico comparativo: Juros Simples em linha reta azul e Juros Compostos em curva exponencial laranja">
+                    <line class="d-linha" x1="40" y1="150" x2="300" y2="150"/>
+                    <line class="d-linha" x1="40" y1="150" x2="40" y2="20"/>
+                    <line class="d-cor1" x1="40" y1="130" x2="280" y2="70" stroke="var(--theme-dark)" stroke-width="3"/>
+                    <path d="M 40 130 Q 160 115 280 25" fill="none" stroke="var(--theme-contrast)" stroke-width="3"/>
+                    <text class="d-texto" x="285" y="75">Simples (Reta)</text>
+                    <text class="d-texto" x="285" y="30">Composto (Curva)</text>
+                    <text class="d-texto" x="170" y="170" text-anchor="middle">Tempo</text>
+                    <text class="d-texto" x="35" y="15" text-anchor="middle">R$</text>
+                </svg>
+                <div class="highlight-box">
+                    <strong>Regra prática:</strong> No 1º período, o juro simples e o composto rendem exatamente o mesmo valor. A partir do 2º período, o regime composto rende cada vez mais.
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">4. Princípio Fundamental da Contagem (PFC)</span>
+            <div class="theory-box">
+                <h3>🔢 Princípio Multiplicativo</h3>
+                <p>Se uma decisão pode ser tomada de um número de maneiras e, em seguida, uma segunda decisão puder ser tomada de outro número de maneiras, o total de possibilidades sucessivas é dado pelo produto:</p>
+                <div class="visual-area texto">
+                    <span>Total de possibilidades = modos da 1ª etapa × modos da 2ª etapa</span>
+                    <span>Exemplo: 3 camisas e 4 bermudas = 3 × 4 = 12 conjuntos distintos</span>
+                </div>
+                <ul class="lista">
+                    <li><strong>Sem repetição (elementos distintos):</strong> Diminui-se uma opção disponível a cada escolha sucessiva. Exemplo para 3 dígitos com 5 algarismos disponíveis (1 a 5): 5 × 4 × 3 = 60 senhas.</li>
+                    <li><strong>Item opcional:</strong> Acrescenta-se a possibilidade de "não escolher nenhum". Exemplo: 2 sobremesas opcionais = 2 opções + nenhuma = 3 possibilidades de escolha.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">5. Fatorial e Anagramas</span>
+            <div class="theory-box">
+                <h3>🔤 Permutações e Reordenações</h3>
+                <p>O <strong>fatorial</strong> de um número natural é o produto de todos os números inteiros positivos de 1 até ele:</p>
+                <div class="visual-area texto">
+                    <span>4! = 4 × 3 × 2 × 1 = 24</span>
+                    <span>5! = 5 × 4 × 3 × 2 × 1 = 120</span>
+                </div>
+                <p>Um <strong>anagrama</strong> é qualquer transposição ou reordenação das letras de uma palavra (com ou sem sentido na língua):</p>
+                <ul class="lista">
+                    <li><strong>Letras todas diferentes:</strong> Calcula-se o fatorial da quantidade de letras. Palavra AMOR (4 letras distintas): 4! = 24 anagramas.</li>
+                    <li><strong>Letras repetidas:</strong> Divide-se o fatorial do total de letras pelo fatorial da quantidade de repetições de cada letra. Palavra ARARA (5 letras, sendo 3 letras A e 2 letras R): 5! ÷ (3! × 2!) = 120 ÷ 12 = 10 anagramas.</li>
+                    <li><strong>Posição com elemento fixo:</strong> Mantém-se o elemento fixo na posição e permuta-se apenas o restante. Anagramas de AMOR que começam com A: fixa-se o A e permuta-se M, O, R = 3! = 6 anagramas.</li>
+                </ul>
+            </div>
+        </div>
+        <!-- ZONA 4 FIM -->
+
+        <button class="btn-action" onclick="setMode('practice')">
+            Iniciar Diagnóstico (30 Q) ➜
+        </button>
+    </div>
+
+    <div id="viewPractice" class="view-section">
+        <div style="margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 12px; border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color);">
+            <h2 style="color:var(--theme-dark); font-weight:900; margin-bottom: 5px;">A Prova de Fogo</h2>
+            <p style="color: #0F172A; font-size: 0.95rem; font-weight:600;">30 questões rigorosas. Acerte <strong>80% (24/30)</strong> para provar seu domínio. Leia a correção de cada erro!</p>
+        </div>
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">Relatório Final</h2>
+            <div class="stars-container" id="finalStars">⭐⭐⭐</div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.2rem; font-weight:700; color:#555;" id="finalScoreText">Você acertou 0 de 30</p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+
+    <!-- ZONA 5 INICIO: 30 QUESTOES -->
+    <section id="bancoQuestoes" hidden>
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Em uma sala com 40 estudantes, exatamente 35% preferem Matemática. Quantos alunos representam essa quantidade?</div>
+            <div class="alternativa">
+                <div class="opcao">10 alunos na contagem da turma.</div>
+                <div class="porque">10 alunos correspondem a 25% de 40 (0,25 x 40 = 10).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">12 alunos na contagem da turma.</div>
+                <div class="porque">12 alunos correspondem a 30% de 40 (0,30 x 40 = 12).</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">14 alunos na contagem da turma.</div>
+                <div class="porque">35% de 40 = 0,35 x 40 = 14 alunos na sala de aula.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">16 alunos na contagem da turma.</div>
+                <div class="porque">16 alunos correspondem a 40% de 40 (0,40 x 40 = 16).</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Em um dia de chuva, 6 dos 40 alunos de uma sala faltaram. Qual foi a porcentagem de alunos ausentes?</div>
+            <div class="alternativa certa">
+                <div class="opcao">15% do total de alunos.</div>
+                <div class="porque">6 dividido por 40 resulta em 0,15, ou seja, 15% de faltas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">20% do total de alunos.</div>
+                <div class="porque">20% corresponderia a 8 faltas (0,20 x 40 = 8 alunos).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">24% do total de alunos.</div>
+                <div class="porque">24% decorre do erro de multiplicar 6 por 4 em vez de dividir.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">30% do total de alunos.</div>
+                <div class="porque">30% corresponderia a 12 faltas (0,30 x 40 = 12 alunos).</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Para aplicar um aumento direto de 20% sobre o preço de um item, deve-se multiplicar o valor inicial por:</div>
+            <div class="alternativa">
+                <div class="opcao">Fator multiplicativo 1,02.</div>
+                <div class="porque">O fator 1,02 representa um aumento de 2%, e não de 20%.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Fator multiplicativo 1,20.</div>
+                <div class="porque">Fator de aumento = 1 + 20/100 = 1 + 0,20 = 1,20.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fator multiplicativo 2,00.</div>
+                <div class="porque">O fator 2,00 dobra o valor original (aumento de 100%).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fator multiplicativo 2,20.</div>
+                <div class="porque">O fator 2,20 corresponde a um acréscimo total de 120%.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Para calcular diretamente o valor com desconto de 15% em uma compra, multiplicamos o preço original por:</div>
+            <div class="alternativa">
+                <div class="opcao">Fator multiplicativo 0,15.</div>
+                <div class="porque">0,15 calcula apenas o valor do desconto, não o preço final.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fator multiplicativo 0,75.</div>
+                <div class="porque">0,75 representa um desconto de 25% (1 - 0,25 = 0,75).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fator multiplicativo 0,80.</div>
+                <div class="porque">0,80 representa um desconto de 20% (1 - 0,20 = 0,80).</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Fator multiplicativo 0,85.</div>
+                <div class="porque">Fator de desconto = 1 - 15/100 = 1 - 0,15 = 0,85.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual é a característica fundamental do rendimento periódico no regime financeiro de juros simples?</div>
+            <div class="alternativa">
+                <div class="opcao">O juro cresce exponencialmente.</div>
+                <div class="porque">O crescimento exponencial é próprio do regime composto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O juro diminui a cada intervalo.</div>
+                <div class="porque">No regime simples, o juro nunca diminui com o tempo.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O juro é constante em cada mês.</div>
+                <div class="porque">No juro simples, o valor ganho por período é sempre igual.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O juro oscila conforme a inflação.</div>
+                <div class="porque">A taxa e o rendimento são fixos sobre o capital inicial.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Um capital de R$ 1&nbsp;000,00 aplicado a juros simples rendeu R$ 120,00 ao fim de 4 meses. Qual foi o montante final?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Montante de R$ 1&nbsp;120,00.</div>
+                <div class="porque">Montante = capital + juros = 1000 + 120 = R$ 1 120,00.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Montante de R$ 1&nbsp;240,00.</div>
+                <div class="porque">R$ 1 240,00 somou o dobro dos juros reais produzidos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Montante de R$ 1&nbsp;480,00.</div>
+                <div class="porque">R$ 1 480,00 multiplicou os juros por 4 equivocadamente.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Montante de R$ 1&nbsp;600,00.</div>
+                <div class="porque">R$ 1 600,00 calculou juros de R$ 600,00 indevidamente.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Ao comparar aplicações a juros simples e compostos com mesmo capital e mesma taxa, no fim do 1º mês os montantes:</div>
+            <div class="alternativa">
+                <div class="opcao">São maiores na aplicação simples.</div>
+                <div class="porque">No 1º período os montantes coincidem; o simples não é maior.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">São rigorosamente iguais entre si.</div>
+                <div class="porque">No 1º período, ambos incidem sobre o mesmo capital inicial.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">São maiores na aplicação composta.</div>
+                <div class="porque">O composto só supera o simples a partir do 2º período.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">São nulos nos dois modelos usados.</div>
+                <div class="porque">Já há rendimento no 1º período; os montantes não são nulos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Uma cantina tem 4 tipos de sanduíche, 3 de suco e 2 de doce. Quantos combos com 1 item de cada podem ser formados?</div>
+            <div class="alternativa">
+                <div class="opcao">Total de 9 opções distintas.</div>
+                <div class="porque">9 opções resultaria da soma 4 + 3 + 2, violando o PFC.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 14 opções distintas.</div>
+                <div class="porque">14 opções decorre de soma com produtos intermediários.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 18 opções distintas.</div>
+                <div class="porque">18 opções esqueceu de multiplicar pelas 2 sobremesas.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 24 opções distintas.</div>
+                <div class="porque">Pelo PFC multiplicam-se os modos: 4 x 3 x 2 = 24 combos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Quantos anagramas distintos podem ser formados ordenando-se as quatro letras da palavra AMOR?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 24 anagramas.</div>
+                <div class="porque">Como as 4 letras são distintas: 4! = 4 x 3 x 2 x 1 = 24.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 16 anagramas.</div>
+                <div class="porque">16 é 4 elevado ao quadrado, o que não calcula anagramas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 12 anagramas.</div>
+                <div class="porque">12 multiplicou apenas 4 por 3, ignorando os demais fatores.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 8 anagramas.</div>
+                <div class="porque">8 é o dobro de 4 letras; anagramas exigem fatorial.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Na análise combinatória, qual é o valor numérico exato indicado pelo fatorial 5! (cinco fatorial)?</div>
+            <div class="alternativa">
+                <div class="opcao">Valor numérico igual a 25.</div>
+                <div class="porque">25 é 5 vezes 5; o fatorial é o produto decrescente até 1.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Valor numérico igual a 120.</div>
+                <div class="porque">5! = 5 x 4 x 3 x 2 x 1 = 120.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Valor numérico igual a 60.</div>
+                <div class="porque">60 esqueceu de multiplicar pelo último fator 2 do produto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Valor numérico igual a 15.</div>
+                <div class="porque">15 é a soma de 1 a 5, mas o fatorial é uma multiplicação.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Um artigo de R$ 500,00 teve aumento de 20% e depois aumento de 10%. Qual foi o valor final e o aumento real acumulado?</div>
+            <div class="alternativa">
+                <div class="opcao">R$ 600,00 e aumento real de 20%.</div>
+                <div class="porque">R$ 600,00 aplicou apenas o primeiro aumento de 20%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">R$ 650,00 e aumento real de 30%.</div>
+                <div class="porque">R$ 650,00 somou as taxas (20% + 10% = 30%), o que é errado.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">R$ 660,00 e aumento real de 32%.</div>
+                <div class="porque">500 x 1,20 x 1,10 = R$ 660,00; fator 1,32 dá 32% de aumento.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">R$ 700,00 e aumento real de 40%.</div>
+                <div class="porque">R$ 700,00 superestimou os acréscimos sucessivos do cálculo.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Um aparelho de R$ 1&nbsp;000,00 teve desconto de 10% e depois mais 15% de desconto. Qual é o preço final do produto?</div>
+            <div class="alternativa">
+                <div class="opcao">Preço final de R$ 700,00.</div>
+                <div class="porque">R$ 700,00 deduziu 30% em vez da aplicação correta dos fatores.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Preço final de R$ 750,00.</div>
+                <div class="porque">R$ 750,00 somou 10% e 15% (25%), esquecendo os fatores reais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Preço final de R$ 850,00.</div>
+                <div class="porque">R$ 850,00 calculou apenas o desconto de 15% isoladamente.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Preço final de R$ 765,00.</div>
+                <div class="porque">1000 x 0,90 x 0,85 = R$ 765,00 (desconto real de 23,5%).</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Um valor de R$ 300,00 sofreu um aumento de 20% e, em seguida, um desconto de 20%. Em relação ao valor inicial, o preço:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Caiu 4%, ficando em R$ 288,00.</div>
+                <div class="porque">300 x 1,20 x 0,80 = R$ 288,00. Fator 0,96 representa queda de 4%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ficou igual em R$ 300,00 fixos.</div>
+                <div class="porque">Não volta a R$ 300,00 porque o desconto incide sobre 360.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Subiu 4%, ficando em R$ 312,00.</div>
+                <div class="porque">O resultado final é uma redução do preço, nunca um aumento.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Caiu 2%, ficando em R$ 294,00.</div>
+                <div class="porque">0,96 indica perda de 4% (1 - 0,96 = 0,04), e não de 2%.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Maria aplicou R$ 5&nbsp;000,00 a juros simples e, após 6 meses, resgatou o montante de R$ 5&nbsp;600,00. Qual foi a taxa mensal?</div>
+            <div class="alternativa">
+                <div class="opcao">Taxa de juros de 1% ao mês.</div>
+                <div class="porque">Com 1% ao mês os juros em 6 meses seriam de R$ 300,00.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Taxa de juros de 2% ao mês.</div>
+                <div class="porque">Juros = 600. Taxa = 600 / (5000 x 6) = 0,02 = 2% ao mês.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Taxa de juros de 3% ao mês.</div>
+                <div class="porque">Com 3% ao mês os juros em 6 meses seriam de R$ 900,00.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Taxa de juros de 4% ao mês.</div>
+                <div class="porque">Com 4% ao mês os juros em 6 meses seriam de R$ 1 200,00.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Um capital de R$ 3&nbsp;000,00 é aplicado a juros simples de 2% ao mês. Em quantos meses o rendimento atingirá R$ 600,00?</div>
+            <div class="alternativa">
+                <div class="opcao">Prazo total de 6 meses.</div>
+                <div class="porque">Em 6 meses os juros simples acumulariam apenas R$ 360,00.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Prazo total de 8 meses.</div>
+                <div class="porque">Em 8 meses os juros simples acumulariam apenas R$ 480,00.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Prazo total de 10 meses.</div>
+                <div class="porque">Juro por mês = 60 reais. Prazo = 600 / 60 = 10 meses.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Prazo total de 12 meses.</div>
+                <div class="porque">Em 12 meses os juros acumulados atingiriam R$ 720,00.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Uma dívida de R$ 800,00 cresce a juros compostos de 5% ao mês. Qual é o saldo devedor acumulado ao término de 2 meses?</div>
+            <div class="alternativa">
+                <div class="opcao">Saldo devedor de R$ 840,00.</div>
+                <div class="porque">R$ 840,00 é o valor após 1 mês, sem calcular o segundo período.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Saldo devedor de R$ 860,00.</div>
+                <div class="porque">R$ 860,00 é um cálculo intermediário sem base na taxa de 5%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Saldo devedor de R$ 880,00.</div>
+                <div class="porque">R$ 880,00 seria a dívida no regime de juros simples (800 + 80).</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Saldo devedor de R$ 882,00.</div>
+                <div class="porque">M1 = 800 x 1,05 = 840; M2 = 840 x 1,05 = R$ 882,00.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Aplicando R$ 2&nbsp;000,00 a 10% ao mês por 3 meses, quanto o montante a juros compostos renderá a mais que a juros simples?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Renderá R$ 62,00 a mais.</div>
+                <div class="porque">Composto: 2662 (J=662). Simples: J=600. Diferença = R$ 62,00.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Renderá R$ 82,00 a mais.</div>
+                <div class="porque">R$ 82,00 decorre de erro na potenciação de 1,10 ao cubo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Renderá R$ 102,00 a mais.</div>
+                <div class="porque">R$ 102,00 calculou montante composto de R$ 2 702,00 por engano.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Renderá R$ 122,00 a mais.</div>
+                <div class="porque">R$ 122,00 superestimou o rendimento dos juros sobre juros.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Um restaurante tem 4 pratos, 3 bebidas e 2 sobremesas. Sendo o prato e a bebida obrigatórios e o doce opcional, há:</div>
+            <div class="alternativa">
+                <div class="opcao">Total de 24 combinações.</div>
+                <div class="porque">24 combinações obriga a pedir sobremesa, sem torná-la opcional.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 36 combinações.</div>
+                <div class="porque">Sobremesa opcional = 3 opções (2 doces + nenhum). 4 x 3 x 3 = 36.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 48 combinações.</div>
+                <div class="porque">48 combinações considerou 4 opções de sobremesa por equívoco.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 60 combinações.</div>
+                <div class="porque">60 combinações somou incorretamente opções antes do produto.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Utilizando unicamente os algarismos 1, 2, 3, 4 e 5, quantas senhas de 3 algarismos distintos podem ser formadas?</div>
+            <div class="alternativa">
+                <div class="opcao">Total de 20 senhas distintas.</div>
+                <div class="porque">20 senhas calculou apenas dois dígitos (5 x 4), faltando o 3º.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 40 senhas distintas.</div>
+                <div class="porque">40 senhas decorre de erro na multiplicação dos fatores do PFC.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 60 senhas distintas.</div>
+                <div class="porque">Pelo PFC, sem repetição: 5 x 4 x 3 = 60 senhas distintas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 80 senhas distintas.</div>
+                <div class="porque">80 senhas superestimou as permutações dos cinco algarismos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Quantos anagramas formados com todas as letras da palavra AMOR começam obrigatoriamente com a letra A?</div>
+            <div class="alternativa">
+                <div class="opcao">Total de 18 anagramas.</div>
+                <div class="porque">18 subtraiu 6 de 24 sem base nos princípios de contagem.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 12 anagramas.</div>
+                <div class="porque">12 considerou que metade dos anagramas começaria pela letra A.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 8 anagramas.</div>
+                <div class="porque">8 decorre de erro ao calcular a permutação das 3 letras.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 6 anagramas.</div>
+                <div class="porque">Fixando a letra A, permuta-se M, O e R: 3! = 3 x 2 x 1 = 6.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Um televisor de R$ 2&nbsp;000,00 recebeu descontos sucessivos de 10% e 5%. Qual é o valor final e o desconto acumulado?</div>
+            <div class="alternativa certa">
+                <div class="opcao">R$ 1&nbsp;710,00 com desconto de 14,5%.</div>
+                <div class="porque">2000 x 0,90 x 0,95 = R$ 1 710,00; desconto real = 14,5%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">R$ 1&nbsp;700,00 com desconto de 15,0%.</div>
+                <div class="porque">R$ 1 700,00 somou as taxas (10% + 5% = 15%), o que é errado.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">R$ 1&nbsp;720,00 com desconto de 14,0%.</div>
+                <div class="porque">R$ 1 720,00 arredondou indevidamente o desconto para 14%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">R$ 1&nbsp;750,00 com desconto de 12,5%.</div>
+                <div class="porque">R$ 1 750,00 calculou a média aritmética das porcentagens.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Um artigo teve seu preço reduzido em 20%. Que aumento percentual deve ser aplicado ao novo preço para retornar ao valor original?</div>
+            <div class="alternativa">
+                <div class="opcao">Aumento necessário de 20%.</div>
+                <div class="porque">20% sobre 80 resulta em 96, não restaurando os 100 originais.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Aumento necessário de 25%.</div>
+                <div class="porque">Fator inverso = 1 / 0,80 = 1,25, exigindo 25% de aumento.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Aumento necessário de 30%.</div>
+                <div class="porque">30% sobre 80 elevaria o preço final para 104, ultrapassando.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Aumento necessário de 35%.</div>
+                <div class="porque">35% sobre 80 elevaria o valor para 108, valor muito superior.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Um capital de R$ 4&nbsp;000,00 foi aplicado a juros simples com taxa de 24% ao ano durante 5 meses. O valor dos juros foi:</div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento de R$ 200,00.</div>
+                <div class="porque">R$ 200,00 calculou a taxa de 1% ao mês por engano.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento de R$ 300,00.</div>
+                <div class="porque">R$ 300,00 calculou apenas 3 meses e meio de aplicação.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Rendimento de R$ 400,00.</div>
+                <div class="porque">Taxa mensal = 24% / 12 = 2% a.m. Juros = 4000 x 0,02 x 5 = 400.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento de R$ 500,00.</div>
+                <div class="porque">R$ 500,00 usou taxa mensal superestimada de 2,5% ao mês.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Em uma aplicação a juros compostos com taxa de 10% ao mês, qual é a taxa de rentabilidade acumulada ao fim de 2 meses?</div>
+            <div class="alternativa">
+                <div class="opcao">Rentabilidade total de 18%.</div>
+                <div class="porque">18% decorre de cálculo com defasagem de juros acumulados.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rentabilidade total de 19%.</div>
+                <div class="porque">19% não considerou a incidência integral de 10% sobre 110.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rentabilidade total de 20%.</div>
+                <div class="porque">20% somou as taxas (10% + 10%), ignorando juros sobre juros.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Rentabilidade total de 21%.</div>
+                <div class="porque">Fator: 1,10 x 1,10 = 1,21, correspondendo a 21% acumulados.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Em um gráfico de montante pelo tempo, os comportamentos dos regimes de juros simples e compostos são descritos por:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Linha reta e curva exponencial.</div>
+                <div class="porque">Simples cresce em progressão linear (reta) e composto em curva.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Linha curva e reta exponencial.</div>
+                <div class="porque">Inverteu os conceitos gráficos dos dois regimes financeiros.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Linha reta e parábola decrescente.</div>
+                <div class="porque">O montante composto cresce em curva exponencial ascendente.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Curva logarítmica e linha reta.</div>
+                <div class="porque">Nenhum regime financeiro apresenta curva logarítmica decrescente.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Quantos anagramas distintos podem ser formados com todas as letras da palavra ARARA, considerando as repetições?</div>
+            <div class="alternativa">
+                <div class="opcao">Total de 5 anagramas.</div>
+                <div class="porque">5 anagramas dividiu por valores excessivos sem usar fatorial.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 10 anagramas.</div>
+                <div class="porque">5! / (3! x 2!) = 120 / (6 x 2) = 120 / 12 = 10 anagramas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 20 anagramas.</div>
+                <div class="porque">20 anagramas esqueceu de dividir pelo fatorial dos 2 R.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 30 anagramas.</div>
+                <div class="porque">30 anagramas dividiu apenas por 4 em vez de 3! vezes 2!.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Entre todos os anagramas possíveis formados com as letras da palavra ARARA, quantos começam exatamente pela letra R?</div>
+            <div class="alternativa">
+                <div class="opcao">Total de 2 anagramas.</div>
+                <div class="porque">2 é apenas a quantidade de letras R presentes na palavra.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 3 anagramas.</div>
+                <div class="porque">3 é o número de letras A, não o cálculo de permutações.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 4 anagramas.</div>
+                <div class="porque">Fixando um R, permutam-se A, A, A e R: 4! / 3! = 24 / 6 = 4.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 5 anagramas.</div>
+                <div class="porque">5 anagramas dividiu incorretamente o total de anagramas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Utilizando os algarismos 1, 2, 3, 4 e 5, quantos números de 3 algarismos distintos formados são estritamente PARES?</div>
+            <div class="alternativa">
+                <div class="opcao">Total de 12 números pares.</div>
+                <div class="porque">12 calculou apenas para um algarismo par na terminação.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 16 números pares.</div>
+                <div class="porque">16 decorre de erro na multiplicação das posições livres.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 20 números pares.</div>
+                <div class="porque">20 esqueceu de considerar adequadamente as opções da unidade.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 24 números pares.</div>
+                <div class="porque">Último dígito par (2 ou 4): 2 opções. Restam 4 x 3 x 2 = 24.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Em um grupo de 6 pessoas, de quantas maneiras distintas podem ser escolhidos um presidente e um secretário (cargos diferentes)?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Total de 30 maneiras.</div>
+                <div class="porque">Presidente: 6 opções; Secretário: 5 opções. 6 x 5 = 30 modos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 25 maneiras.</div>
+                <div class="porque">25 calculou 5 x 5, permitindo repetição indevida de pessoa.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 20 maneiras.</div>
+                <div class="porque">20 decorre de erro na contagem dos ocupantes dos dois cargos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Total de 15 maneiras.</div>
+                <div class="porque">15 dividiu por 2, mas a ordem importa pois os cargos diferem.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Um item de R$ 1&nbsp;000,00 tem 10% de desconto à vista (R$ 900,00) ou parcela única de R$ 1&nbsp;000,00 em 1 mês. Qual a taxa mensal real a prazo?</div>
+            <div class="alternativa">
+                <div class="opcao">Taxa de 10,0% ao mês.</div>
+                <div class="porque">10% calculou os juros sobre R$ 1 000, mas o saldo era 900.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Taxa de 11,1% ao mês.</div>
+                <div class="porque">Juros de R$ 100 sobre R$ 900 financiados: 100 / 900 = 11,1% a.m.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Taxa de 12,5% ao mês.</div>
+                <div class="porque">12,5% resultaria se o saldo financiado fosse de R$ 800,00.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Taxa de 15,0% ao mês.</div>
+                <div class="porque">15% superestimou a relação entre juros e valor à vista.</div>
+            </div>
+        </div>
+    </section>
+    <!-- ZONA 5 FIM -->
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+</footer>
+
+<!-- BLOCO TRAVADO: SELOS E MOTOR. COPIE IGUAL. -->
+<script id="selo">
+const SELO_MOTOR = "db5bcc72";
+const SELO_CSS = "1b813fa0";
+</script>
+<script id="motor">
+const searchInput = document.getElementById('searchInput');
+const contentGroups = document.querySelectorAll('.content-group');
+const noResultsMsg = document.getElementById('no-results');
+
+searchInput.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let totalVisible = 0;
+    contentGroups.forEach(group => {
+        const textContent = group.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (textContent.includes(term)) {
+            group.style.display = 'flex';
+            totalVisible++;
+        } else {
+            group.style.display = 'none';
+        }
+    });
+    noResultsMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+});
+
+// --- LEITURA DAS QUESTOES (vem do HTML) ---
+function htmlDe(pai, seletor) {
+    const el = pai ? pai.querySelector(seletor) : null;
+    return el ? el.innerHTML.trim() : '';
+}
+
+const questions = Array.from(document.querySelectorAll('#bancoQuestoes .questao')).map((bloco, i) => {
+    const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+    const certa = Math.max(alternativas.findIndex(a => a.classList.contains('certa')), 0);
+    return {
+        id: i + 1,
+        level: bloco.dataset.nivel,
+        text: htmlDe(bloco, ':scope > .enunciado'),
+        options: alternativas.map(a => htmlDe(a, ':scope > .opcao')),
+        correct: certa,
+        explanation: {
+            correct: htmlDe(alternativas[certa], ':scope > .porque'),
+            options: alternativas.map((a, j) => j === certa ? 'Certa' : htmlDe(a, ':scope > .porque'))
+        }
+    };
+});
+
+// --- SISTEMA DE SALVAMENTO (LOCALSTORAGE) E LÓGICA ---
+const storageKey = 'promover_quiz_' + document.title.replace(/\s+/g, '_');
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+try {
+    const savedAnswers = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(savedAnswers) && savedAnswers.length === questions.length) userAnswers = savedAnswers;
+} catch (e) { /* Sem salvamento disponível: a página continua funcionando. */ }
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+    if(mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+    }
+    window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+    if(questions.length === 0) return;
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+    let badgeClass = '';
+    if(q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if(q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); padding: 15px; border-radius: 12px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+        </div>
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `<button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '✅ Raciocínio Aprovado!' : '❌ Ops! Falha Detectada:'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>A Verdade Direta e Certa:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top:10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                ${q.explanation.correct}
+            </div>
+            <div style="margin-top:15px; border-top:1px dashed var(--theme-light); padding-top:10px;">
+                <small style="color:var(--theme-dark);"><strong>Diagnóstico das Rasteiras e Distratores:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>${letters[i]})</strong> ${exp}</div>` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>
+    `;
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    userAnswers[currentQuestion] = idx;
+    try { localStorage.setItem(storageKey, JSON.stringify(userAnswers)); } catch (e) { /* Sem salvamento disponível. */ }
+    if (idx === questions[currentQuestion].correct) {
+        if (window.confetti) {
+            const duration = 1500;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    renderQuestion();
+    renderMap();
+    const feedback = document.querySelector('.feedback-box');
+    if (feedback) feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderMap() {
+    if(questions.length === 0) return;
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            const mapBox = map.getBoundingClientRect();
+            const dotBox = activeDot.getBoundingClientRect();
+            map.scrollTo({ left: map.scrollLeft + dotBox.left - mapBox.left - (mapBox.width - dotBox.width) / 2, behavior: 'smooth' });
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (window.confetti) confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+    document.getElementById('qMap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar Diagnóstico";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Avançar";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct / questions.length) * 100);
+    if (window.confetti) confetti.reset();
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você acertou ${correct} de ${questions.length} questões.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "⭐⭐⭐⭐⭐" : percent >= 60 ? "⭐⭐⭐" : "⭐";
+    let summary = '<div style="text-align:left; margin-top:20px;">';
+    if (percent < 80) {
+        summary += `<div style="background:var(--wrong-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--wrong-border); color:var(--wrong-border);">
+            <strong>⚠️ Domínio Insuficiente!</strong> O seu desempenho não atingiu a meta de 80%. Revise a teoria com atenção antes de tentar novamente.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Limpar Histórico e Refazer Prova</button>`;
+    } else {
+        summary += `<div style="background:var(--correct-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--correct-border); color:var(--correct-border);">
+            <strong>🎉 Excelente Desempenho!</strong> Você demonstrou uma base sólida sobre os conceitos avaliados. Continue revisando para fazer a prova com segurança.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Refazer Prova (Zerar Histórico)</button>`;
+    }
+    if (correct < questions.length) {
+        summary += '<h4 style="margin-bottom:10px; color:var(--text-color);">Relatório de Falhas e Correções:</h4>';
+        questions.forEach((q, i) => {
+            if(userAnswers[i] !== q.correct) {
+                summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
+                    <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
+                    <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">${userAnswers[i] === null ? 'Questão não respondida' : 'Seu Erro: ' + q.options[userAnswers[i]]}</span>
+                    <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">A Verdade: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    try { localStorage.removeItem(storageKey); } catch (e) { /* Sem salvamento disponível. */ }
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
+
+// --- VERIFICADOR AUTOMATICO DA PAGINA ---
+function seloDe(texto) {
+    const limpo = texto.replace(/[^\x21-\x7E]/g, '');
+    let h = 2166136261;
+    for (let i = 0; i < limpo.length; i++) {
+        h ^= limpo.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+}
+
+function textoDe(html) {
+    const modelo = document.createElement('template');
+    modelo.innerHTML = html;
+    return modelo.content.textContent.replace(/\s+/g, ' ').trim();
+}
+
+function verificarPagina() {
+    const erros = [];
+    const letras = ['A', 'B', 'C', 'D'];
+    const conteudo = [
+        document.title,
+        document.querySelector('.logo-header').innerHTML,
+        document.getElementById('viewExplanation').innerHTML,
+        document.getElementById('bancoQuestoes').innerHTML
+    ].join(' ');
+
+    const seloMotor = document.getElementById('motor');
+    const seloCss = document.getElementById('css-motor');
+    if (typeof SELO_MOTOR === 'undefined' || !seloMotor || seloDe(seloMotor.textContent) !== SELO_MOTOR) erros.push('O motor JavaScript foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (typeof SELO_CSS === 'undefined' || !seloCss || seloDe(seloCss.textContent) !== SELO_CSS) erros.push('O CSS do motor foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (conteudo.includes('[[') || conteudo.includes(']]')) erros.push('Ficou algum campo [[...]] sem preencher.');
+    if (conteudo.includes('**')) erros.push('Há Markdown (**) dentro do HTML. Use <strong>.');
+    if (document.querySelector('#viewExplanation script, #bancoQuestoes script, #viewExplanation iframe, #bancoQuestoes iframe')) erros.push('Há script ou iframe dentro das zonas de conteúdo.');
+    if (document.querySelector('#viewExplanation img, #bancoQuestoes img')) erros.push('Há imagem externa. Desenhe com SVG.');
+
+    document.querySelectorAll('#viewExplanation svg, #bancoQuestoes svg').forEach((svg, i) => {
+        if (!svg.getAttribute('viewBox') || !svg.getAttribute('aria-label')) erros.push('O desenho SVG ' + (i + 1) + ' precisa de viewBox e aria-label.');
+    });
+
+    const grupos = document.querySelectorAll('#viewExplanation .content-group');
+    if (grupos.length < 2) erros.push('A teoria precisa de pelo menos 2 temas.');
+    grupos.forEach((g, i) => {
+        if (!g.querySelector('.section-badge') || !g.querySelector('.theory-box')) erros.push('O tema ' + (i + 1) + ' da teoria está sem .section-badge ou .theory-box.');
+    });
+
+    const blocos = Array.from(document.querySelectorAll('#bancoQuestoes .questao'));
+    if (blocos.length !== 30) erros.push('São ' + blocos.length + ' questões, mas precisam ser exatamente 30.');
+
+    const enunciados = new Set();
+    const contagem = [0, 0, 0, 0];
+    let longas = 0;
+    let sequencia = 0;
+    let ultima = -1;
+
+    blocos.forEach((bloco, i) => {
+        const q = 'Questão ' + (i + 1) + ': ';
+        const esperado = i < 10 ? 'Fácil' : i < 20 ? 'Médio' : 'Difícil';
+        if (bloco.dataset.nivel !== esperado) erros.push(q + 'o nível deveria ser ' + esperado + '.');
+
+        const enunciadoEl = bloco.querySelector(':scope > .enunciado');
+        const enunciado = enunciadoEl ? textoDe(enunciadoEl.innerHTML) : '';
+        if (!enunciado) erros.push(q + 'falta o enunciado.');
+        if (enunciado && enunciados.has(enunciado)) erros.push(q + 'enunciado repetido.');
+        enunciados.add(enunciado);
+
+        const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+        if (alternativas.length !== 4) erros.push(q + 'precisa de exatamente 4 alternativas.');
+        const certas = alternativas.filter(a => a.classList.contains('certa'));
+        if (certas.length !== 1) erros.push(q + 'precisa de exatamente 1 alternativa certa.');
+
+        const textos = alternativas.map(a => {
+            const el = a.querySelector(':scope > .opcao');
+            return el ? textoDe(el.innerHTML) : '';
+        });
+        if (textos.some(t => !t)) erros.push(q + 'há alternativa sem texto.');
+        if (new Set(textos).size !== textos.length) erros.push(q + 'há alternativas repetidas.');
+
+        alternativas.forEach((a, j) => {
+            const el = a.querySelector(':scope > .porque');
+            const porque = el ? textoDe(el.innerHTML) : '';
+            const letra = letras[j] || '?';
+            if (!porque) erros.push(q + 'a alternativa ' + letra + ' está sem explicação.');
+            if (porque.length > 110) erros.push(q + 'a explicação da alternativa ' + letra + ' passou de 110 caracteres.');
+        });
+
+        const indice = alternativas.findIndex(a => a.classList.contains('certa'));
+        if (indice >= 0 && indice < 4) {
+            contagem[indice]++;
+            sequencia = indice === ultima ? sequencia + 1 : 1;
+            ultima = indice;
+            if (sequencia === 4) erros.push(q + 'são 4 respostas seguidas com a mesma letra.');
+            const tamanhos = textos.map(t => t.length);
+            const outros = tamanhos.filter((_, j) => j !== indice);
+            if (tamanhos[indice] > 20 && tamanhos[indice] - Math.max(...outros) >= 6) longas++;
+        }
+    });
+
+    contagem.forEach((total, i) => {
+        if (blocos.length === 30 && (total < 5 || total > 10)) erros.push('A letra ' + letras[i] + ' é a certa em ' + total + ' questões. Use de 6 a 9.');
+    });
+    if (longas > 3) erros.push('A alternativa certa é claramente a mais longa em ' + longas + ' questões. Equilibre os tamanhos.');
+
+    const aviso = document.getElementById('avisoMotor');
+    if (erros.length === 0) {
+        aviso.remove();
+        window.PAGINA_OK = true;
+        return;
+    }
+    const lista = erros.slice(0, 25).map(e => '<li>' + e.replace(/</g, '&lt;') + '</li>').join('');
+    aviso.innerHTML = '<strong>⚠️ A página precisa de correção. Não envie aos alunos.</strong><br>Copie esta lista, cole no Gemini e peça para corrigir só estes itens:<ol style="margin:8px 0 0 20px;">' + lista + '</ol>';
+}
+
+verificarPagina();
+</script>
+</body>
+</html>
