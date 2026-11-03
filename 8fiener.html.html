@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ZONA 1 INICIO: TITULO DA ABA -->
+<title>Energia e Trabalho 8º Ano - Promover</title>
+<!-- ZONA 1 FIM -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- BLOCO TRAVADO: CSS DO MOTOR. COPIE IGUAL. -->
+<style id="css-motor">
+:root {
+    --border-color: #000000;
+    --white: #FFFFFF;
+    --theme-text-active: #FFFFFF;
+    --correct-bg: #D1FAE5;
+    --correct-border: #059669;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #BE123C;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color);
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; padding-bottom: 100px;
+    background-image: linear-gradient(var(--theme-light) 1px, transparent 1px), linear-gradient(90deg, var(--theme-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.pulse-effect { animation: pulse 1s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); color: var(--theme-contrast); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+.logo-header { width: 100%; max-width: 600px; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px 0; }
+.css-logo { font-size: 1.6rem; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -1px; border: 3px solid var(--border-color); padding: 8px 20px; border-radius: 12px; background: var(--theme-dark); box-shadow: 4px 4px 0px var(--theme-contrast); text-align: center; margin-bottom: 15px; }
+h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); text-align: center; }
+.subtitle { font-size: 0.95rem; color: var(--theme-dark); font-weight: 600; text-align: center;}
+.container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.toggle-container { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 50px; padding: 4px; display: flex; margin-bottom: 10px; box-shadow: 3px 3px 0px var(--border-color); }
+.toggle-btn { flex: 1; border: none; background: none; padding: 12px 0; border-radius: 40px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--theme-dark); cursor: pointer; transition: all 0.3s ease; }
+.toggle-btn.active { background-color: var(--theme-dark); color: var(--theme-text-active); box-shadow: 0px 2px 5px rgba(0,0,0,0.2); }
+.view-section { display: none; animation: fadeIn 0.4s ease; flex-direction: column; gap: 20px; }
+.search-container { position: relative; width: 100%; }
+.search-input { width: 100%; padding: 15px 20px 15px 50px; border: 2px solid var(--border-color); border-radius: 50px; background-color: var(--white); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-color); box-shadow: 4px 4px 0px var(--border-color); outline: none; transition: all 0.2s ease; }
+.search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; opacity: 0.7; }
+#no-results { text-align: center; color: var(--theme-dark); font-weight: 600; display: none; }
+.content-group { display: flex; flex-direction: column; gap: 12px; }
+.section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
+.theory-box h3 { font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
+.visual-area { background: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 8px; padding: 15px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; font-weight: bold; font-size: 1.5rem; color: var(--theme-contrast); text-align: center; }
+.highlight-box { background-color: #E0F2FE; border-left: 4px solid var(--theme-contrast); padding: 15px; border-radius: 6px; font-size: 0.9rem; color: #075985; }
+.highlight-box.warning { background-color: #FEF2F2; border-left-color: #BE123C; color: #881337; }
+.difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+.dif-facil { background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+.question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.question-map::-webkit-scrollbar { display: none; }
+.map-dot { min-width: 35px; height: 35px; border: 2px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--theme-dark); background: white; cursor: pointer; transition: all 0.2s; }
+.map-dot.active { background-color: var(--theme-dark); color: white; box-shadow: 2px 2px 0px var(--theme-contrast); transform: scale(1.1); }
+.map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
+.map-dot.answered-wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
+.option-btn.correct { background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
+.option-btn.correct .opt-circle { background-color: var(--correct-border); color: white; border-color: var(--correct-border); }
+.option-btn.wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.9; box-shadow: none; }
+.option-btn.wrong .opt-circle { background-color: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+.option-btn.disabled { pointer-events: none; opacity: 0.7; }
+.feedback-box { display: block; margin-top: 20px; background-color: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 12px; padding: 20px; animation: slideUp 0.3s ease-out; }
+.feedback-title { font-weight: 900; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 10px; display:flex; align-items:center; gap:8px; color: var(--theme-dark); }
+.feedback-item { margin-bottom: 8px; font-size: 0.85rem; padding-left: 10px; border-left: 3px solid #CBD5E1; line-height: 1.5; color: #0F172A; }
+.feedback-item.correct-opt { border-left-color: var(--correct-border); font-weight: 700; color: var(--correct-border); background: var(--correct-bg); padding: 10px; border-radius: 0 6px 6px 0; }
+.feedback-item.wrong-opt { border-left-color: var(--wrong-border); color: #7F1D1D; }
+.result-card { background: white; border: 3px solid var(--border-color); border-radius: 20px; padding: 30px; box-shadow: 6px 6px 0px var(--border-color); margin-bottom: 30px; text-align: center; }
+.stars-container { font-size: 3.5rem; margin: 10px 0; letter-spacing: 5px; }
+.percentage-big { font-size: 4.5rem; font-weight: 900; color: var(--theme-dark); line-height: 1; margin: 10px 0; text-shadow: 3px 3px 0px var(--theme-contrast); }
+.btn-action { width: 100%; padding: 18px; background-color: var(--theme-dark); color: white; border: 3px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 4px 4px 0px var(--theme-contrast); transition: all 0.1s; text-transform: uppercase; margin-top: 20px; }
+.btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); }
+.quiz-footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--bg-color); border-top: 3px solid var(--border-color); padding: 15px 20px; display: none; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
+.btn-next { background-color: var(--theme-dark); color: white; }
+.btn-prev { background-color: white; color: var(--text-color); }
+.nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.feedback-box { scroll-margin-top: 12px; scroll-margin-bottom: 90px; }
+.question-map { scroll-margin-top: 8px; }
+td, th { padding: 6px 8px; }
+#bancoQuestoes { display: none; }
+.visual-area.texto { font-size: 0.95rem; flex-direction: column; gap: 8px; }
+.tabela { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+.tabela th { background: var(--theme-light); }
+.tabela th, .tabela td { border: 1px solid var(--border-color); }
+.lista { padding-left: 20px; }
+.desenho { width: 100%; max-width: 420px; height: auto; display: block; margin: 10px auto; }
+.d-cor1 { fill: var(--theme-dark); }
+.d-cor2 { fill: var(--theme-contrast); }
+.d-cor3 { fill: var(--theme-medium); }
+.d-fundo { fill: var(--theme-light); stroke: var(--text-color); stroke-width: 2; }
+.d-linha { fill: none; stroke: var(--text-color); stroke-width: 2; }
+.d-texto { fill: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; }
+</style>
+<!-- ZONA 2 INICIO: CORES E CSS EXTRA -->
+<style id="css-tema">
+:root {
+    --bg-color: #EEF2FF;
+    --text-color: #1E1B4B;
+    --theme-light: #E0E7FF;
+    --theme-medium: #818CF8;
+    --theme-dark: #3730A3;
+    --theme-contrast: #0E7490;
+    --theme-accent: #4F46E5;
+}
+</style>
+<!-- ZONA 2 FIM -->
+</head>
+<body>
+<div id="avisoMotor" style="display:block; max-width:600px; width:100%; margin:0 auto 16px; padding:14px; background:#FFE4E6; color:#881337; border:3px solid #BE123C; border-radius:12px; font-family:sans-serif; font-size:15px; font-weight:600; line-height:1.5;">⚠️ Este arquivo está incompleto ou com erro no código. Não envie aos alunos. Peça ao Gemini para gerar o arquivo completo de novo.</div>
+<div class="container">
+    <header class="logo-header">
+        <div class="css-logo"><span class="pulse-effect">🚀</span> PROMOVER</div>
+        <!-- ZONA 3 INICIO: CABECALHO -->
+        <h1>Física – 8º&nbsp;Ano</h1>
+        <p class="subtitle">Energia: Formas, Transformações, Geração, Trabalho e Potência</p>
+        <!-- ZONA 3 FIM -->
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">📘 Teoria</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">🧠 Prática (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        <div class="search-container">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" aria-label="Pesquisar conteúdo" placeholder="Pesquisar conceito...">
+        </div>
+        <div id="no-results"><p>😕 Termo não encontrado.</p></div>
+
+        <!-- ZONA 4 INICIO: TEORIA -->
+        <div class="content-group">
+            <span class="section-badge">1. Conceito, Formas e Fontes de Energia</span>
+            <div class="theory-box">
+                <h3>⚡ O que é Energia?</h3>
+                <p>Na Física, <strong>energia</strong> é a capacidade de realizar trabalho ou produzir transformações nos corpos. No Sistema Internacional de Unidades (SI), a energia e o trabalho são medidos em <strong>joule (J)</strong>.</p>
+                <p>A energia manifesta-se em diversas formas na natureza:</p>
+                <ul class="lista">
+                    <li><strong>Cinética:</strong> associada ao movimento de qualquer corpo com massa.</li>
+                    <li><strong>Potencial gravitacional:</strong> armazenada em razão da posição em altura sob a ação da gravidade.</li>
+                    <li><strong>Potencial elástica:</strong> acumulada em molas esticadas ou comprimidas e em elásticos deformados.</li>
+                    <li><strong>Térmica:</strong> associada à agitação das partículas que compõem a matéria (calor).</li>
+                    <li><strong>Química:</strong> presente nas ligações entre átomos (alimentos, combustíveis e pilhas).</li>
+                    <li><strong>Elétrica, Luminosa, Sonora e Nuclear:</strong> associadas ao fluxo de cargas, ondas eletromagnéticas, vibração acústica e forças do núcleo atômico.</li>
+                </ul>
+                <table class="tabela">
+                    <tr><th>Classificação</th><th>Definição</th><th>Exemplos Principais</th></tr>
+                    <tr><td><strong>Fontes Renováveis</strong></td><td>Recursos que se regeneram naturalmente em escala humana de tempo.</td><td>Solar, eólica, hidráulica, biomassa, geotérmica e maremotriz.</td></tr>
+                    <tr><td><strong>Fontes Não Renováveis</strong></td><td>Recursos finitos que se esgotam com a exploração contínua.</td><td>Petróleo, carvão mineral, gás natural e urânio (combustíveis nucleares).</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">2. Transformações e Conservação da Energia</span>
+            <div class="theory-box">
+                <h3>🔄 O Princípio da Conservação</h3>
+                <p>O <strong>Princípio da Conservação da Energia</strong> afirma que a energia não pode ser criada nem destruída; ela é continuamente transformada de uma forma em outra dentro do Universo.</p>
+                <div class="visual-area texto">
+                    <span>Lâmpada acesa: energia elétrica ➜ luminosa + térmica (calor dissipado)</span>
+                    <span>Painel solar fotovoltaico: energia luminosa ➜ energia elétrica</span>
+                    <span>Fotossíntese vegetal: energia luminosa ➜ energia química</span>
+                    <span>Ventilador girando: energia elétrica ➜ energia cinética</span>
+                    <span>Bateria de celular: energia química ➜ energia elétrica</span>
+                </div>
+                <p>Em toda transformação real, uma parcela da energia total converte-se em <strong>energia térmica dissipada</strong> (calor não aproveitado pelas máquinas).</p>
+                <div class="visual-area texto">
+                    <span>Rendimento = (energia útil ÷ energia total) × 100</span>
+                    <span>Exemplo: recebe 500 J e aproveita 400 J ➜ 400 ÷ 500 = 0,80 = 80%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">3. Geração de Energia Elétrica e Matriz Brasileira</span>
+            <div class="theory-box">
+                <h3>🏭 Como a Eletricidade é Produzida?</h3>
+                <p>Na maioria das usinas elétricas, o coração da geração é o <strong>gerador eletromagnético</strong>, que funciona pelo movimento relativo entre um ímã e uma bobina condutora de fios (fenômeno da <strong>indução eletromagnética</strong>). Uma turbina movida por algum fluido gira o rotor do gerador.</p>
+                <ul class="lista">
+                    <li><strong>Usina Hidrelétrica:</strong> A água no alto do reservatório possui energia potencial gravitacional. Ao cair, transforma-se em energia cinética, gira a turbina e aciona o gerador. No Brasil, é a principal fonte da matriz elétrica. Causa alagamentos de matas e deslocamento populacional.</li>
+                    <li><strong>Usina Termelétrica:</strong> A queima de combustíveis fósseis ou biomassa aquece a água em caldeiras; o vapor pressurizado gira a turbina. Emite dióxido de carbono e poluentes atmosféricos.</li>
+                    <li><strong>Usina Nuclear:</strong> A fissão de núcleos de urânio gera calor que produz vapor para girar a turbina. Não emite gases de efeito estufa, mas gera rejeitos radioativos perigosos.</li>
+                    <li><strong>Usina Eólica e Solar Fotovoltaica:</strong> Aproveitam ventos e luz solar de forma limpa, mas apresentam intermitência (dependem do clima e do horário).</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>Linhas de Transmissão:</strong> A energia elétrica viaja pelas redes em <strong>alta tensão</strong> (voltagem elevada) porque isso diminui a corrente elétrica que circula nos fios, reduzindo drasticamente as perdas por aquecimento (efeito Joule).
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">4. Trabalho Mecânico e Potência</span>
+            <div class="theory-box">
+                <h3>⚙️ Força e Eficiência com o Tempo</h3>
+                <p>Em Física, realiza-se <strong>trabalho mecânico</strong> quando uma força aplicada sobre um corpo gera <strong>deslocamento</strong> na mesma direção de sua linha de ação:</p>
+                <div class="visual-area texto">
+                    <span>Trabalho = força × deslocamento</span>
+                    <span>Unidades: força em newton (N), deslocamento em metro (m) e trabalho em joule (J)</span>
+                    <span>Exemplo: força de 50 N por 4 m ➜ 50 × 4 = 200 J</span>
+                </div>
+                <div class="highlight-box warning">
+                    <strong>Cuidado – Sem deslocamento, o trabalho é zero:</strong> Se você empurrar uma parede fixa ou segurar um peso de 100 N parado no alto sem movê-lo, há cansaço muscular, mas o <strong>trabalho mecânico é rigorosamente nulo</strong> (pois deslocamento = 0 m). Forças perpendiculares ao movimento (90°) também não realizam trabalho.
+                </div>
+                <p>A <strong>potência</strong> mede a rapidez com que o trabalho é realizado ou a energia é convertida por unidade de tempo:</p>
+                <div class="visual-area texto">
+                    <span>Potência = trabalho ÷ tempo (em segundos)</span>
+                    <span>Unidade: watt (W), em que 1 watt = 1 joule por segundo (J/s)</span>
+                    <span>Exemplo: 6&nbsp;000 J em 3 s ➜ 6&nbsp;000 ÷ 3 = 2&nbsp;000 W</span>
+                    <span>Equivalências: 1 quilowatt (kW) = 1&nbsp;000 W | 1 cavalo-vapor (cv) ≈ 735 W</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">5. Energia Mecânica e Consumo em kWh</span>
+            <div class="theory-box">
+                <h3>💡 Fórmulas Mecânicas e a Conta de Luz</h3>
+                <p>A energia mecânica total de um sistema é a soma de suas parcelas cinética e potencial:</p>
+                <ul class="lista">
+                    <li><strong>Energia Cinética:</strong> Energia cinética = (massa × velocidade²) ÷ 2. Como a velocidade está ao quadrado, duplicar a velocidade quadruplica a energia cinética.</li>
+                    <li><strong>Energia Potencial Gravitacional:</strong> Energia potencial = massa × gravidade × altura (com aceleração da gravidade aproximada em 10 m/s²). Exemplo para 5 kg a 10 m: 5 × 10 × 10 = 500 J.</li>
+                </ul>
+                <svg class="desenho" viewBox="0 0 320 180" role="img" aria-label="Esquema de conservação mecânica: queda de esfera de uma altura de 10 metros convertendo energia potencial em energia cinética">
+                    <line class="d-linha" x1="40" y1="150" x2="280" y2="150"/>
+                    <circle class="d-cor1" cx="90" cy="40" r="16"/>
+                    <line class="d-linha" x1="90" y1="60" x2="90" y2="130" stroke-dasharray="4"/>
+                    <polygon class="d-cor2" points="90,140 85,130 95,130"/>
+                    <circle class="d-cor3" cx="90" cy="134" r="16"/>
+                    <text class="d-texto" x="125" y="45">Alto: Ep máxima (Ec = 0)</text>
+                    <text class="d-texto" x="125" y="95">Queda: Ep vira Ec</text>
+                    <text class="d-texto" x="125" y="140">Solo: Ec máxima (Ep = 0)</text>
+                </svg>
+                <p>O <strong>consumo de energia elétrica residencial</strong> cobrado na conta de luz é expresso em <strong>quilowatt-hora (kWh)</strong>, e não em joules:</p>
+                <div class="visual-area texto">
+                    <span>Consumo em kWh = potência em quilowatts (kW) × tempo de uso em horas (h)</span>
+                    <span>Exemplo: chuveiro de 4&nbsp;000 W (4 kW) ligado por 30 minutos (0,5 h) ➜ 4 × 0,5 = 2 kWh</span>
+                </div>
+            </div>
+        </div>
+        <!-- ZONA 4 FIM -->
+
+        <button class="btn-action" onclick="setMode('practice')">
+            Iniciar Diagnóstico (30 Q) ➜
+        </button>
+    </div>
+
+    <div id="viewPractice" class="view-section">
+        <div style="margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 12px; border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color);">
+            <h2 style="color:var(--theme-dark); font-weight:900; margin-bottom: 5px;">A Prova de Fogo</h2>
+            <p style="color: #0F172A; font-size: 0.95rem; font-weight:600;">30 questões rigorosas. Acerte <strong>80% (24/30)</strong> para provar seu domínio. Leia a correção de cada erro!</p>
+        </div>
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">Relatório Final</h2>
+            <div class="stars-container" id="finalStars">⭐⭐⭐</div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.2rem; font-weight:700; color:#555;" id="finalScoreText">Você acertou 0 de 30</p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+
+    <!-- ZONA 5 INICIO: 30 QUESTOES -->
+    <section id="bancoQuestoes" hidden>
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">No Sistema Internacional de Unidades (SI), qual é a unidade padrão para medir energia e trabalho?</div>
+            <div class="alternativa">
+                <div class="opcao">Mede-se formalmente em newtons.</div>
+                <div class="porque">Newton é a unidade que mede a grandeza física de força mecânica.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Mede-se formalmente em joules.</div>
+                <div class="porque">O joule (J) é a unidade oficial para medir energia e trabalho no SI.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Mede-se formalmente em watts.</div>
+                <div class="porque">Watt é a unidade de medida utilizada para quantificar a potência.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Mede-se formalmente em pascals.</div>
+                <div class="porque">Pascal é a unidade de pressão, equivalente a newton por área.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Um veículo automotor deslocando-se em uma rodovia possui predominantemente qual forma de energia mecânica?</div>
+            <div class="alternativa">
+                <div class="opcao">Energia acumulada do tipo potencial elástica.</div>
+                <div class="porque">Energia elástica decorre de deformações em molas e elásticos esticados.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia gerada na forma de calor térmico puro.</div>
+                <div class="porque">A energia térmica é associada à agitação das partículas internas.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Energia mecânica associada de tipo cinética.</div>
+                <div class="porque">A energia cinética é a forma associada ao movimento dos corpos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia estática contida no núcleo dos átomos.</div>
+                <div class="porque">A energia nuclear fica retida nas ligações internas dos núcleos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Assinale a alternativa que contém exclusivamente recursos classificados como fontes de energia renováveis:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Energia solar, energia eólica e energia hidráulica.</div>
+                <div class="porque">Sol, vento e águas fluviais renovam-se continuamente na natureza.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia fóssil, energia térmica e petróleo refinado.</div>
+                <div class="porque">Petróleo e combustíveis fósseis são fontes finitas que se esgotam.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia nuclear, energia solar e carvão mineral bruto.</div>
+                <div class="porque">Carvão mineral e combustíveis nucleares são recursos não renováveis.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia do xisto, gás metano e biomassa de canaviais.</div>
+                <div class="porque">Gás natural e xisto betuminoso esgotam-se com a extração contínua.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Um bloco de 5 kg está suspenso a 10 metros de altura em um local onde a gravidade vale 10 m/s². Sua energia potencial é:</div>
+            <div class="alternativa">
+                <div class="opcao">Valor igual a 50 joules no alto.</div>
+                <div class="porque">50 J resultaria se a altura de suspensão do bloco fosse de apenas 1 m.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Valor igual a 150 joules no alto.</div>
+                <div class="porque">150 J decorre de erro somando os valores em vez de multiplicá-los.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Valor igual a 250 joules no alto.</div>
+                <div class="porque">250 J é a metade do cálculo, confundindo com a fórmula da cinética.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Valor igual a 500 joules no alto.</div>
+                <div class="porque">Energia potencial = massa x gravidade x altura = 5 x 10 x 10 = 500 J.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Ao manter uma lâmpada incandescente comum acesa na sala, ocorre prioritariamente a conversão de energia:</div>
+            <div class="alternativa">
+                <div class="opcao">Luminosa diretamente em energia elétrica.</div>
+                <div class="porque">A lâmpada consome energia da tomada elétrica para poder emitir luz.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Elétrica convertida em luminosa e térmica.</div>
+                <div class="porque">Converte energia elétrica na luz visível e no calor do filamento.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Térmica transformada em energia química.</div>
+                <div class="porque">A lâmpada não produz reações químicas a partir de calor interno.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Química convertida em som mecânico audível.</div>
+                <div class="porque">O objetivo funcional da lâmpada não envolve a produção de ondas sonoras.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Em uma usina hidrelétrica, a sequência direta de transformações da energia das águas represadas até o gerador é:</div>
+            <div class="alternativa">
+                <div class="opcao">Energia térmica, energia química e energia sonora.</div>
+                <div class="porque">A água no reservatório não opera por combustão térmica ou química.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia elétrica, energia cinética e energia de vapor.</div>
+                <div class="porque">A energia elétrica é o produto final do processo, não o inicial.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Energia potencial, energia cinética e energia elétrica.</div>
+                <div class="porque">A água no alto (potencial) cai (cinética) e gira o gerador (elétrica).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia nuclear, energia radiante e energia mecânica.</div>
+                <div class="porque">Reações nucleares ocorrem em usinas atômicas, não em hidrelétricas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">De acordo com o Princípio da Conservação da Energia na física, é correto enunciar que a energia do sistema:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Não pode ser criada nem destruída, apenas se transforma.</div>
+                <div class="porque">A energia total se conserva, mudando apenas de uma forma para outra.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">É produzida do nada pelas turbinas das grandes usinas.</div>
+                <div class="porque">As usinas apenas convertem energia já existente na natureza em eletricidade.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Desaparece por completo ao ser convertida em calor puro.</div>
+                <div class="porque">A energia térmica dissipada continua existindo dispersa no ambiente.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Só existe na natureza enquanto houver corpos em movimento.</div>
+                <div class="porque">Corpos parados podem conter energias potenciais ou químicas latentes.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Em uma placa de célula fotovoltaica instalada no telhado, o processo converte de maneira direta a energia:</div>
+            <div class="alternativa">
+                <div class="opcao">Térmica do ar ambiente em movimento mecânico de rotação.</div>
+                <div class="porque">O painel fotovoltaico não necessita de peças móveis mecânicas no ar.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Cinética do vento costeiro em potencial gravitacional.</div>
+                <div class="porque">A conversão do movimento do vento em eletricidade é da usina eólica.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Química das baterias solares em feixes de luz visível.</div>
+                <div class="porque">Baterias armazenam energia, não geram eletricidade a partir do nada.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Luminosa da radiação solar em energia elétrica utilizável.</div>
+                <div class="porque">O efeito fotovoltaico transforma fótons de luz diretamente em corrente.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O princípio central de funcionamento de uma usina termelétrica convencional baseia-se na etapa em que:</div>
+            <div class="alternativa">
+                <div class="opcao">A queda de água represada colide com as pás das turbinas.</div>
+                <div class="porque">A queda direta de água é o princípio de usinas hidrelétricas comuns.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">A queima do combustível ferve água e o vapor move a turbina.</div>
+                <div class="porque">O calor da queima gera vapor sob alta pressão que gira o gerador.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O vento atmosférico gira pás ligadas a um rotor magnético.</div>
+                <div class="porque">O giro mecânico por força do vento caracteriza usinas eólicas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A luz solar incide em semicondutores liberando elétrons livres.</div>
+                <div class="porque">A absorção direta de luz por semicondutores ocorre na energia solar.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O dispositivo gerador presente na maioria das usinas elétricas opera fundamentalmente por meio da:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Indução eletromagnética entre uma bobina e um ímã móvel.</div>
+                <div class="porque">O movimento relativo entre o ímã e a bobina induz a corrente elétrica.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Reação química de oxidação entre dois metais imersos em ácido.</div>
+                <div class="porque">A reação química em placas metálicas caracteriza pilhas e baterias.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Resistência de fios que fervem a água por efeito Joule direto.</div>
+                <div class="porque">O aquecimento resistivo é o efeito Joule, que consome eletricidade.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fissão nuclear de átomos de hidrogênio em câmaras fechadas.</div>
+                <div class="porque">Fissão nuclear quebra átomos pesados como urânio em usinas atômicas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Uma força constante de 50 N atua sobre uma caixa deslocando-a por 4 metros na mesma direção. O trabalho vale:</div>
+            <div class="alternativa">
+                <div class="opcao">Trabalho realizado igual a 54 joules de valor.</div>
+                <div class="porque">54 J decorre de somar 50 + 4, em vez de efetuar o produto da força.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Trabalho realizado igual a 12,5 joules de valor.</div>
+                <div class="porque">12,5 J divide 50 por 4, violando a fórmula do trabalho mecânico.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Trabalho realizado igual a 200 joules de valor.</div>
+                <div class="porque">Trabalho = Força x deslocamento = 50 N x 4 m = 200 J de energia.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Trabalho realizado igual a 400 joules de valor.</div>
+                <div class="porque">400 J dobrou erroneamente o resultado da multiplicação realizada.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Em qual das situações cotidianas descritas a seguir o trabalho mecânico da força muscular exercida é nulo?</div>
+            <div class="alternativa">
+                <div class="opcao">Ao empurrar uma caixa pesada por 3 metros de distância.</div>
+                <div class="porque">Há força e deslocamento na mesma direção, havendo trabalho positivo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ao levantar verticalmente um saco de mantimentos por 2 metros.</div>
+                <div class="porque">A força vence a gravidade erguendo o saco, realizando trabalho útil.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ao puxar um carrinho de compras por 10 metros no corredor.</div>
+                <div class="porque">O deslocamento do carrinho com a força aplicada gera trabalho mecânico.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ao segurar um peso estático nos braços sem nenhum deslocamento.</div>
+                <div class="porque">Como o deslocamento é zero (d = 0), Trabalho = F x 0 = 0 joules.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Um motor elétrico realiza 6&nbsp;000 J de trabalho mecânico em um intervalo de 3 segundos. Sua potência é:</div>
+            <div class="alternativa">
+                <div class="opcao">Potência mecânica útil de 18&nbsp;000 watts.</div>
+                <div class="porque">18 000 W multiplicou o trabalho pelo tempo em vez de dividir por ele.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Potência mecânica útil de 2&nbsp;000 watts.</div>
+                <div class="porque">Potência = Trabalho / tempo = 6000 J / 3 s = 2 000 W de potência.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Potência mecânica útil de 3&nbsp;000 watts.</div>
+                <div class="porque">3 000 W decorre da divisão equivocada de 6 000 por 2 em vez de 3.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Potência mecânica útil de 200 watts totais.</div>
+                <div class="porque">200 W esqueceu um dígito zero na divisão matemática de 6 000 por 3.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Um chuveiro elétrico de 4&nbsp;000 W permanece ligado continuamente por 30 minutos. O consumo de energia foi de:</div>
+            <div class="alternativa">
+                <div class="opcao">Consumo energético medido em 0,5 kWh.</div>
+                <div class="porque">0,5 kWh é apenas a conversão de 30 minutos em horas (30 min = 0,5 h).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Consumo energético medido em 1,0 kWh.</div>
+                <div class="porque">1 kWh seria o consumo se a potência do chuveiro fosse de 2 000 W.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Consumo energético medido em 2,0 kWh.</div>
+                <div class="porque">Potência = 4 kW; tempo = 0,5 h. Consumo = 4 kW x 0,5 h = 2 kWh.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Consumo energético medido em 120 kWh.</div>
+                <div class="porque">120 kWh resultou de multiplicar 4 kW por 30 sem converter minutos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Uma máquina térmica recebe 500 J de energia total e aproveita 400 J na forma útil. Seu rendimento térmico é:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Rendimento operacional igual a 80%.</div>
+                <div class="porque">Rendimento = (útil / total) x 100 = (400 / 500) x 100 = 80%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento operacional igual a 20%.</div>
+                <div class="porque">20% é a porcentagem da energia dissipada (perdida na forma de calor).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento operacional igual a 125%.</div>
+                <div class="porque">125% dividiu o total pela útil, mas o rendimento nunca passa de 100%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento operacional igual a 400%.</div>
+                <div class="porque">400% confundiu o valor absoluto da energia útil com a porcentagem.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">O que acontece com a energia cinética de um automóvel quando o motorista duplica a sua velocidade escalar?</div>
+            <div class="alternativa">
+                <div class="opcao">Permanece com o mesmo valor que tinha antes da manobra.</div>
+                <div class="porque">A energia cinética varia diretamente com o quadrado da velocidade.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fica multiplicada exatamente pelo dobro do valor anterior.</div>
+                <div class="porque">A velocidade está elevada ao quadrado na fórmula, não é proporcional.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fica reduzida exatamente para a metade da medida inicial.</div>
+                <div class="porque">O aumento de velocidade sempre eleva a energia cinética do móvel.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Fica quadruplicada, pois a velocidade é elevada ao quadrado.</div>
+                <div class="porque">Como a velocidade é elevada ao quadrado, 2² = 4 vezes mais energia.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Qual é o principal impacto socioambiental negativo associado à construção de grandes usinas hidrelétricas?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Alagamento de grandes áreas naturais e deslocamento de populações.</div>
+                <div class="porque">A formação da represa inunda ecossistemas e remove comunidades locais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Emissão maciça e contínua de dióxido de carbono para o ar ambiente.</div>
+                <div class="porque">A emissão pesada de dióxido de carbono ocorre nas usinas termelétricas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Produção diária de rejeitos radioativos de difícil armazenamento.</div>
+                <div class="porque">A geração de lixo atômico radioativo é o impacto das usinas nucleares.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Dependência de combustíveis fósseis refinados para mover as pás.</div>
+                <div class="porque">Hidrelétricas utilizam a força gravitacional da água, sem fósseis.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Por qual motivo técnico a energia elétrica gerada nas usinas é transmitida por linhas de altíssima tensão?</div>
+            <div class="alternativa">
+                <div class="opcao">Para elevar a resistência dos cabos de cobre ao longo do trajeto.</div>
+                <div class="porque">Linhas de transmissão buscam a menor resistência elétrica possível.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Para diminuir a corrente elétrica e reduzir perdas por calor.</div>
+                <div class="porque">Menor corrente elétrica reduz o aquecimento por efeito Joule nos fios.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Para evitar que a eletricidade se transforme em energia luminosa.</div>
+                <div class="porque">O objetivo é minimizar a dissipação térmica em viagens de longa distância.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Para aumentar a velocidade dos elétrons próximos à da luz no vácuo.</div>
+                <div class="porque">A alta tensão não tem o propósito de acelerar elétrons à velocidade da luz.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Em qualquer máquina ou motor real, por que o rendimento medido é sempre estritamente inferior a 100%?</div>
+            <div class="alternativa">
+                <div class="opcao">Porque uma parcela da massa da máquina é aniquilada em cada giro.</div>
+                <div class="porque">A massa da máquina permanece constante, sem aniquilação atômica.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Porque a gravidade atrai os elétrons freando o movimento mecânico.</div>
+                <div class="porque">A força gravitacional não impede o rendimento das correntes elétricas.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Porque parte da energia é dissipada como calor por atrito no meio.</div>
+                <div class="porque">O atrito e a resistência sempre convertem parte da energia em calor.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Porque as leis da termodinâmica impedem qualquer ganho de trabalho.</div>
+                <div class="porque">Máquinas realizam trabalho útil, mas sempre com perdas térmicas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Embora não emitam gases do efeito estufa na operação, as fontes solar e eólica têm como limitação comum:</div>
+            <div class="alternativa">
+                <div class="opcao">O consumo irreversível e diário de grandes volumes de água potável.</div>
+                <div class="porque">Painéis fotovoltaicos e aerogeradores não usam água para produzir.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A produção de resíduos nucleares tóxicos com decaimento radioativo.</div>
+                <div class="porque">Fontes solares e eólicas não manipulam elementos atômicos radioativos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O custo proibitivo de queima de óleo diesel para iniciar o sistema.</div>
+                <div class="porque">Essas fontes aproveitam sol e vento sem queima de combustíveis fósseis.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">A dependência das condições climáticas e intermitência de geração.</div>
+                <div class="porque">A geração varia conforme o vento e a presença de nuvens ou noite.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Uma pedra de 2 kg cai do repouso de uma altura de 20 m (g = 10 m/s²). Desprezando o ar, sua energia cinética ao tocar o solo é:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Energia cinética de 400 J ao chegar ao chão.</div>
+                <div class="porque">Pela conservação: Ec = Ep inicial = m x g x h = 2 x 10 x 20 = 400 J.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia cinética de 200 J ao chegar ao chão.</div>
+                <div class="porque">200 J calculou a metade da energia mecânica total conservada.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia cinética de 800 J ao chegar ao chão.</div>
+                <div class="porque">800 J dobrou indevidamente o valor da altura na multiplicação.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia cinética de 100 J ao chegar ao chão.</div>
+                <div class="porque">100 J esqueceu de multiplicar pela aceleração da gravidade de 10.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">O aparelho 1 tem potência de 2&nbsp;000 W e funciona por 1 hora. O aparelho 2 tem 500 W e funciona por 4 horas. O consumo elétrico de ambos é:</div>
+            <div class="alternativa">
+                <div class="opcao">O aparelho 1 consome quatro vezes mais energia.</div>
+                <div class="porque">O tempo compensa a menor potência: 0,5 kW x 4 h = 2 kWh, igual ao 1.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Os dois aparelhos consomem exatamente 2 kWh cada.</div>
+                <div class="porque">Aparelho 1: 2 kW x 1 h = 2 kWh. Aparelho 2: 0,5 kW x 4 h = 2 kWh.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O aparelho 2 consome quatro vezes mais energia.</div>
+                <div class="porque">O consumo final dos dois é igual, pois potência x tempo se equivalem.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O aparelho 1 consome a metade do aparelho número 2.</div>
+                <div class="porque">Ambos gastam exatamente a mesma quantidade de energia na conta.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Uma pessoa caminha em linha reta segurando uma mala de 100 N na mão a uma altura constante por 10 m. O trabalho da força do braço é:</div>
+            <div class="alternativa">
+                <div class="opcao">Trabalho positivo no valor de 1&nbsp;000 joules totais.</div>
+                <div class="porque">A força é vertical e o movimento é horizontal (ângulo reto de 90°).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Trabalho positivo no valor de 100 joules calculados.</div>
+                <div class="porque">Não há trabalho mecânico quando a força é perpendicular ao deslocamento.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Trabalho estritamente nulo de zero joule de energia.</div>
+                <div class="porque">Força perpendicular ao deslocamento não realiza trabalho (W = 0).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Trabalho resistente negativo de 1&nbsp;000 joules totais.</div>
+                <div class="porque">Força resistente atua em sentido oposto ao movimento, não a 90°.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Em uma usina nuclear moderna, a eletricidade provém da fissão do urânio. Sua maior questão ambiental reside no fato de:</div>
+            <div class="alternativa">
+                <div class="opcao">Consumir todo o oxigênio da troposfera no reator.</div>
+                <div class="porque">A reação de fissão nuclear nos reatores não consome gás oxigênio.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Lançar toneladas diárias de fuligem nos rios locais.</div>
+                <div class="porque">Reatores nucleares não queimam carvão nem geram fuligem na água.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Destruir a camada de ozônio por emissão de cloretos.</div>
+                <div class="porque">Usinas atômicas não emitem gases CFC que atacam a camada de ozônio.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Gerar rejeitos radioativos perigosos por séculos.</div>
+                <div class="porque">O lixo atômico permanece radioativo e tóxico por milhares de anos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Se um atleta salta verticalmente e triplica a altura atingida pelo seu centro de massa, sua energia potencial gravitacional:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Fica exatamente multiplicada por três em relação ao início.</div>
+                <div class="porque">Ep = m x g x h. Como a altura triplica, a energia também triplica.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Permanece com o mesmo valor medido no instante da largada.</div>
+                <div class="porque">A energia potencial varia diretamente com a altura atingida pelo corpo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fica multiplicada por nove por variar com a altura quadrada.</div>
+                <div class="porque">A dependência com a altura é linear simples, e não quadrática.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fica reduzida para um terço da medida original registrada.</div>
+                <div class="porque">O ganho de altura sempre aumenta a energia potencial gravitacional.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Um motor elétrico consome 1&nbsp;000 J de energia elétrica e dissipa 300 J em forma de calor. O rendimento desse motor vale:</div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento mecânico total medido em 30%.</div>
+                <div class="porque">30% é a fração de energia dissipada (perdida na forma de calor).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento mecânico total medido em 40%.</div>
+                <div class="porque">40% decorre de subtração incorreta de 1 000 J por 600 J na fórmula.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Rendimento mecânico total medido em 70%.</div>
+                <div class="porque">Energia útil = 1000 - 300 = 700 J. Rendimento = 700 / 1000 = 70%.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Rendimento mecânico total medido em 100%.</div>
+                <div class="porque">O rendimento seria 100% apenas se não houvesse perda térmica de 300 J.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Um guindaste ergue uma carga de 500 N a uma velocidade constante de 2 m/s. A potência mecânica desenvolvida pelo motor é:</div>
+            <div class="alternativa">
+                <div class="opcao">Potência de operação no valor de 250 W.</div>
+                <div class="porque">250 W divide a força pela velocidade em vez de efetuar o produto.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Potência de operação no valor de 1&nbsp;000 W.</div>
+                <div class="porque">Potência = Força x velocidade = 500 N x 2 m/s = 1 000 W de potência.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Potência de operação no valor de 500 W.</div>
+                <div class="porque">500 W considerou a velocidade como sendo de apenas 1 metro por segundo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Potência de operação no valor de 2&nbsp;000 W.</div>
+                <div class="porque">2 000 W multiplicou por 4 erroneamente o produto de força e velocidade.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">A matriz elétrica do Brasil diferencia-se da média da maioria dos países do mundo por ser predominantemente composta por:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Usinas hidrelétricas instaladas nas bacias fluviais.</div>
+                <div class="porque">A maior parte da eletricidade do Brasil provém da fonte hidrelétrica.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Usinas termelétricas movidas a carvão mineral fóssil.</div>
+                <div class="porque">O carvão mineral compõe a matriz de países como China e Estados Unidos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Usinas atômicas baseadas na fissão de urânio pesado.</div>
+                <div class="porque">A energia nuclear responde por uma fatia minoritária da matriz brasileira.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Usinas que utilizam xisto betuminoso em refinarias.</div>
+                <div class="porque">O xisto não é a fonte predominante de eletricidade da rede nacional.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Ao esticar uma mola de aço exercendo uma força, a energia muscular do corpo é transferida para a mola sob a forma de:</div>
+            <div class="alternativa">
+                <div class="opcao">Energia cinética armazenada no interior do ar.</div>
+                <div class="porque">A mola esticada em repouso não transfere sua energia para vento ou ar.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia térmica dissipada no cabo de sustentação.</div>
+                <div class="porque">A deformação armazena energia mecânica, e não perda térmica primária.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Energia potencial gravitacional ligada à altura.</div>
+                <div class="porque">Energia gravitacional depende da altura, e não da deformação da mola.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Energia potencial elástica acumulada na mola.</div>
+                <div class="porque">O trabalho mecânico de deformação vira energia potencial elástica.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Uma lâmpada de 100 W fica ligada 10 horas por dia durante 30 dias. Sabendo que 1 kWh custa R$ 0,80, o valor da conta é:</div>
+            <div class="alternativa">
+                <div class="opcao">Custo final na conta de R$ 18,00.</div>
+                <div class="porque">R$ 18,00 calculou o consumo como se a lâmpada ficasse ligada menos dias.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Custo final na conta de R$ 24,00.</div>
+                <div class="porque">0,1 kW x 300 h = 30 kWh. Valor = 30 kWh x R$ 0,80 = R$ 24,00.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Custo final na conta de R$ 30,00.</div>
+                <div class="porque">R$ 30,00 confundiu o número total de kWh consumidos com o valor em reais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Custo final na conta de R$ 40,00.</div>
+                <div class="porque">R$ 40,00 usou a tarifa de R$ 1,33 ou calculou 50 kWh por engano.</div>
+            </div>
+        </div>
+    </section>
+    <!-- ZONA 5 FIM -->
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+</footer>
+
+<!-- BLOCO TRAVADO: SELOS E MOTOR. COPIE IGUAL. -->
+<script id="selo">
+const SELO_MOTOR = "db5bcc72";
+const SELO_CSS = "1b813fa0";
+</script>
+<script id="motor">
+const searchInput = document.getElementById('searchInput');
+const contentGroups = document.querySelectorAll('.content-group');
+const noResultsMsg = document.getElementById('no-results');
+
+searchInput.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let totalVisible = 0;
+    contentGroups.forEach(group => {
+        const textContent = group.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (textContent.includes(term)) {
+            group.style.display = 'flex';
+            totalVisible++;
+        } else {
+            group.style.display = 'none';
+        }
+    });
+    noResultsMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+});
+
+// --- LEITURA DAS QUESTOES (vem do HTML) ---
+function htmlDe(pai, seletor) {
+    const el = pai ? pai.querySelector(seletor) : null;
+    return el ? el.innerHTML.trim() : '';
+}
+
+const questions = Array.from(document.querySelectorAll('#bancoQuestoes .questao')).map((bloco, i) => {
+    const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+    const certa = Math.max(alternativas.findIndex(a => a.classList.contains('certa')), 0);
+    return {
+        id: i + 1,
+        level: bloco.dataset.nivel,
+        text: htmlDe(bloco, ':scope > .enunciado'),
+        options: alternativas.map(a => htmlDe(a, ':scope > .opcao')),
+        correct: certa,
+        explanation: {
+            correct: htmlDe(alternativas[certa], ':scope > .porque'),
+            options: alternativas.map((a, j) => j === certa ? 'Certa' : htmlDe(a, ':scope > .porque'))
+        }
+    };
+});
+
+// --- SISTEMA DE SALVAMENTO (LOCALSTORAGE) E LÓGICA ---
+const storageKey = 'promover_quiz_' + document.title.replace(/\s+/g, '_');
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+try {
+    const savedAnswers = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(savedAnswers) && savedAnswers.length === questions.length) userAnswers = savedAnswers;
+} catch (e) { /* Sem salvamento disponível: a página continua funcionando. */ }
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+    if(mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+    }
+    window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+    if(questions.length === 0) return;
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+    let badgeClass = '';
+    if(q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if(q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); padding: 15px; border-radius: 12px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+        </div>
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `<button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '✅ Raciocínio Aprovado!' : '❌ Ops! Falha Detectada:'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>A Verdade Direta e Certa:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top:10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                ${q.explanation.correct}
+            </div>
+            <div style="margin-top:15px; border-top:1px dashed var(--theme-light); padding-top:10px;">
+                <small style="color:var(--theme-dark);"><strong>Diagnóstico das Rasteiras e Distratores:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>${letters[i]})</strong> ${exp}</div>` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>
+    `;
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    userAnswers[currentQuestion] = idx;
+    try { localStorage.setItem(storageKey, JSON.stringify(userAnswers)); } catch (e) { /* Sem salvamento disponível. */ }
+    if (idx === questions[currentQuestion].correct) {
+        if (window.confetti) {
+            const duration = 1500;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    renderQuestion();
+    renderMap();
+    const feedback = document.querySelector('.feedback-box');
+    if (feedback) feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderMap() {
+    if(questions.length === 0) return;
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            const mapBox = map.getBoundingClientRect();
+            const dotBox = activeDot.getBoundingClientRect();
+            map.scrollTo({ left: map.scrollLeft + dotBox.left - mapBox.left - (mapBox.width - dotBox.width) / 2, behavior: 'smooth' });
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (window.confetti) confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+    document.getElementById('qMap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar Diagnóstico";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Avançar";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct / questions.length) * 100);
+    if (window.confetti) confetti.reset();
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você acertou ${correct} de ${questions.length} questões.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "⭐⭐⭐⭐⭐" : percent >= 60 ? "⭐⭐⭐" : "⭐";
+    let summary = '<div style="text-align:left; margin-top:20px;">';
+    if (percent < 80) {
+        summary += `<div style="background:var(--wrong-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--wrong-border); color:var(--wrong-border);">
+            <strong>⚠️ Domínio Insuficiente!</strong> O seu desempenho não atingiu a meta de 80%. Revise a teoria com atenção antes de tentar novamente.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Limpar Histórico e Refazer Prova</button>`;
+    } else {
+        summary += `<div style="background:var(--correct-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--correct-border); color:var(--correct-border);">
+            <strong>🎉 Excelente Desempenho!</strong> Você demonstrou uma base sólida sobre os conceitos avaliados. Continue revisando para fazer a prova com segurança.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Refazer Prova (Zerar Histórico)</button>`;
+    }
+    if (correct < questions.length) {
+        summary += '<h4 style="margin-bottom:10px; color:var(--text-color);">Relatório de Falhas e Correções:</h4>';
+        questions.forEach((q, i) => {
+            if(userAnswers[i] !== q.correct) {
+                summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
+                    <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
+                    <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">${userAnswers[i] === null ? 'Questão não respondida' : 'Seu Erro: ' + q.options[userAnswers[i]]}</span>
+                    <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">A Verdade: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    try { localStorage.removeItem(storageKey); } catch (e) { /* Sem salvamento disponível. */ }
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
+
+// --- VERIFICADOR AUTOMATICO DA PAGINA ---
+function seloDe(texto) {
+    const limpo = texto.replace(/[^\x21-\x7E]/g, '');
+    let h = 2166136261;
+    for (let i = 0; i < limpo.length; i++) {
+        h ^= limpo.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+}
+
+function textoDe(html) {
+    const modelo = document.createElement('template');
+    modelo.innerHTML = html;
+    return modelo.content.textContent.replace(/\s+/g, ' ').trim();
+}
+
+function verificarPagina() {
+    const erros = [];
+    const letras = ['A', 'B', 'C', 'D'];
+    const conteudo = [
+        document.title,
+        document.querySelector('.logo-header').innerHTML,
+        document.getElementById('viewExplanation').innerHTML,
+        document.getElementById('bancoQuestoes').innerHTML
+    ].join(' ');
+
+    const seloMotor = document.getElementById('motor');
+    const seloCss = document.getElementById('css-motor');
+    if (typeof SELO_MOTOR === 'undefined' || !seloMotor || seloDe(seloMotor.textContent) !== SELO_MOTOR) erros.push('O motor JavaScript foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (typeof SELO_CSS === 'undefined' || !seloCss || seloDe(seloCss.textContent) !== SELO_CSS) erros.push('O CSS do motor foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (conteudo.includes('[[') || conteudo.includes(']]')) erros.push('Ficou algum campo [[...]] sem preencher.');
+    if (conteudo.includes('**')) erros.push('Há Markdown (**) dentro do HTML. Use <strong>.');
+    if (document.querySelector('#viewExplanation script, #bancoQuestoes script, #viewExplanation iframe, #bancoQuestoes iframe')) erros.push('Há script ou iframe dentro das zonas de conteúdo.');
+    if (document.querySelector('#viewExplanation img, #bancoQuestoes img')) erros.push('Há imagem externa. Desenhe com SVG.');
+
+    document.querySelectorAll('#viewExplanation svg, #bancoQuestoes svg').forEach((svg, i) => {
+        if (!svg.getAttribute('viewBox') || !svg.getAttribute('aria-label')) erros.push('O desenho SVG ' + (i + 1) + ' precisa de viewBox e aria-label.');
+    });
+
+    const grupos = document.querySelectorAll('#viewExplanation .content-group');
+    if (grupos.length < 2) erros.push('A teoria precisa de pelo menos 2 temas.');
+    grupos.forEach((g, i) => {
+        if (!g.querySelector('.section-badge') || !g.querySelector('.theory-box')) erros.push('O tema ' + (i + 1) + ' da teoria está sem .section-badge ou .theory-box.');
+    });
+
+    const blocos = Array.from(document.querySelectorAll('#bancoQuestoes .questao'));
+    if (blocos.length !== 30) erros.push('São ' + blocos.length + ' questões, mas precisam ser exatamente 30.');
+
+    const enunciados = new Set();
+    const contagem = [0, 0, 0, 0];
+    let longas = 0;
+    let sequencia = 0;
+    let ultima = -1;
+
+    blocos.forEach((bloco, i) => {
+        const q = 'Questão ' + (i + 1) + ': ';
+        const esperado = i < 10 ? 'Fácil' : i < 20 ? 'Médio' : 'Difícil';
+        if (bloco.dataset.nivel !== esperado) erros.push(q + 'o nível deveria ser ' + esperado + '.');
+
+        const enunciadoEl = bloco.querySelector(':scope > .enunciado');
+        const enunciado = enunciadoEl ? textoDe(enunciadoEl.innerHTML) : '';
+        if (!enunciado) erros.push(q + 'falta o enunciado.');
+        if (enunciado && enunciados.has(enunciado)) erros.push(q + 'enunciado repetido.');
+        enunciados.add(enunciado);
+
+        const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+        if (alternativas.length !== 4) erros.push(q + 'precisa de exatamente 4 alternativas.');
+        const certas = alternativas.filter(a => a.classList.contains('certa'));
+        if (certas.length !== 1) erros.push(q + 'precisa de exatamente 1 alternativa certa.');
+
+        const textos = alternativas.map(a => {
+            const el = a.querySelector(':scope > .opcao');
+            return el ? textoDe(el.innerHTML) : '';
+        });
+        if (textos.some(t => !t)) erros.push(q + 'há alternativa sem texto.');
+        if (new Set(textos).size !== textos.length) erros.push(q + 'há alternativas repetidas.');
+
+        alternativas.forEach((a, j) => {
+            const el = a.querySelector(':scope > .porque');
+            const porque = el ? textoDe(el.innerHTML) : '';
+            const letra = letras[j] || '?';
+            if (!porque) erros.push(q + 'a alternativa ' + letra + ' está sem explicação.');
+            if (porque.length > 110) erros.push(q + 'a explicação da alternativa ' + letra + ' passou de 110 caracteres.');
+        });
+
+        const indice = alternativas.findIndex(a => a.classList.contains('certa'));
+        if (indice >= 0 && indice < 4) {
+            contagem[indice]++;
+            sequencia = indice === ultima ? sequencia + 1 : 1;
+            ultima = indice;
+            if (sequencia === 4) erros.push(q + 'são 4 respostas seguidas com a mesma letra.');
+            const tamanhos = textos.map(t => t.length);
+            const outros = tamanhos.filter((_, j) => j !== indice);
+            if (tamanhos[indice] > 20 && tamanhos[indice] - Math.max(...outros) >= 6) longas++;
+        }
+    });
+
+    contagem.forEach((total, i) => {
+        if (blocos.length === 30 && (total < 5 || total > 10)) erros.push('A letra ' + letras[i] + ' é a certa em ' + total + ' questões. Use de 6 a 9.');
+    });
+    if (longas > 3) erros.push('A alternativa certa é claramente a mais longa em ' + longas + ' questões. Equilibre os tamanhos.');
+
+    const aviso = document.getElementById('avisoMotor');
+    if (erros.length === 0) {
+        aviso.remove();
+        window.PAGINA_OK = true;
+        return;
+    }
+    const lista = erros.slice(0, 25).map(e => '<li>' + e.replace(/</g, '&lt;') + '</li>').join('');
+    aviso.innerHTML = '<strong>⚠️ A página precisa de correção. Não envie aos alunos.</strong><br>Copie esta lista, cole no Gemini e peça para corrigir só estes itens:<ol style="margin:8px 0 0 20px;">' + lista + '</ol>';
+}
+
+verificarPagina();
+</script>
+</body>
+</html>
