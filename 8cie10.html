@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ZONA 1 INICIO: TITULO DA ABA -->
+<title>Reprodução e Evolução 8º Ano - Promover</title>
+<!-- ZONA 1 FIM -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- BLOCO TRAVADO: CSS DO MOTOR. COPIE IGUAL. -->
+<style id="css-motor">
+:root {
+    --border-color: #000000;
+    --white: #FFFFFF;
+    --theme-text-active: #FFFFFF;
+    --correct-bg: #D1FAE5;
+    --correct-border: #059669;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #BE123C;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color);
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; padding-bottom: 100px;
+    background-image: linear-gradient(var(--theme-light) 1px, transparent 1px), linear-gradient(90deg, var(--theme-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.pulse-effect { animation: pulse 1s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); color: var(--theme-contrast); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+.logo-header { width: 100%; max-width: 600px; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px 0; }
+.css-logo { font-size: 1.6rem; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -1px; border: 3px solid var(--border-color); padding: 8px 20px; border-radius: 12px; background: var(--theme-dark); box-shadow: 4px 4px 0px var(--theme-contrast); text-align: center; margin-bottom: 15px; }
+h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); text-align: center; }
+.subtitle { font-size: 0.95rem; color: var(--theme-dark); font-weight: 600; text-align: center;}
+.container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.toggle-container { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 50px; padding: 4px; display: flex; margin-bottom: 10px; box-shadow: 3px 3px 0px var(--border-color); }
+.toggle-btn { flex: 1; border: none; background: none; padding: 12px 0; border-radius: 40px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--theme-dark); cursor: pointer; transition: all 0.3s ease; }
+.toggle-btn.active { background-color: var(--theme-dark); color: var(--theme-text-active); box-shadow: 0px 2px 5px rgba(0,0,0,0.2); }
+.view-section { display: none; animation: fadeIn 0.4s ease; flex-direction: column; gap: 20px; }
+.search-container { position: relative; width: 100%; }
+.search-input { width: 100%; padding: 15px 20px 15px 50px; border: 2px solid var(--border-color); border-radius: 50px; background-color: var(--white); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-color); box-shadow: 4px 4px 0px var(--border-color); outline: none; transition: all 0.2s ease; }
+.search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; opacity: 0.7; }
+#no-results { text-align: center; color: var(--theme-dark); font-weight: 600; display: none; }
+.content-group { display: flex; flex-direction: column; gap: 12px; }
+.section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
+.theory-box h3 { font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
+.visual-area { background: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 8px; padding: 15px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; font-weight: bold; font-size: 1.5rem; color: var(--theme-contrast); text-align: center; }
+.highlight-box { background-color: #E0F2FE; border-left: 4px solid var(--theme-contrast); padding: 15px; border-radius: 6px; font-size: 0.9rem; color: #075985; }
+.highlight-box.warning { background-color: #FEF2F2; border-left-color: #BE123C; color: #881337; }
+.difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+.dif-facil { background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+.question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.question-map::-webkit-scrollbar { display: none; }
+.map-dot { min-width: 35px; height: 35px; border: 2px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--theme-dark); background: white; cursor: pointer; transition: all 0.2s; }
+.map-dot.active { background-color: var(--theme-dark); color: white; box-shadow: 2px 2px 0px var(--theme-contrast); transform: scale(1.1); }
+.map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
+.map-dot.answered-wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
+.option-btn.correct { background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
+.option-btn.correct .opt-circle { background-color: var(--correct-border); color: white; border-color: var(--correct-border); }
+.option-btn.wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.9; box-shadow: none; }
+.option-btn.wrong .opt-circle { background-color: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+.option-btn.disabled { pointer-events: none; opacity: 0.7; }
+.feedback-box { display: block; margin-top: 20px; background-color: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 12px; padding: 20px; animation: slideUp 0.3s ease-out; }
+.feedback-title { font-weight: 900; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 10px; display:flex; align-items:center; gap:8px; color: var(--theme-dark); }
+.feedback-item { margin-bottom: 8px; font-size: 0.85rem; padding-left: 10px; border-left: 3px solid #CBD5E1; line-height: 1.5; color: #0F172A; }
+.feedback-item.correct-opt { border-left-color: var(--correct-border); font-weight: 700; color: var(--correct-border); background: var(--correct-bg); padding: 10px; border-radius: 0 6px 6px 0; }
+.feedback-item.wrong-opt { border-left-color: var(--wrong-border); color: #7F1D1D; }
+.result-card { background: white; border: 3px solid var(--border-color); border-radius: 20px; padding: 30px; box-shadow: 6px 6px 0px var(--border-color); margin-bottom: 30px; text-align: center; }
+.stars-container { font-size: 3.5rem; margin: 10px 0; letter-spacing: 5px; }
+.percentage-big { font-size: 4.5rem; font-weight: 900; color: var(--theme-dark); line-height: 1; margin: 10px 0; text-shadow: 3px 3px 0px var(--theme-contrast); }
+.btn-action { width: 100%; padding: 18px; background-color: var(--theme-dark); color: white; border: 3px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 4px 4px 0px var(--theme-contrast); transition: all 0.1s; text-transform: uppercase; margin-top: 20px; }
+.btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); }
+.quiz-footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--bg-color); border-top: 3px solid var(--border-color); padding: 15px 20px; display: none; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
+.btn-next { background-color: var(--theme-dark); color: white; }
+.btn-prev { background-color: white; color: var(--text-color); }
+.nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.feedback-box { scroll-margin-top: 12px; scroll-margin-bottom: 90px; }
+.question-map { scroll-margin-top: 8px; }
+td, th { padding: 6px 8px; }
+#bancoQuestoes { display: none; }
+.visual-area.texto { font-size: 0.95rem; flex-direction: column; gap: 8px; }
+.tabela { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+.tabela th { background: var(--theme-light); }
+.tabela th, .tabela td { border: 1px solid var(--border-color); }
+.lista { padding-left: 20px; }
+.desenho { width: 100%; max-width: 420px; height: auto; display: block; margin: 10px auto; }
+.d-cor1 { fill: var(--theme-dark); }
+.d-cor2 { fill: var(--theme-contrast); }
+.d-cor3 { fill: var(--theme-medium); }
+.d-fundo { fill: var(--theme-light); stroke: var(--text-color); stroke-width: 2; }
+.d-linha { fill: none; stroke: var(--text-color); stroke-width: 2; }
+.d-texto { fill: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; }
+</style>
+<!-- ZONA 2 INICIO: CORES E CSS EXTRA -->
+<style id="css-tema">
+:root {
+    --bg-color: #EEF2FF;
+    --text-color: #1E1B4B;
+    --theme-light: #E0E7FF;
+    --theme-medium: #818CF8;
+    --theme-dark: #3730A3;
+    --theme-contrast: #0E7490;
+    --theme-accent: #4F46E5;
+}
+</style>
+<!-- ZONA 2 FIM -->
+</head>
+<body>
+<div id="avisoMotor" style="display:block; max-width:600px; width:100%; margin:0 auto 16px; padding:14px; background:#FFE4E6; color:#881337; border:3px solid #BE123C; border-radius:12px; font-family:sans-serif; font-size:15px; font-weight:600; line-height:1.5;">⚠️ Este arquivo está incompleto ou com erro no código. Não envie aos alunos. Peça ao Gemini para gerar o arquivo completo de novo.</div>
+<div class="container">
+    <header class="logo-header">
+        <div class="css-logo"><span class="pulse-effect">🚀</span> PROMOVER</div>
+        <!-- ZONA 3 INICIO: CABECALHO -->
+        <h1>Ciências – 8º&nbsp;Ano</h1>
+        <p class="subtitle">Cap. 10: Reprodução e Evolução – Animais e Plantas (p. 256 a 281)</p>
+        <!-- ZONA 3 FIM -->
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">📘 Teoria</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">🧠 Prática (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        <div class="search-container">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" aria-label="Pesquisar conteúdo" placeholder="Pesquisar conceito...">
+        </div>
+        <div id="no-results"><p>😕 Termo não encontrado.</p></div>
+
+        <!-- ZONA 4 INICIO: TEORIA -->
+        <div class="content-group">
+            <span class="section-badge">1. Reprodução: Assexuada e Sexuada</span>
+            <div class="theory-box">
+                <h3>🧬 Perpetuação da Vida e Variabilidade</h3>
+                <p>A <strong>reprodução</strong> é o processo biológico pelo qual os seres vivos originam descendentes, garantindo a sobrevivência e a continuidade das espécies ao longo do tempo. Existem duas modalidades fundamentais:</p>
+                <ul class="lista">
+                    <li><strong>Reprodução Assexuada:</strong> Um único indivíduo dá origem a descendentes sem a fusão de gametas. Os filhos são geneticamente idênticos ao progenitor (<strong>clones</strong>), salvo quando ocorrem mutações. É rápida e gasta pouca energia. Exemplos: <strong>divisão binária (cissiparidade)</strong> em bactérias e protozoários; <strong>brotamento</strong> em hidras, esponjas e leveduras; <strong>fragmentação/regeneração</strong> em planárias e estrelas-do-mar; <strong>esporulação</strong> em fungos; e <strong>propagação vegetativa</strong> em plantas (estacas, bulbos, rizomas e tubérculos).</li>
+                    <li><strong>Reprodução Sexuada:</strong> Envolve a união de células sexuais chamadas <strong>gametas</strong> (fecundação), formando o <strong>zigoto</strong>. Promove a mistura de material genético e gera <strong>variabilidade genética</strong> (descendentes diferentes entre si e dos pais).</li>
+                </ul>
+                <div class="highlight-box warning">
+                    <strong>Casos especiais na reprodução:</strong><br>
+                    • <strong>Partenogênese:</strong> Desenvolvimento de um embrião a partir de um óvulo não fecundado (ex.: zangões nas abelhas).<br>
+                    • <strong>Hermafroditismo (monoicia):</strong> Um mesmo indivíduo possui órgãos reprodutores masculinos e femininos (ex.: minhocas e caracóis).
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">2. Estratégias Reprodutivas dos Animais</span>
+            <div class="theory-box">
+                <h3>🐾 Fecundação, Embriões e Metamorfose</h3>
+                <p>Os animais apresentam adaptações variadas quanto ao local da fecundação, ao desenvolvimento embrionário e ao crescimento pós-embrionário:</p>
+                <table class="tabela">
+                    <tr><th>Critério</th><th>Classificação</th><th>Características e Exemplos</th></tr>
+                    <tr><td><strong>Fecundação</strong></td><td><strong>Externa</strong> vs. <strong>Interna</strong></td><td><strong>Externa:</strong> ocorre na água, fora do corpo, exigindo milhões de gametas (maioria dos peixes e anfíbios). <strong>Interna:</strong> ocorre dentro do corpo da fêmea, garantindo proteção contra a seca (répteis, aves, mamíferos e insetos).</td></tr>
+                    <tr><td><strong>Embrião</strong></td><td><strong>Ovíparos</strong>, <strong>Ovovivíparos</strong> e <strong>Vivíparos</strong></td><td><strong>Ovíparos:</strong> o ovo desenvolve-se no meio externo (aves, répteis, anfíbios). <strong>Ovovivíparos:</strong> o ovo fica retido dentro da mãe até eclodir, nutrindo-se do próprio vitelo (alguns tubarões e serpentes). <strong>Vivíparos:</strong> o embrião desenvolve-se no útero recebendo nutrientes da mãe pela placenta (maioria dos mamíferos).</td></tr>
+                    <tr><td><strong>Ciclo de Vida</strong></td><td><strong>Direto</strong> vs. <strong>Indireto</strong></td><td><strong>Direto:</strong> o filhote nasce semelhante ao adulto (aves, répteis, mamíferos). <strong>Indireto:</strong> nasce uma larva que sofre <strong>metamorfose</strong> (anfíbios com girinos; insetos com lagarta e pupa).</td></tr>
+                </table>
+                <div class="highlight-box">
+                    <strong>O Ovo Amniótico e o Cuidado Parental:</strong> A conquista definitiva do ambiente terrestre pelos répteis e aves deveu-se ao <strong>ovo com casca</strong> e anexos embrionários (âmnio com líquido contra desidratação). Já o <strong>cuidado parental</strong> (proteger e alimentar os filhotes) aumenta muito a taxa de sobrevivência da prole.
+                </div>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">3. Os Grupos Vegetais e sua Reprodução</span>
+            <div class="theory-box">
+                <h3>🌿 Briófitas, Pteridófitas, Gimnospermas e Angiospermas</h3>
+                <p>Todas as plantas apresentam um ciclo reprodutivo com alternância de gerações (uma fase <strong>gametófito</strong> que produz gametas e uma fase <strong>esporófito</strong> que produz esporos). Os quatro grandes grupos dividem-se conforme suas estruturas:</p>
+                <ul class="lista">
+                    <li><strong>Briófitas (musgos):</strong> Plantas pequenas, <strong>avasculares</strong> (sem vasos condutores de seiva). Dependem totalmente da <strong>água líquida para a fecundação</strong> (o gameta masculino nada até a oosfera).</li>
+                    <li><strong>Pteridófitas (samambaias e avencas):</strong> Primeiras plantas <strong>vasculares</strong> (com xilema e floema), atingindo maior porte. Ainda não têm sementes e <strong>dependem da água para a fecundação</strong>. Produzem esporos nos <strong>soros</strong> das folhas.</li>
+                    <li><strong>Gimnospermas (pinheiros e araucárias):</strong> Plantas vasculares com <strong>sementes nuas</strong> (ex.: pinhão, sem fruto envolvendo). Possuem estruturas reprodutivas chamadas <strong>estróbilos (pinhas)</strong> e independem da água para fecundar graças ao <strong>tubo polínico</strong>.</li>
+                    <li><strong>Angiospermas (ipês, mangueiras, roseiras):</strong> Grupo mais diverso; possuem <strong>flores</strong> e <strong>frutos</strong> que protegem a semente.</li>
+                </ul>
+                <svg class="desenho" viewBox="0 0 320 90" role="img" aria-label="Linha evolutiva das plantas: Briófitas, Pteridófitas, Gimnospermas e Angiospermas">
+                    <line class="d-linha" x1="20" y1="45" x2="300" y2="45"/>
+                    <circle class="d-cor1" cx="45" cy="45" r="7"/>
+                    <circle class="d-cor2" cx="122" cy="45" r="7"/>
+                    <circle class="d-cor1" cx="198" cy="45" r="7"/>
+                    <circle class="d-cor2" cx="275" cy="45" r="7"/>
+                    <text class="d-texto" x="45" y="25" text-anchor="middle">Briófitas</text>
+                    <text class="d-texto" x="122" y="25" text-anchor="middle">Pteridófitas</text>
+                    <text class="d-texto" x="198" y="25" text-anchor="middle">Gimnospermas</text>
+                    <text class="d-texto" x="275" y="25" text-anchor="middle">Angiospermas</text>
+                    <text class="d-texto" x="122" y="72" text-anchor="middle">+ Vasos</text>
+                    <text class="d-texto" x="198" y="72" text-anchor="middle">+ Sementes</text>
+                    <text class="d-texto" x="275" y="72" text-anchor="middle">+ Flores/Frutos</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">4. Adaptações Evolutivas das Plantas</span>
+            <div class="theory-box">
+                <h3>🌸 Polinização, Sementes e Frutos</h3>
+                <p>Ao longo da evolução, as plantas conquistaram o ambiente terrestre seco graças a aquisições fundamentais:</p>
+                <ul class="lista">
+                    <li><strong>Grão de pólen e Tubo polínico:</strong> Presentes nas gimnospermas e angiospermas, levam o gameta masculino diretamente ao óvulo sem precisar de água livre para nadar.</li>
+                    <li><strong>A Flor das Angiospermas:</strong> Possui o <strong>androceu</strong> (parte masculina, formada pelos estames com anteras que produzem pólen) e o <strong>gineceu ou pistilo</strong> (parte feminina, com estigma, estilete e <strong>ovário</strong> contendo os óvulos). Após a fecundação, o <strong>óvulo vira a semente</strong> e o <strong>ovário desenvolve-se formando o fruto</strong>.</li>
+                    <li><strong>Polinização:</strong> Transporte do pólen até o estigma. Nas gimnospermas ocorre principalmente pelo vento (<strong>anemofilia</strong>). Nas angiospermas, pétalas coloridas, perfume e néctar atraem insetos (entomofilia), aves (ornitofilia) e morcegos, tornando a polinização muito mais eficiente.</li>
+                    <li><strong>Dispersão de sementes:</strong> Os frutos protegem as sementes e ajudam a espalhá-las pelo vento, pela água ou por animais que comem o fruto e espalham a semente longe da planta-mãe.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">5. Reprodução Sexuada e Evolução</span>
+            <div class="theory-box">
+                <h3>🌍 Variabilidade Genética e Seleção Natural</h3>
+                <p>Qual é a relação direta entre a reprodução sexuada e a evolução das espécies de plantas e animais?</p>
+                <div class="visual-area texto">
+                    <span>Reprodução Sexuada ➜ Variabilidade Genética ➜ Ação da Seleção Natural ➜ Adaptação e Evolução</span>
+                </div>
+                <p>Na reprodução assexuada, como todos os indivíduos são clones idênticos, uma mudança ambiental brusca ou uma nova doença pode extinguir toda a população de uma só vez. Já na <strong>reprodução sexuada</strong>, a formação de gametas e a fecundação geram filhos com combinações genéticas únicas.</p>
+                <div class="highlight-box">
+                    <strong>Coevolução e Seleção Sexual:</strong> A <strong>seleção natural</strong> preserva os indivíduos com características mais vantajosas para sobreviver naquele ambiente. Nos animais, a <strong>seleção sexual</strong> (como o canto das aves ou a cauda do pavão) favorece quem atrai parceiros. Já entre plantas e animais ocorre a <strong>coevolução</strong>: flores e seus polinizadores evoluíram juntos em perfeita harmonia!
+                </div>
+            </div>
+        </div>
+        <!-- ZONA 4 FIM -->
+
+        <button class="btn-action" onclick="setMode('practice')">
+            Iniciar Diagnóstico (30 Q) ➜
+        </button>
+    </div>
+
+    <div id="viewPractice" class="view-section">
+        <div style="margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 12px; border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color);">
+            <h2 style="color:var(--theme-dark); font-weight:900; margin-bottom: 5px;">A Prova de Fogo</h2>
+            <p style="color: #0F172A; font-size: 0.95rem; font-weight:600;">30 questões rigorosas. Acerte <strong>80% (24/30)</strong> para provar seu domínio. Leia a correção de cada erro!</p>
+        </div>
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">Relatório Final</h2>
+            <div class="stars-container" id="finalStars">⭐⭐⭐</div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.2rem; font-weight:700; color:#555;" id="finalScoreText">Você acertou 0 de 30</p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+
+    <!-- ZONA 5 INICIO: 30 QUESTOES -->
+    <section id="bancoQuestoes" hidden>
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual é a principal característica genética dos descendentes gerados por reprodução assexuada?</div>
+            <div class="alternativa certa">
+                <div class="opcao">São clones geneticamente idênticos ao indivíduo progenitor.</div>
+                <div class="porque">Sem fusão de gametas, os filhos herdam cópias exatas do DNA.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Apresentam metade do material genético de cada um dos pais.</div>
+                <div class="porque">A mistura de metade do DNA de dois pais ocorre na via sexuada.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Possuem alta variabilidade genética desde o seu nascimento.</div>
+                <div class="porque">A alta variabilidade genética é vantagem da reprodução sexuada.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Formam-se sempre pela união de gametas masculinos e óvulos.</div>
+                <div class="porque">A reprodução assexuada ocorre sem participação de gametas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O tipo de reprodução assexuada em que brotos crescem no corpo de hidras ou esponjas chama-se:</div>
+            <div class="alternativa">
+                <div class="opcao">Fecundação cruzada entre dois indivíduos hermafroditas.</div>
+                <div class="porque">Fecundação cruzada envolve troca de gametas na via sexuada.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Brotamento ou gemiparidade a partir do corpo materno.</div>
+                <div class="porque">No brotamento, formam-se gemas ou brotos que originam clones.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Metamorfose completa com passagem pelo estágio de pupa.</div>
+                <div class="porque">Metamorfose é desenvolvimento pós-embrionário, não reprodução.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Polinização anemófila realizada pela força das correntes.</div>
+                <div class="porque">Polinização é o transporte de grãos de pólen nos vegetais.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Como são classificados os animais cujos embriões crescem dentro de ovos postos no meio externo?</div>
+            <div class="alternativa">
+                <div class="opcao">Animais vivíparos com nutrição direta via cordão umbilical.</div>
+                <div class="porque">Nos vivíparos, o embrião cresce dentro do útero materno.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Animais placentários com gestação interna muito prolongada.</div>
+                <div class="porque">Placentários são mamíferos vivíparos sem postura de ovos.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Animais ovíparos que nutrem o embrião com reservas do ovo.</div>
+                <div class="porque">Ovíparos depositam ovos no ambiente, usando o vitelo interno.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Animais assexuados que sofrem divisão binária no ambiente.</div>
+                <div class="porque">A postura de ovos faz parte do ciclo de reprodução sexuada.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual dos grupos de vertebrados abaixo realiza predominantemente fecundação externa na água?</div>
+            <div class="alternativa">
+                <div class="opcao">As aves marinhas que constroem ninhos em rochas costeiras.</div>
+                <div class="porque">Todas as aves realizam fecundação interna e põem ovos com casca.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os mamíferos aquáticos como as baleias e os golfinhos-rotadores.</div>
+                <div class="porque">Mamíferos aquáticos têm fecundação interna e gestação uterina.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os répteis terrestres como os lagartos, jabutis e serpentes.</div>
+                <div class="porque">Os répteis conquistaram a terra firme com a fecundação interna.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Os anfíbios anuros como os sapos, as rãs e as pererecas.</div>
+                <div class="porque">Sapos e rãs liberam gametas na água para fecundação externa.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">A passagem de girino aquático para sapo adulto nos anfíbios exemplifica o desenvolvimento:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Indireto com ocorrência de metamorfose acentuada no corpo.</div>
+                <div class="porque">A larva (girino) sofre transformações até virar adulto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Direto sem nenhuma fase larval intermediária no seu ciclo.</div>
+                <div class="porque">No desenvolvimento direto o jovem já nasce parecido com o adulto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Assexuado por fragmentação espontânea da cauda na lagoa.</div>
+                <div class="porque">A perda da cauda do girino faz parte da metamorfose, não clonagem.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Vivíparo com alimentação placentária durante a fase larval.</div>
+                <div class="porque">Girinos eclodem de ovos gelatinosos na água e não têm placenta.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Os musgos são plantas de pequeno porte que pertencem a qual grupo evolutivo dos vegetais?</div>
+            <div class="alternativa">
+                <div class="opcao">Ao grupo das angiospermas produtoras de flores e frutos.</div>
+                <div class="porque">Musgos não possuem flores, sementes, frutos nem vasos condutores.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ao grupo das briófitas desprovidas de vasos condutores.</div>
+                <div class="porque">Os musgos são briófitas avasculares que vivem em locais úmidos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ao grupo das gimnospermas formadoras de pinhas e pinhões.</div>
+                <div class="porque">Pinhas e sementes nuas são exclusivas de plantas gimnospermas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ao grupo das pteridófitas dotadas de raízes e vasos lenhosos.</div>
+                <div class="porque">Pteridófitas são as samambaias, que já possuem vasos condutores.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual grupo vegetal foi o primeiro na escala evolutiva a apresentar vasos condutores de seiva?</div>
+            <div class="alternativa">
+                <div class="opcao">As briófitas rasteiras que habitam rochas muito úmidas.</div>
+                <div class="porque">Briófitas são avasculares; o transporte ocorre célula a célula.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">As algas verdes unicelulares que flutuam no mar aberto.</div>
+                <div class="porque">Algas não possuem tecidos vasculares diferenciados de condução.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">As pteridófitas, representadas por samambaias e avencas.</div>
+                <div class="porque">Samambaias foram as pioneiras a ter xilema e floema condutores.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os fungos decompositores que formam cogumelos na mata.</div>
+                <div class="porque">Fungos pertencem ao Reino Fungi e não são plantas vasculares.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Quais são os dois únicos grupos de plantas que produzem flores e frutos verdadeiros na natureza?</div>
+            <div class="alternativa">
+                <div class="opcao">Tanto as gimnospermas quanto as pteridófitas arbóreas.</div>
+                <div class="porque">Nem gimnospermas nem pteridófitas formam flores ou frutos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">As briófitas sombreadas e as gimnospermas de clima frio.</div>
+                <div class="porque">Briófitas não têm sementes e gimnospermas têm sementes nuas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">As samambaias ornamentais e os pinheiros-do-paraná.</div>
+                <div class="porque">Samambaias são pteridófitas e pinheiros são gimnospermas.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Apenas as plantas pertencentes ao grupo das angiospermas.</div>
+                <div class="porque">Flores e frutos são aquisições evolutivas exclusivas das angiospermas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Nas flores das angiospermas, depois que ocorre a fecundação, o ovário desenvolve-se formando:</div>
+            <div class="alternativa certa">
+                <div class="opcao">O fruto que envolve e protege as sementes em seu interior.</div>
+                <div class="porque">O ovário hipertrofia-se formando o fruto ao redor da semente.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O grão de pólen que será transportado pelo vento ou inseto.</div>
+                <div class="porque">O pólen é formado antes da fecundação nas anteras masculinas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O estame masculino produtor de néctar perfumado na base.</div>
+                <div class="porque">O estame é a estrutura masculina que seca após a polinização.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O rizoma subterrâneo responsável pela absorção de sais.</div>
+                <div class="porque">Rizoma é um tipo de caule, sem relação com o ovário floral.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Do ponto de vista evolutivo, qual é a maior vantagem proporcionada pela reprodução sexuada?</div>
+            <div class="alternativa">
+                <div class="opcao">A produção rápida de milhões de clones com baixo gasto.</div>
+                <div class="porque">Produzir clones rapidamente e com pouca energia é da via assexuada.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O aumento da variabilidade genética entre os descendentes.</div>
+                <div class="porque">A recombinação gênica gera diversidade para a seleção natural.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A dispensa total de parceiros reprodutivos na população.</div>
+                <div class="porque">A dispensa de parceiro ocorre na reprodução assexuada isolada.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A garantia de que nenhuma mutação ocorra no DNA celular.</div>
+                <div class="porque">Mutações e recombinações continuam ocorrendo na via sexuada.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Nas abelhas, os machos (zangões) nascem de óvulos que se desenvolvem sem fecundação. Esse processo é a:</div>
+            <div class="alternativa">
+                <div class="opcao">Fecundação externa realizada fora da colmeia durante o voo.</div>
+                <div class="porque">O óvulo que gera o zangão não sofre fecundação por espermatozoide.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Regeneração tecidual a partir de pedaços de operárias.</div>
+                <div class="porque">Abelhas não se reproduzem por regeneração de partes do corpo.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Partenogênese, gerando indivíduos a partir do óvulo puro.</div>
+                <div class="porque">A partenogênese é o desenvolvimento do embrião sem fecundação.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Bipartição simples de células somáticas da abelha-rainha.</div>
+                <div class="porque">Bipartição ocorre em seres unicelulares, não em insetos sociais.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">As minhocas são animais hermafroditas (monoicos), mas realizam fecundação cruzada. Isso é vantajoso porque:</div>
+            <div class="alternativa">
+                <div class="opcao">Impede que os ovos precisem de umidade no solo da terra.</div>
+                <div class="porque">Os casulos das minhocas continuam precisando de terra úmida.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Garante que todos os filhotes sejam clones da mesma mãe.</div>
+                <div class="porque">A fecundação cruzada evita a clonagem e mistura dois indivíduos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Elimina a necessidade de produzir gametas nos órgãos.</div>
+                <div class="porque">Na fecundação cruzada ambos os parceiros trocam espermatozoides.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Promove maior mistura genética entre duas minhocas.</div>
+                <div class="porque">Ao trocar gametas com outro indivíduo, amplia-se a variabilidade.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Qual adaptação evolutiva permitiu aos répteis e às aves reproduzirem-se longe de corpos de água?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Fecundação interna associada ao ovo com casca protetora.</div>
+                <div class="porque">O ovo amniótico com casca protege o embrião contra a desidratação.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fecundação externa realizada sobre folhas úmidas da mata.</div>
+                <div class="porque">Répteis e aves possuem fecundação estritamente interna no corpo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ausência de anexos embrionários para acelerar a eclosão.</div>
+                <div class="porque">Eles possuem anexos fundamentais como âmnio, cório e alantoide.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Desenvolvimento larval aquático com brânquias temporárias.</div>
+                <div class="porque">Quem possui larva aquática com brânquias são os anfíbios.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Em certas serpentes e tubarões, o ovo permanece dentro do corpo materno até eclodir, sem placenta. Eles são:</div>
+            <div class="alternativa">
+                <div class="opcao">Vivíparos placentários com trocas pelo sangue da fêmea.</div>
+                <div class="porque">Não há placenta; o embrião alimenta-se apenas do vitelo do ovo.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ovovivíparos, pois o embrião nutre-se do vitelo do ovo.</div>
+                <div class="porque">O ovo fica protegido na mãe, mas a nutrição vem do próprio ovo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ovíparos externos com incubação em ninhos de areia.</div>
+                <div class="porque">Nos ovovivíparos a eclosão ocorre ainda dentro do corpo materno.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Organismos de reprodução assexuada por brotamento interno.</div>
+                <div class="porque">O processo é sexuado e decorre da fecundação interna de óvulos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Compare o desenvolvimento de uma borboleta com o de um gafanhoto: ambos sofrem metamorfose, porém:</div>
+            <div class="alternativa">
+                <div class="opcao">O gafanhoto passa por fase de lagarta e casulo imóvel.</div>
+                <div class="porque">Lagarta e crisálida (pupa) ocorrem na borboleta, não no gafanhoto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A borboleta tem desenvolvimento direto sem fase larval.</div>
+                <div class="porque">A borboleta tem desenvolvimento indireto com metamorfose completa.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">A borboleta tem metamorfose completa e o gafanhoto, incompleta.</div>
+                <div class="porque">Borboletas têm larva e pupa; gafanhotos têm estágio de ninfa.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ambos possuem fase larval aquática respirando por brânquias.</div>
+                <div class="porque">Lagartas de borboletas e ninfas de gafanhotos são terrestres.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Por que as briófitas (musgos) e as pteridófitas (samambaias) vivem preferencialmente em locais úmidos?</div>
+            <div class="alternativa">
+                <div class="opcao">Porque suas flores murcham rapidamente sob o sol forte.</div>
+                <div class="porque">Briófitas e pteridófitas são plantas criptógamas (sem flores).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Porque seus frutos precisam de água para abrir na terra.</div>
+                <div class="porque">Esses dois grupos vegetais não produzem sementes nem frutos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Porque não realizam fotossíntese e absorvem húmus líquido.</div>
+                <div class="porque">Todas as plantas verdes são clorofiladas e fazem fotossíntese.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Porque seus gametas masculinos precisam nadar até a oosfera.</div>
+                <div class="porque">Os anterozoides flagelados dependem de água líquida para fecundar.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Ao observar pequenos pontos escuros (soros) na face inferior da folha de uma samambaia, estamos vendo:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Estruturas produtoras de esporos para a reprodução vegetal.</div>
+                <div class="porque">Os soros abrigam esporângios que liberam esporos reprodutivos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Colônias de fungos parasitas que destroem a folha verde.</div>
+                <div class="porque">Os soros são órgãos naturais da própria samambaia, não doença.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Sementes nuas prontas para germinar no solo da floresta.</div>
+                <div class="porque">Samambaias são pteridófitas e não produzem nenhum tipo de semente.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Pequenos frutos secos que atraem aves dispersoras na mata.</div>
+                <div class="porque">Frutos existem apenas nas angiospermas, nunca em samambaias.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Os pinheiros e as araucárias (gimnospermas) conquistaram ambientes secos definitivos graças ao surgimento:</div>
+            <div class="alternativa">
+                <div class="opcao">De frutos carnudos e adocicados que retêm água na semente.</div>
+                <div class="porque">Gimnospermas possuem sementes nuas e não produzem frutos.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Do grão de pólen e do tubo polínico que dispensam a água.</div>
+                <div class="porque">O tubo polínico leva o gameta masculino até o óvulo sem água livre.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">De pétalas coloridas que atraem beija-flores polinizadores.</div>
+                <div class="porque">Gimnospermas têm estróbilos (pinhas) sem pétalas e usam o vento.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">De anterozoides flagelados que nadam pelo orvalho noturno.</div>
+                <div class="porque">Anterozoides dependentes de água ocorrem em briófitas e samambaias.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Analise a estrutura de uma flor completa de angiosperma: o androceu e o gineceu correspondem, na ordem, a:</div>
+            <div class="alternativa">
+                <div class="opcao">Cálice de sépalas verdes e corola de pétalas coloridas.</div>
+                <div class="porque">Sépalas e pétalas são verticilos protetores e atrativos, não sexuais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Parte reprodutiva feminina e parte reprodutiva masculina.</div>
+                <div class="porque">A ordem foi invertida: androceu é masculino e gineceu é feminino.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Órgão reprodutor masculino e órgão reprodutor feminino.</div>
+                <div class="porque">O androceu (estames) é masculino e o gineceu (pistilo) é feminino.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Semente embrionária dormente e fruto carnoso já maduro.</div>
+                <div class="porque">Semente e fruto formam-se apenas após a fecundação da flor.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Uma planta que produz flores grandes, muito perfumadas, com pétalas vistosas e néctar é polinizada por:</div>
+            <div class="alternativa">
+                <div class="opcao">Correntes de vento forte em campos abertos (anemofilia).</div>
+                <div class="porque">Flores polinizadas pelo vento são pequenas, sem perfume ou néctar.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Gotas de chuva que escorrem pelos ramos (hidrofilia).</div>
+                <div class="porque">A água não é atraída por cores, perfumes ou reservas de néctar.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Esporos que nadam ativamente pelo solo úmido da floresta.</div>
+                <div class="porque">Esporos não realizam polinização; quem poliniza é o grão de pólen.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Animais como insetos, aves ou morcegos que buscam alimento.</div>
+                <div class="porque">Cores, odores e néctar são adaptações para atrair animais polinizadores.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Agricultores costumam plantar mandioca e cana-de-açúcar enterrando pedaços do caule (manivas/toletes). Isso:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Mantém as características exatas da planta por clonagem.</div>
+                <div class="porque">A propagação vegetativa é assexuada e preserva o perfil genético.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Aumenta a variabilidade genética das lavouras cultivadas.</div>
+                <div class="porque">Por ser reprodução assexuada, não gera nova variabilidade genética.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Impede que qualquer praga ataque a plantação inteira.</div>
+                <div class="porque">Ao contrário: lavouras clonais são vulneráveis às mesmas pragas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Depende da polinização prévia dos caules por abelhas.</div>
+                <div class="porque">A estaquia caulinar é assexuada e independe de flores ou polinização.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Peixes ósseos liberam milhares de óvulos na água, enquanto mamíferos geram poucos filhotes por gestação. Isso ocorre porque:</div>
+            <div class="alternativa">
+                <div class="opcao">Os mamíferos não possuem gastos de energia com a prole.</div>
+                <div class="porque">A gestação, lactação e cuidado parental consomem muita energia.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O desenvolvimento interno e o cuidado parental protegem a prole.</div>
+                <div class="porque">A maior proteção nos mamíferos garante alta sobrevivência com poucos filhos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os peixes possuem fecundação interna muito mais segura.</div>
+                <div class="porque">A maioria dos peixes ósseos tem fecundação externa exposta a predadores.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os mamíferos realizam reprodução assexuada na placenta.</div>
+                <div class="porque">Mamíferos reproduzem-se sexuadamente com fecundação interna.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Em muitas aves, os machos exibem plumagens exuberantes (como o pavão) ou cantos complexos. Esse fenômeno ilustra:</div>
+            <div class="alternativa">
+                <div class="opcao">O hermafroditismo simultâneo das espécies de aves.</div>
+                <div class="porque">As aves têm sexos separados (dioicas) com dimorfismo sexual.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A reprodução assexuada por partenogênese nos machos.</div>
+                <div class="porque">A exibição de corte serve justamente para o acasalamento sexuado.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O dimorfismo sexual associado à seleção sexual por fêmeas.</div>
+                <div class="porque">Atributos vistosos nos machos aumentam a chance de atrair parceiras.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A camuflagem perfeita para fugir de predadores na mata.</div>
+                <div class="porque">Caudas grandes e coloridas chamam atenção, mas garantem a reprodução.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Comparando o ciclo de vida de um musgo (briófita) com o de uma samambaia (pteridófita), a fase duradoura e verde é:</div>
+            <div class="alternativa">
+                <div class="opcao">O esporófito em ambos os grupos vegetais comparados.</div>
+                <div class="porque">No musgo, a planta verde duradoura é o gametófito, não o esporófito.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O gametófito em ambos os grupos vegetais comparados.</div>
+                <div class="porque">Na samambaia, a planta grande e duradoura é o esporófito.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O esporófito no musgo e o gametófito na samambaia.</div>
+                <div class="porque">A relação foi invertida entre as briófitas e as pteridófitas.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O gametófito no musgo e o esporófito na samambaia.</div>
+                <div class="porque">Nas briófitas predomina o gametófito; nas demais plantas, o esporófito.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">O pinhão comestível da araucária e a maçã da macieira são estruturas botânicas que correspondem, respectivamente, a:</div>
+            <div class="alternativa certa">
+                <div class="opcao">Uma semente nua de gimnosperma e um fruto com sementes.</div>
+                <div class="porque">A araucária forma semente nua (pinhão) e a macieira forma fruto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Dois frutos carnosos produzidos por plantas angiospermas.</div>
+                <div class="porque">A araucária é gimnosperma; o pinhão é a semente, não um fruto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Dois esporos gigantes gerados por pteridófitas de altitude.</div>
+                <div class="porque">Tanto pinheiros quanto macieiras são plantas espermatófitas (com sementes).</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Um fruto seco de gimnosperma e uma semente nua de flor.</div>
+                <div class="porque">Gimnospermas nunca têm fruto e as angiospermas protegem a semente.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Qual é a importância ecológica e evolutiva de um animal frugívoro (como um tucano) comer frutos maduros na floresta?</div>
+            <div class="alternativa">
+                <div class="opcao">Realizar a polinização das anteras da flor já murcha.</div>
+                <div class="porque">No fruto a polinização e a fecundação já aconteceram semanas antes.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Promover a dispersão das sementes longe da planta-mãe.</div>
+                <div class="porque">A ave digere a polpa e elimina a semente intacta em novos locais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Impedir que as sementes germinem no solo da floresta.</div>
+                <div class="porque">A passagem pelo trato digestório muitas vezes facilita a germinação.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Transformar plantas gimnospermas em plantas briófitas.</div>
+                <div class="porque">A alimentação animal não altera o grupo taxonômico das plantas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Ao comer uma goiaba contendo dezenas de sementes em seu interior, podemos concluir corretamente que a flor original:</div>
+            <div class="alternativa">
+                <div class="opcao">Pertencia ao grupo das gimnospermas com pinhas abertas.</div>
+                <div class="porque">A goiaba é um fruto verdadeiro, exclusivo do grupo das angiospermas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Originou-se por brotamento assexuado sem grãos de pólen.</div>
+                <div class="porque">Sementes formam-se após a polinização e fecundação dos óvulos.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Possuía dezenas de óvulos fecundados dentro do seu ovário.</div>
+                <div class="porque">Cada semente vem de um óvulo fecundado, e o fruto vem do ovário.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Possuía dezenas de ovários separados em flores distintas.</div>
+                <div class="porque">Um único ovário com vários óvulos origina um fruto com várias sementes.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Certas orquídeas têm flores com formato e odor idênticos aos de fêmeas de vespas, atraindo machos que as polinizam. Isso é:</div>
+            <div class="alternativa">
+                <div class="opcao">Reprodução assexuada da orquídea por fragmentação foliar.</div>
+                <div class="porque">A polinização por insetos faz parte da reprodução sexuada floral.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Polinização pelo vento típica de plantas sem pétalas.</div>
+                <div class="porque">O transporte do pólen aqui é feito especificamente pelo inseto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Parasitismo letal da flor sobre os insetos da floresta.</div>
+                <div class="porque">A flor não mata nem digere a vespa; apenas usa o inseto para polinizar.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Coevolução adaptativa entre a angiosperma e seu polinizador.</div>
+                <div class="porque">Planta e polinizador moldaram adaptações recíprocas na evolução.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Se uma mudança climática severa atingir duas populações, uma de reprodução assexuada e outra sexuada, qual tem mais chance de sobreviver?</div>
+            <div class="alternativa certa">
+                <div class="opcao">A população sexuada, pois a variabilidade favorece a adaptação.</div>
+                <div class="porque">Com indivíduos diversos, alguns podem ter genes resistentes ao clima.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A população assexuada, pois os clones mudam o DNA na hora.</div>
+                <div class="porque">Clones têm o mesmo DNA e não mudam seus genes por vontade própria.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ambas têm a mesma chance, pois a reprodução não afeta genes.</div>
+                <div class="porque">O tipo de reprodução determina o grau de diversidade genética.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Nenhuma sobrevive, pois a seleção natural extingue gametas.</div>
+                <div class="porque">A seleção natural preserva os indivíduos mais aptos da população.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Qual sequência apresenta corretamente a ordem evolutiva do surgimento das aquisições nas plantas terrestres?</div>
+            <div class="alternativa">
+                <div class="opcao">Flores e frutos ➜ sementes nuas ➜ vasos condutores de seiva.</div>
+                <div class="porque">A ordem está invertida; vasos surgiram muito antes de flores.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Vasos condutores ➜ sementes e tubo polínico ➜ flores e frutos.</div>
+                <div class="porque">Surgiram vasos (pteridófitas), sementes (gimnospermas) e flores/frutos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Sementes nuas ➜ vasos condutores ➜ esporos sem proteção.</div>
+                <div class="porque">Os vasos condutores surgiram nas pteridófitas antes das sementes.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Frutos carnosos ➜ anterozoides flagelados ➜ vasos lenhosos.</div>
+                <div class="porque">Frutos carnosos são a última aquisição evolutiva (angiospermas).</div>
+            </div>
+        </div>
+    </section>
+    <!-- ZONA 5 FIM -->
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+</footer>
+
+<!-- BLOCO TRAVADO: SELOS E MOTOR. COPIE IGUAL. -->
+<script id="selo">
+const SELO_MOTOR = "db5bcc72";
+const SELO_CSS = "1b813fa0";
+</script>
+<script id="motor">
+const searchInput = document.getElementById('searchInput');
+const contentGroups = document.querySelectorAll('.content-group');
+const noResultsMsg = document.getElementById('no-results');
+
+searchInput.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let totalVisible = 0;
+    contentGroups.forEach(group => {
+        const textContent = group.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (textContent.includes(term)) {
+            group.style.display = 'flex';
+            totalVisible++;
+        } else {
+            group.style.display = 'none';
+        }
+    });
+    noResultsMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+});
+
+// --- LEITURA DAS QUESTOES (vem do HTML) ---
+function htmlDe(pai, seletor) {
+    const el = pai ? pai.querySelector(seletor) : null;
+    return el ? el.innerHTML.trim() : '';
+}
+
+const questions = Array.from(document.querySelectorAll('#bancoQuestoes .questao')).map((bloco, i) => {
+    const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+    const certa = Math.max(alternativas.findIndex(a => a.classList.contains('certa')), 0);
+    return {
+        id: i + 1,
+        level: bloco.dataset.nivel,
+        text: htmlDe(bloco, ':scope > .enunciado'),
+        options: alternativas.map(a => htmlDe(a, ':scope > .opcao')),
+        correct: certa,
+        explanation: {
+            correct: htmlDe(alternativas[certa], ':scope > .porque'),
+            options: alternativas.map((a, j) => j === certa ? 'Certa' : htmlDe(a, ':scope > .porque'))
+        }
+    };
+});
+
+// --- SISTEMA DE SALVAMENTO (LOCALSTORAGE) E LÓGICA ---
+const storageKey = 'promover_quiz_' + document.title.replace(/\s+/g, '_');
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+try {
+    const savedAnswers = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(savedAnswers) && savedAnswers.length === questions.length) userAnswers = savedAnswers;
+} catch (e) { /* Sem salvamento disponível: a página continua funcionando. */ }
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+    if(mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+    }
+    window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+    if(questions.length === 0) return;
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+    let badgeClass = '';
+    if(q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if(q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); padding: 15px; border-radius: 12px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+        </div>
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `<button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '✅ Raciocínio Aprovado!' : '❌ Ops! Falha Detectada:'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>A Verdade Direta e Certa:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top:10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                ${q.explanation.correct}
+            </div>
+            <div style="margin-top:15px; border-top:1px dashed var(--theme-light); padding-top:10px;">
+                <small style="color:var(--theme-dark);"><strong>Diagnóstico das Rasteiras e Distratores:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>${letters[i]})</strong> ${exp}</div>` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>
+    `;
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    userAnswers[currentQuestion] = idx;
+    try { localStorage.setItem(storageKey, JSON.stringify(userAnswers)); } catch (e) { /* Sem salvamento disponível. */ }
+    if (idx === questions[currentQuestion].correct) {
+        if (window.confetti) {
+            const duration = 1500;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    renderQuestion();
+    renderMap();
+    const feedback = document.querySelector('.feedback-box');
+    if (feedback) feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderMap() {
+    if(questions.length === 0) return;
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            const mapBox = map.getBoundingClientRect();
+            const dotBox = activeDot.getBoundingClientRect();
+            map.scrollTo({ left: map.scrollLeft + dotBox.left - mapBox.left - (mapBox.width - dotBox.width) / 2, behavior: 'smooth' });
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (window.confetti) confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+    document.getElementById('qMap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar Diagnóstico";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Avançar";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct / questions.length) * 100);
+    if (window.confetti) confetti.reset();
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você acertou ${correct} de ${questions.length} questões.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "⭐⭐⭐⭐⭐" : percent >= 60 ? "⭐⭐⭐" : "⭐";
+    let summary = '<div style="text-align:left; margin-top:20px;">';
+    if (percent < 80) {
+        summary += `<div style="background:var(--wrong-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--wrong-border); color:var(--wrong-border);">
+            <strong>⚠️ Domínio Insuficiente!</strong> O seu desempenho não atingiu a meta de 80%. Revise a teoria com atenção antes de tentar novamente.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Limpar Histórico e Refazer Prova</button>`;
+    } else {
+        summary += `<div style="background:var(--correct-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--correct-border); color:var(--correct-border);">
+            <strong>🎉 Excelente Desempenho!</strong> Você demonstrou uma base sólida sobre os conceitos avaliados. Continue revisando para fazer a prova com segurança.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Refazer Prova (Zerar Histórico)</button>`;
+    }
+    if (correct < questions.length) {
+        summary += '<h4 style="margin-bottom:10px; color:var(--text-color);">Relatório de Falhas e Correções:</h4>';
+        questions.forEach((q, i) => {
+            if(userAnswers[i] !== q.correct) {
+                summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
+                    <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
+                    <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">${userAnswers[i] === null ? 'Questão não respondida' : 'Seu Erro: ' + q.options[userAnswers[i]]}</span>
+                    <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">A Verdade: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    try { localStorage.removeItem(storageKey); } catch (e) { /* Sem salvamento disponível. */ }
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
+
+// --- VERIFICADOR AUTOMATICO DA PAGINA ---
+function seloDe(texto) {
+    const limpo = texto.replace(/[^\x21-\x7E]/g, '');
+    let h = 2166136261;
+    for (let i = 0; i < limpo.length; i++) {
+        h ^= limpo.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+}
+
+function textoDe(html) {
+    const modelo = document.createElement('template');
+    modelo.innerHTML = html;
+    return modelo.content.textContent.replace(/\s+/g, ' ').trim();
+}
+
+function verificarPagina() {
+    const erros = [];
+    const letras = ['A', 'B', 'C', 'D'];
+    const conteudo = [
+        document.title,
+        document.querySelector('.logo-header').innerHTML,
+        document.getElementById('viewExplanation').innerHTML,
+        document.getElementById('bancoQuestoes').innerHTML
+    ].join(' ');
+
+    const seloMotor = document.getElementById('motor');
+    const seloCss = document.getElementById('css-motor');
+    if (typeof SELO_MOTOR === 'undefined' || !seloMotor || seloDe(seloMotor.textContent) !== SELO_MOTOR) erros.push('O motor JavaScript foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (typeof SELO_CSS === 'undefined' || !seloCss || seloDe(seloCss.textContent) !== SELO_CSS) erros.push('O CSS do motor foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (conteudo.includes('[[') || conteudo.includes(']]')) erros.push('Ficou algum campo [[...]] sem preencher.');
+    if (conteudo.includes('**')) erros.push('Há Markdown (**) dentro do HTML. Use <strong>.');
+    if (document.querySelector('#viewExplanation script, #bancoQuestoes script, #viewExplanation iframe, #bancoQuestoes iframe')) erros.push('Há script ou iframe dentro das zonas de conteúdo.');
+    if (document.querySelector('#viewExplanation img, #bancoQuestoes img')) erros.push('Há imagem externa. Desenhe com SVG.');
+
+    document.querySelectorAll('#viewExplanation svg, #bancoQuestoes svg').forEach((svg, i) => {
+        if (!svg.getAttribute('viewBox') || !svg.getAttribute('aria-label')) erros.push('O desenho SVG ' + (i + 1) + ' precisa de viewBox e aria-label.');
+    });
+
+    const grupos = document.querySelectorAll('#viewExplanation .content-group');
+    if (grupos.length < 2) erros.push('A teoria precisa de pelo menos 2 temas.');
+    grupos.forEach((g, i) => {
+        if (!g.querySelector('.section-badge') || !g.querySelector('.theory-box')) erros.push('O tema ' + (i + 1) + ' da teoria está sem .section-badge ou .theory-box.');
+    });
+
+    const blocos = Array.from(document.querySelectorAll('#bancoQuestoes .questao'));
+    if (blocos.length !== 30) erros.push('São ' + blocos.length + ' questões, mas precisam ser exatamente 30.');
+
+    const enunciados = new Set();
+    const contagem = [0, 0, 0, 0];
+    let longas = 0;
+    let sequencia = 0;
+    let ultima = -1;
+
+    blocos.forEach((bloco, i) => {
+        const q = 'Questão ' + (i + 1) + ': ';
+        const esperado = i < 10 ? 'Fácil' : i < 20 ? 'Médio' : 'Difícil';
+        if (bloco.dataset.nivel !== esperado) erros.push(q + 'o nível deveria ser ' + esperado + '.');
+
+        const enunciadoEl = bloco.querySelector(':scope > .enunciado');
+        const enunciado = enunciadoEl ? textoDe(enunciadoEl.innerHTML) : '';
+        if (!enunciado) erros.push(q + 'falta o enunciado.');
+        if (enunciado && enunciados.has(enunciado)) erros.push(q + 'enunciado repetido.');
+        enunciados.add(enunciado);
+
+        const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+        if (alternativas.length !== 4) erros.push(q + 'precisa de exatamente 4 alternativas.');
+        const certas = alternativas.filter(a => a.classList.contains('certa'));
+        if (certas.length !== 1) erros.push(q + 'precisa de exatamente 1 alternativa certa.');
+
+        const textos = alternativas.map(a => {
+            const el = a.querySelector(':scope > .opcao');
+            return el ? textoDe(el.innerHTML) : '';
+        });
+        if (textos.some(t => !t)) erros.push(q + 'há alternativa sem texto.');
+        if (new Set(textos).size !== textos.length) erros.push(q + 'há alternativas repetidas.');
+
+        alternativas.forEach((a, j) => {
+            const el = a.querySelector(':scope > .porque');
+            const porque = el ? textoDe(el.innerHTML) : '';
+            const letra = letras[j] || '?';
+            if (!porque) erros.push(q + 'a alternativa ' + letra + ' está sem explicação.');
+            if (porque.length > 110) erros.push(q + 'a explicação da alternativa ' + letra + ' passou de 110 caracteres.');
+        });
+
+        const indice = alternativas.findIndex(a => a.classList.contains('certa'));
+        if (indice >= 0 && indice < 4) {
+            contagem[indice]++;
+            sequencia = indice === ultima ? sequencia + 1 : 1;
+            ultima = indice;
+            if (sequencia === 4) erros.push(q + 'são 4 respostas seguidas com a mesma letra.');
+            const tamanhos = textos.map(t => t.length);
+            const outros = tamanhos.filter((_, j) => j !== indice);
+            if (tamanhos[indice] > 20 && tamanhos[indice] - Math.max(...outros) >= 6) longas++;
+        }
+    });
+
+    contagem.forEach((total, i) => {
+        if (blocos.length === 30 && (total < 5 || total > 10)) erros.push('A letra ' + letras[i] + ' é a certa em ' + total + ' questões. Use de 6 a 9.');
+    });
+    if (longas > 3) erros.push('A alternativa certa é claramente a mais longa em ' + longas + ' questões. Equilibre os tamanhos.');
+
+    const aviso = document.getElementById('avisoMotor');
+    if (erros.length === 0) {
+        aviso.remove();
+        window.PAGINA_OK = true;
+        return;
+    }
+    const lista = erros.slice(0, 25).map(e => '<li>' + e.replace(/</g, '&lt;') + '</li>').join('');
+    aviso.innerHTML = '<strong>⚠️ A página precisa de correção. Não envie aos alunos.</strong><br>Copie esta lista, cole no Gemini e peça para corrigir só estes itens:<ol style="margin:8px 0 0 20px;">' + lista + '</ol>';
+}
+
+verificarPagina();
+</script>
+</body>
+</html>
