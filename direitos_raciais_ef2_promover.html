@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ZONA 1 INICIO: TITULO DA ABA -->
+<title>Direitos Raciais EF2 - Promover</title>
+<!-- ZONA 1 FIM -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- BLOCO TRAVADO: CSS DO MOTOR. COPIE IGUAL. -->
+<style id="css-motor">
+:root {
+    --border-color: #000000;
+    --white: #FFFFFF;
+    --theme-text-active: #FFFFFF;
+    --correct-bg: #D1FAE5;
+    --correct-border: #059669;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #BE123C;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color);
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; padding-bottom: 100px;
+    background-image: linear-gradient(var(--theme-light) 1px, transparent 1px), linear-gradient(90deg, var(--theme-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.pulse-effect { animation: pulse 1s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); color: var(--theme-contrast); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+.logo-header { width: 100%; max-width: 600px; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px 0; }
+.css-logo { font-size: 1.6rem; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -1px; border: 3px solid var(--border-color); padding: 8px 20px; border-radius: 12px; background: var(--theme-dark); box-shadow: 4px 4px 0px var(--theme-contrast); text-align: center; margin-bottom: 15px; }
+h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); text-align: center; }
+.subtitle { font-size: 0.95rem; color: var(--theme-dark); font-weight: 600; text-align: center;}
+.container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.toggle-container { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 50px; padding: 4px; display: flex; margin-bottom: 10px; box-shadow: 3px 3px 0px var(--border-color); }
+.toggle-btn { flex: 1; border: none; background: none; padding: 12px 0; border-radius: 40px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--theme-dark); cursor: pointer; transition: all 0.3s ease; }
+.toggle-btn.active { background-color: var(--theme-dark); color: var(--theme-text-active); box-shadow: 0px 2px 5px rgba(0,0,0,0.2); }
+.view-section { display: none; animation: fadeIn 0.4s ease; flex-direction: column; gap: 20px; }
+.search-container { position: relative; width: 100%; }
+.search-input { width: 100%; padding: 15px 20px 15px 50px; border: 2px solid var(--border-color); border-radius: 50px; background-color: var(--white); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-color); box-shadow: 4px 4px 0px var(--border-color); outline: none; transition: all 0.2s ease; }
+.search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; opacity: 0.7; }
+#no-results { text-align: center; color: var(--theme-dark); font-weight: 600; display: none; }
+.content-group { display: flex; flex-direction: column; gap: 12px; }
+.section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
+.theory-box h3 { font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
+.visual-area { background: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 8px; padding: 15px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; font-weight: bold; font-size: 1.5rem; color: var(--theme-contrast); text-align: center; }
+.highlight-box { background-color: #E0F2FE; border-left: 4px solid var(--theme-contrast); padding: 15px; border-radius: 6px; font-size: 0.9rem; color: #075985; }
+.highlight-box.warning { background-color: #FEF2F2; border-left-color: #BE123C; color: #881337; }
+.difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+.dif-facil { background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+.question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.question-map::-webkit-scrollbar { display: none; }
+.map-dot { min-width: 35px; height: 35px; border: 2px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--theme-dark); background: white; cursor: pointer; transition: all 0.2s; }
+.map-dot.active { background-color: var(--theme-dark); color: white; box-shadow: 2px 2px 0px var(--theme-contrast); transform: scale(1.1); }
+.map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
+.map-dot.answered-wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
+.option-btn.correct { background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
+.option-btn.correct .opt-circle { background-color: var(--correct-border); color: white; border-color: var(--correct-border); }
+.option-btn.wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.9; box-shadow: none; }
+.option-btn.wrong .opt-circle { background-color: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+.option-btn.disabled { pointer-events: none; opacity: 0.7; }
+.feedback-box { display: block; margin-top: 20px; background-color: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 12px; padding: 20px; animation: slideUp 0.3s ease-out; }
+.feedback-title { font-weight: 900; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 10px; display:flex; align-items:center; gap:8px; color: var(--theme-dark); }
+.feedback-item { margin-bottom: 8px; font-size: 0.85rem; padding-left: 10px; border-left: 3px solid #CBD5E1; line-height: 1.5; color: #0F172A; }
+.feedback-item.correct-opt { border-left-color: var(--correct-border); font-weight: 700; color: var(--correct-border); background: var(--correct-bg); padding: 10px; border-radius: 0 6px 6px 0; }
+.feedback-item.wrong-opt { border-left-color: var(--wrong-border); color: #7F1D1D; }
+.result-card { background: white; border: 3px solid var(--border-color); border-radius: 20px; padding: 30px; box-shadow: 6px 6px 0px var(--border-color); margin-bottom: 30px; text-align: center; }
+.stars-container { font-size: 3.5rem; margin: 10px 0; letter-spacing: 5px; }
+.percentage-big { font-size: 4.5rem; font-weight: 900; color: var(--theme-dark); line-height: 1; margin: 10px 0; text-shadow: 3px 3px 0px var(--theme-contrast); }
+.btn-action { width: 100%; padding: 18px; background-color: var(--theme-dark); color: white; border: 3px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 4px 4px 0px var(--theme-contrast); transition: all 0.1s; text-transform: uppercase; margin-top: 20px; }
+.btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); }
+.quiz-footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--bg-color); border-top: 3px solid var(--border-color); padding: 15px 20px; display: none; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
+.btn-next { background-color: var(--theme-dark); color: white; }
+.btn-prev { background-color: white; color: var(--text-color); }
+.nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.feedback-box { scroll-margin-top: 12px; scroll-margin-bottom: 90px; }
+.question-map { scroll-margin-top: 8px; }
+td, th { padding: 6px 8px; }
+#bancoQuestoes { display: none; }
+.visual-area.texto { font-size: 0.95rem; flex-direction: column; gap: 8px; }
+.tabela { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+.tabela th { background: var(--theme-light); }
+.tabela th, .tabela td { border: 1px solid var(--border-color); }
+.lista { padding-left: 20px; }
+.desenho { width: 100%; max-width: 420px; height: auto; display: block; margin: 10px auto; }
+.d-cor1 { fill: var(--theme-dark); }
+.d-cor2 { fill: var(--theme-contrast); }
+.d-cor3 { fill: var(--theme-medium); }
+.d-fundo { fill: var(--theme-light); stroke: var(--text-color); stroke-width: 2; }
+.d-linha { fill: none; stroke: var(--text-color); stroke-width: 2; }
+.d-texto { fill: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; }
+</style>
+<!-- ZONA 2 INICIO: CORES E CSS EXTRA -->
+<style id="css-tema">
+:root {
+    --bg-color: #F8FAFC;
+    --text-color: #0F172A;
+    --theme-light: #E2E8F0;
+    --theme-medium: #94A3B8;
+    --theme-dark: #334155;
+    --theme-contrast: #B45309;
+    --theme-accent: #475569;
+}
+</style>
+<!-- ZONA 2 FIM -->
+</head>
+<body>
+<div id="avisoMotor" style="display:block; max-width:600px; width:100%; margin:0 auto 16px; padding:14px; background:#FFE4E6; color:#881337; border:3px solid #BE123C; border-radius:12px; font-family:sans-serif; font-size:15px; font-weight:600; line-height:1.5;">⚠️ Este arquivo está incompleto ou com erro no código. Não envie aos alunos. Peça ao Gemini para gerar o arquivo completo de novo.</div>
+<div class="container">
+    <header class="logo-header">
+        <div class="css-logo"><span class="pulse-effect">🚀</span> PROMOVER</div>
+        <!-- ZONA 3 INICIO: CABECALHO -->
+        <h1>Formação Humana – EF2</h1>
+        <p class="subtitle">Resistência e Direitos Raciais</p>
+        <!-- ZONA 3 FIM -->
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">📘 Teoria</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">🧠 Prática (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        <div class="search-container">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" aria-label="Pesquisar conteúdo" placeholder="Pesquisar conceito...">
+        </div>
+        <div id="no-results"><p>😕 Termo não encontrado.</p></div>
+
+        <!-- ZONA 4 INICIO: TEORIA -->
+        <div class="content-group">
+            <span class="section-badge">1. O Que é Racismo e a Escravidão</span>
+            <div class="theory-box">
+                <h3>⚖️ Entendendo os Conceitos</h3>
+                <p>O <strong>racismo</strong> é a discriminação baseada na ideia falsa de <strong>superioridade étnico-racial</strong>. É achar que alguém é melhor que o outro pela cor da pele. Na verdade, somos todos humanos com direitos iguais.</p>
+                <ul class="lista">
+                    <li><strong>Preconceito:</strong> Ideia negativa formada antes de conhecer a pessoa.</li>
+                    <li><strong>Discriminação:</strong> O tratamento desigual que nasce do preconceito (ex: negar vaga ou atendimento).</li>
+                </ul>
+                <div class="highlight-box"><strong>Dica:</strong> No Brasil, o racismo é <strong>crime</strong>. A injúria racial (ofender alguém pela cor ou origem) também é punida como racismo.</div>
+                
+                <h3>⛓️ Escravidão no Brasil</h3>
+                <p>A partir do século XVI, milhões de africanos foram sequestrados e trazidos ao Brasil em navios negreiros para trabalhar sem liberdade nem salário. Para justificar tamanha maldade, inventaram a mentira de que os negros eram "inferiores".</p>
+                <p>Foi assim que surgiu um <strong>racismo sistemático</strong>: organizado e aceito pela sociedade. Mesmo após a abolição (Lei Áurea, 1888), as desigualdades continuaram. Houve muita resistência por parte dos escravizados através de fugas, revoltas e quilombos (como o Quilombo dos Palmares, liderado por <strong>Zumbi</strong>).</p>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">2. Lutas Globais contra a Segregação</span>
+            <div class="theory-box">
+                <h3>🇺🇸 EUA: Leis Jim Crow e MLK</h3>
+                <p>Nos Estados Unidos, após a escravidão, o sul do país criou as <strong>Leis Jim Crow</strong>. Elas impunham a <strong>segregação racial</strong> (separação) até os anos 1960. Negros e brancos usavam banheiros, escolas e ônibus separados. Além disso, tiraram o direito ao voto dos negros através de taxas e testes difíceis.</p>
+                <p><strong>Martin Luther King</strong> foi um pastor negro que liderou o movimento pelos direitos civis contra essa segregação. Ele defendia uma luta <strong>sem violência (pacífica)</strong> com marchas e boicotes. Em 1963, ele fez o histórico discurso "Eu tenho um sonho". Ganhou o Prêmio Nobel da Paz em 1964, mas foi assassinado em 1968.</p>
+
+                <h3>🇿🇦 África do Sul e Nelson Mandela</h3>
+                <p>Entre 1948 e 1994, a África do Sul viveu o <strong>apartheid</strong>: um regime de segregação oficial onde a minoria branca governava e os negros não tinham direitos. <strong>Nelson Mandela</strong> lutou contra isso, ficou preso por 27 anos, e depois de liberto, virou o primeiro presidente negro do país (1994), pregando a reconciliação e o perdão. Ganhou o Nobel da Paz.</p>
+                
+                <svg class="desenho" viewBox="0 0 320 100" role="img" aria-label="Linha do tempo: 1964 Fim Jim Crow, 1988 Constituição BR, 1994 Fim Apartheid">
+                    <line class="d-linha" x1="20" y1="45" x2="300" y2="45"/>
+                    <circle class="d-cor1" cx="50" cy="45" r="7"/>
+                    <circle class="d-cor2" cx="160" cy="45" r="7"/>
+                    <circle class="d-cor1" cx="270" cy="45" r="7"/>
+                    <text class="d-texto" x="50" y="25" text-anchor="middle">1964</text>
+                    <text class="d-texto" x="160" y="25" text-anchor="middle">1988</text>
+                    <text class="d-texto" x="270" y="25" text-anchor="middle">1994</text>
+                    <text class="d-texto" x="50" y="65" text-anchor="middle" style="font-size:10px;">Fim Jim Crow (EUA)</text>
+                    <text class="d-texto" x="160" y="65" text-anchor="middle" style="font-size:10px;">Constituição (BR)</text>
+                    <text class="d-texto" x="270" y="65" text-anchor="middle" style="font-size:10px;">Fim Apartheid (AS)</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">3. Tipos de Racismo e as Leis no Brasil</span>
+            <div class="theory-box">
+                <h3>🧩 Os Tipos de Racismo</h3>
+                <ul class="lista">
+                    <li><strong>Estrutural:</strong> Fica nas estruturas da sociedade, escondido nas desigualdades (diferenças de renda, educação e moradia).</li>
+                    <li><strong>Institucional:</strong> Ocorre nas empresas, escolas e órgãos (ex: dificultar a entrada de negros em cargos de chefia).</li>
+                    <li><strong>Recreativo:</strong> Disfarçado de diversão. São piadas e brincadeiras que ofendem. Não é brincadeira, é crime!</li>
+                </ul>
+                <div class="highlight-box warning"><strong>Cuidado:</strong> Dizer "foi só uma piada" não apaga o crime. O racismo recreativo humilha e machuca de verdade.</div>
+                
+                <h3>📜 Direitos Raciais no Brasil</h3>
+                <p>A <strong>Constituição de 1988</strong> tornou o racismo um crime inafiançável (não se pode pagar para sair solto) e imprescritível (não perde a validade com o tempo). Outras vitórias incluem a <strong>Lei Caó (1989)</strong>, o Estatuto da Igualdade Racial e as <strong>cotas universitárias (2012)</strong>.</p>
+                <p>Celebramos o <strong>Dia da Consciência Negra</strong> em 20 de novembro, relembrando a morte de Zumbi dos Palmares em 1695. Combater o racismo exige de todos nós três atitudes: respeitar, denunciar e educar.</p>
+            </div>
+        </div>
+        <!-- ZONA 4 FIM -->
+
+        <button class="btn-action" onclick="setMode('practice')">
+            Iniciar Diagnóstico (30 Q) ➜
+        </button>
+    </div>
+
+    <div id="viewPractice" class="view-section">
+        <div style="margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 12px; border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color);">
+            <h2 style="color:var(--theme-dark); font-weight:900; margin-bottom: 5px;">A Prova de Fogo</h2>
+            <p style="color: #0F172A; font-size: 0.95rem; font-weight:600;">30 questões rigorosas. Acerte <strong>80% (24/30)</strong> para provar seu domínio. Leia a correção de cada erro!</p>
+        </div>
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">Relatório Final</h2>
+            <div class="stars-container" id="finalStars">⭐⭐⭐</div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.2rem; font-weight:700; color:#555;" id="finalScoreText">Você acertou 0 de 30</p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+
+    <!-- ZONA 5 INICIO: 30 QUESTOES -->
+    <section id="bancoQuestoes" hidden>
+        <!-- 10 FÁCEIS -->
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O que é o racismo?</div>
+            <div class="alternativa">
+                <div class="opcao">Opinião neutra sobre outras pessoas diferentes</div>
+                <div class="porque">Não é uma opinião neutra, mas sim uma violação e discriminação.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ideia falsa de superioridade étnico-racial de um grupo</div>
+                <div class="porque">Trata-se da crença infundada de que um grupo é melhor que outro.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A amizade e paz entre diversas culturas no mundo todo</div>
+                <div class="porque">Essa amizade seria exatamente o oposto do que o racismo prega.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Respeitar as religiões que são africanas no Brasil atual</div>
+                <div class="porque">Respeitar as religiões é intolerância zero, o oposto de discriminar.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Em qual século começou a terrível escravidão de africanos no Brasil?</div>
+            <div class="alternativa">
+                <div class="opcao">No século XIX</div>
+                <div class="porque">O século XIX (anos 1800) foi a época em que ela foi abolida.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">No século XX</div>
+                <div class="porque">O século XX foi marcado por outras lutas e conquistas pós-abolição.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">No século XVI</div>
+                <div class="porque">Começou a partir do século XVI, logo após a chegada dos portugueses.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">No século X</div>
+                <div class="porque">Nesta época o Brasil ainda não havia sido colonizado por Portugal.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Como se chamava o regime oficial de segregação racial na África do Sul?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Apartheid</div>
+                <div class="porque">Durou de 1948 a 1994, separando a maioria negra e minoria branca.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Leis Jim Crow</div>
+                <div class="porque">Essas foram as leis de segregação nos estados do sul dos EUA.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Quilombo</div>
+                <div class="porque">Quilombos eram os refúgios de resistência negra no Brasil colonial.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Estatuto da Igualdade</div>
+                <div class="porque">Esta é uma lei brasileira moderna para ajudar a combater desigualdades.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Quem liderou de forma pacífica o movimento pelos direitos civis nos EUA?</div>
+            <div class="alternativa">
+                <div class="opcao">Nelson Mandela</div>
+                <div class="porque">Mandela liderou a resistência anti-apartheid na África do Sul, não EUA.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Zumbi dos Palmares</div>
+                <div class="porque">Zumbi liderou o quilombo no Brasil Colônia no século XVII.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Presidente Abraham Lincoln</div>
+                <div class="porque">Lincoln atuou no fim da escravidão nos EUA, não no movimento civil depois.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Martin Luther King</div>
+                <div class="porque">Ele foi o famoso pastor que usou a não violência para lutar por direitos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O que as severas Leis Jim Crow impunham nos Estados Unidos?</div>
+            <div class="alternativa">
+                <div class="opcao">Liberdade total para a população negra nos estados do norte</div>
+                <div class="porque">As leis impunham proibições, e não liberdades para os cidadãos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A devolução de todas as antigas terras africanas aos imigrantes</div>
+                <div class="porque">Nunca houve esse tipo de acordo de terras imposto por essas leis lá.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">A segregação racial cruel e violenta em espaços públicos</div>
+                <div class="porque">Elas obrigavam a separação de brancos e negros em escolas, ônibus, etc.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O pagamento de altos e valiosos salários para ex-escravizados</div>
+                <div class="porque">Pelo contrário, elas serviam para manter a população negra na miséria.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual famoso líder brasileiro liderou o Quilombo dos Palmares?</div>
+            <div class="alternativa">
+                <div class="opcao">Tiradentes</div>
+                <div class="porque">Ele esteve envolvido na Inconfidência Mineira, não no quilombo.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Zumbi dos Palmares</div>
+                <div class="porque">Zumbi é o maior símbolo de resistência à escravidão no nosso país.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Dom Pedro II</div>
+                <div class="porque">Ele foi imperador do Brasil e não tinha relação com a fuga de escravos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Machado de Assis</div>
+                <div class="porque">Ele foi um brilhante escritor brasileiro, não um líder militar rebelde.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O racismo recreativo costuma se esconder atrás de qual tipo de atitude?</div>
+            <div class="alternativa certa">
+                <div class="opcao">De piadas e de brincadeiras muito ofensivas</div>
+                <div class="porque">Ele se disfarça de humor, mas na verdade ofende, humilha e é crime.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">De longos discursos e aulas sobre história moderna</div>
+                <div class="porque">Aulas de história visam educar e esclarecer fatos do passado, não ofender.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Da separação de bebedouros de água fria em praças</div>
+                <div class="porque">Separar espaços físicos é uma característica forte da segregação legal.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Do pagamento atrasado e injusto de contas na justiça</div>
+                <div class="porque">Problemas financeiros não são formas disfarçadas de diversão racista.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Nelson Mandela se tornou o primeiro presidente negro de qual país?</div>
+            <div class="alternativa">
+                <div class="opcao">Estados Unidos</div>
+                <div class="porque">O primeiro presidente negro dos EUA foi Barack Obama, muito tempo depois.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Brasil</div>
+                <div class="porque">Mandela nunca participou da política e do governo em nosso país.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Angola</div>
+                <div class="porque">Mandela não era angolano, ele atuou em outra parte do continente.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">África do Sul</div>
+                <div class="porque">Após anos preso, foi eleito e ajudou a reconstruir a África do Sul.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O que significa dizer que o crime de racismo no Brasil é "inafiançável"?</div>
+            <div class="alternativa">
+                <div class="opcao">Que o criminoso pode pagar e não ser mais punido depois</div>
+                <div class="porque">Isso é exatamente o oposto do que significa a palavra "inafiançável".</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Que não se pode pagar fiança para ser solto da prisão</div>
+                <div class="porque">O crime é tão grave que a lei não permite a soltura por pagamento.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Que a punição prescreve após se passar muito tempo</div>
+                <div class="porque">Quando não tem prazo de validade, dizemos que o crime é "imprescritível".</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Que o julgamento acontecerá sem o uso de advogados ali</div>
+                <div class="porque">A lei brasileira exige que todo réu tenha o amplo direito de defesa.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual grande prêmio internacional Martin Luther King e Nelson Mandela ganharam?</div>
+            <div class="alternativa">
+                <div class="opcao">O Troféu de Cidadãos do Mundo</div>
+                <div class="porque">Embora sejam figuras mundiais, o prêmio oficial tem outro nome importante.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A Medalha de Honra Militar</div>
+                <div class="porque">Ambos defendiam atitudes pacíficas e não lideravam guerras militares.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O Prêmio Nobel da Paz</div>
+                <div class="porque">Ambos foram reconhecidos mundialmente pela luta pacífica pelos direitos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O Troféu de Melhores Discursos</div>
+                <div class="porque">Suas lutas foram muito além de discursos; geraram grandes mudanças.</div>
+            </div>
+        </div>
+
+        <!-- 10 MÉDIAS -->
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">A discriminação é diferente do preconceito porque ela representa exatamente o quê?</div>
+            <div class="alternativa certa">
+                <div class="opcao">O tratamento desigual que nasce por causa do preconceito</div>
+                <div class="porque">O preconceito é a ideia na mente; a discriminação é a atitude prática.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Uma lei federal e oficial do governo que separou os povos</div>
+                <div class="porque">A discriminação não é uma lei; a segregação (como o apartheid) era lei.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O fim total da violência nas comunidades mais periféricas</div>
+                <div class="porque">Discriminar é gerar violência e conflitos, nunca paz e tranquilidade.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A crença interior silenciosa sem causar nenhum mal real ali</div>
+                <div class="porque">A discriminação já é o mal real em ação (recusar vagas, humilhar, etc).</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Como o racismo institucional se manifesta na prática em nossa sociedade?</div>
+            <div class="alternativa">
+                <div class="opcao">Através das piadas racistas nas rodas de muitos amigos locais</div>
+                <div class="porque">Esse é o formato conhecido como racismo recreativo, disfarçado de humor.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Com agressões verbais fortes nas ruas ao andar nos centros</div>
+                <div class="porque">O racismo institucional é mais focado nas regras de órgãos e empresas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Nas diferenças imensas do acesso à educação e a moradias</div>
+                <div class="porque">Desigualdade espalhada por toda a sociedade é chamada de racismo estrutural.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Dificultando o acesso de pessoas negras aos grandes empregos</div>
+                <div class="porque">Ocorre dentro de empresas e órgãos públicos barrando oportunidades iguais.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">A escravidão no Brasil criou um racismo sistemático. O que significa isso?</div>
+            <div class="alternativa">
+                <div class="opcao">Que acontecia apenas contra as pessoas muito idosas do país</div>
+                <div class="porque">O racismo atingiu e afeta a população negra inteira, de todas as idades.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Que foi um processo organizado, repetido e aceito por todos</div>
+                <div class="porque">Ele se infiltrou nas regras da sociedade de forma contínua e estruturada.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Que durou apenas por alguns meses de conflitos e já sumiu</div>
+                <div class="porque">Infelizmente, as duras marcas da escravidão permanecem até os dias atuais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Que o governo sempre pagou fortes indenizações pelas falhas</div>
+                <div class="porque">O Brasil nunca pagou indenizações aos escravizados após a abolição legal.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Qual exigência impedia os negros de votarem na época das Leis Jim Crow?</div>
+            <div class="alternativa">
+                <div class="opcao">Eles precisavam servir muitos anos ao exército federal lá</div>
+                <div class="porque">Não havia regra de exército para barrar votos nesses estados rebeldes.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Obrigatoriedade de terem grandes fazendas de algodão ricas</div>
+                <div class="porque">A barreira não era a posse direta de terras, mas regras feitas de propósito.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Testes difíceis de ler e cobrança de pesadas taxas deles</div>
+                <div class="porque">Forçavam exames absurdos que só a minoria branca era aprovada ou pagava.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Terem o título de nobreza imperial dado pela rainha inglesa</div>
+                <div class="porque">Os EUA não possuíam nobreza ou influência da rainha em suas eleições.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">O discurso "Eu tenho um sonho", de 1963, expressava qual grande desejo?</div>
+            <div class="alternativa certa">
+                <div class="opcao">A convivência pacífica e irmã entre as pessoas e etnias</div>
+                <div class="porque">King sonhava que as crianças brancas e negras brincassem juntas como irmãs.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O início urgente de uma nova guerra civil armada no sul</div>
+                <div class="porque">Martin Luther King era ativista da paz e lutava sempre sem o uso de armas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A devolução imediata de toda riqueza ao povo lá na África</div>
+                <div class="porque">A luta do pastor King era focada nos direitos civis da população nos EUA.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Que todos os espaços públicos fossem separados e piores</div>
+                <div class="porque">A separação (segregação) era justamente o grande inimigo que ele combatia.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">O que aconteceu de forma impactante com Nelson Mandela antes de ele virar presidente?</div>
+            <div class="alternativa">
+                <div class="opcao">Foi eleito o melhor e mais pacífico general dos EUA ali</div>
+                <div class="porque">Ele era sul-africano, liderou lutas na África e nunca foi general nos EUA.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fugiu do seu país e passou todo o tempo longe da guerra civil</div>
+                <div class="porque">Mandela nunca fugiu e abandonou a luta; ele permaneceu enfrentando o regime.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ganhou o prêmio sem lutar e não sentiu as duras dores lá</div>
+                <div class="porque">Ele ganhou o Nobel por causa de seu gigantesco sacrifício pessoal lutando.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ficou preso injustamente por severos 27 longos anos ali</div>
+                <div class="porque">O regime do apartheid prendeu o líder para tentar silenciar as rebeliões.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">O Dia da Consciência Negra, em 20 de novembro, relembra qual importante fato do passado?</div>
+            <div class="alternativa">
+                <div class="opcao">O exato dia da assinatura e sanção da grande Lei Áurea ali</div>
+                <div class="porque">A Lei Áurea foi assinada, na verdade, no dia 13 de maio do ano de 1888.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">A forte morte do imenso líder negro Zumbi dos grandes Palmares</div>
+                <div class="porque">Celebra a data de falecimento dele em 1695 como marco real de resistência.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O nascimento do brilhante abolicionista Martin Luther King</div>
+                <div class="porque">King era norte-americano e não é o foco do dia oficial da consciência no BR.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O início oficial e duro da escravidão no nosso país colonial</div>
+                <div class="porque">O mês de novembro comemora a resistência heroica e não a tristeza do início.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Qual destas leis brasileiras define legalmente os muitos crimes de racismo em nosso país?</div>
+            <div class="alternativa">
+                <div class="opcao">A bela Lei Áurea do passado e forte</div>
+                <div class="porque">A Lei Áurea serviu apenas para finalizar e encerrar oficialmente o cativeiro.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">As brutais e cruéis antigas Leis Jim Crow</div>
+                <div class="porque">Como sabemos, essas foram as infames leis da dura segregação americana.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">A grande e notável Lei Caó, criada com força e valor em 1989</div>
+                <div class="porque">Ela definiu o que é crime e as devidas punições para a terrível discriminação.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A velha lei civil do Império Português real antigo do país</div>
+                <div class="porque">Leis modernas, pós Constituição de 1988, é que definiram e cravaram o crime.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Qual é o objetivo principal da lei de cotas nas universidades (2012)?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Reduzir as antigas e severas desigualdades sociais no país todo</div>
+                <div class="porque">Tenta dar oportunidades para quem foi deixado para trás ao longo dos séculos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Proibir a forte entrada de brancos e ricos na escola técnica</div>
+                <div class="porque">Cotas abrem portas para as minorias e não impedem brancos de usarem as vagas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Cobrar taxas imensas maiores para grandes impostos estudantis lá</div>
+                <div class="porque">A lei de cotas foca na entrada em faculdades e não tem nada a ver com taxas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Aprovar apenas as pessoas de família muito rica e de posse hoje</div>
+                <div class="porque">É justamente e amplamente o oposto; auxilia pretos, pardos e também índios.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Uma grande empresa que recusa seguidamente pessoas negras para bons cargos de chefia pratica racismo:</div>
+            <div class="alternativa">
+                <div class="opcao">Recreativo, já que estão rindo e ofendendo durante o papo todo</div>
+                <div class="porque">Racismo recreativo usa e abusa de péssimas piadas falsas que muito humilham.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Institucional, pois essa barreira ocorre dentro da instituição ali</div>
+                <div class="porque">Quando a própria empresa cria barreiras ocultas e péssimas para bons negros.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Passivo, pois ninguém ali é abertamente machucado e punido duro</div>
+                <div class="porque">Negar e vetar acesso a cargos e poder não é uma atitude e ação passiva nunca.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ambiental, pois altera a rotina nas grandes firmas na metrópole</div>
+                <div class="porque">Essa definição, "racismo ambiental", tem real relação com danos a terras locais.</div>
+            </div>
+        </div>
+
+        <!-- 10 DIFÍCEIS -->
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">O duro e falado racismo estrutural é mais difícil de perceber no dia a dia da vida da gente porque:</div>
+            <div class="alternativa">
+                <div class="opcao">Acontece só em clubes particulares fechados a sete chaves ricas</div>
+                <div class="porque">Não, a desigualdade dele está no cotidiano aberto de toda a cidade por perto.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ele usa sempre leis abertas para vetar e prender as classes</div>
+                <div class="porque">As leis modernas hoje proíbem fortemente o ato; ele ocorre mesmo sendo vetado.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Aparece bem disfarçado nas grandes desigualdades sociais de renda</div>
+                <div class="porque">Ele se camufla e se esconde no fato de negros terem piores índices de acesso.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Se manifesta unicamente em piadas de alto tom nas ruas da vila</div>
+                <div class="porque">O uso do humor tóxico falso e ruim para humilhar é o dito racismo recreativo.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Por que exatamente os escravizadores precisavam inventar arduamente a ideia de que negros eram seres muito "inferiores"?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Para tentar explicar falsamente a horrível exploração e violência</div>
+                <div class="porque">Para escravizar humanos sem culpa na mente, inventaram a falta de humanidade.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Para ensinar novas lendas africanas longas na época colonial lá</div>
+                <div class="porque">O foco opressor não era educar ou difundir e proteger lendas das outras terras.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Para conseguir ganhar muitos e notórios prêmios das rainhas ricas</div>
+                <div class="porque">Não faziam os discursos ruins pensando e visando em ganhar e vencer prêmios.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Para proibir as fortes importações vindas da grande Inglaterra fria</div>
+                <div class="porque">O comércio atlântico humano imenso nada tinha relação com boicote ao inglês.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">A forte injúria racial e o crime de racismo têm algo forte em comum perante a atual lei. O que seria?</div>
+            <div class="alternativa">
+                <div class="opcao">Apenas rendem algumas multas de trânsito em cidades menores ali</div>
+                <div class="porque">Faltas muito graves ofendem a dignidade e não rendem nunca simples advertência.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Ambos permitem o livre e farto pagamento em dinheiro aos juízes</div>
+                <div class="porque">Ambos são classificados de verdade como um forte e grave crime inafiançável.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Caducam logo e após um pequeno e curto prazo de cinco anos fracos</div>
+                <div class="porque">Na regra forte o racismo não vence, ou seja, é classificado como imprescritível.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ambos são tratados como imensos crimes punidos sem o uso de fiança</div>
+                <div class="porque">Hoje no Brasil a ofensa dirigida (injúria) possui a mesma força real do racismo.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Apesar de a notória abolição ter ocorrido no ano de 1888, a população negra continuou sofrendo dores. Por quê?</div>
+            <div class="alternativa">
+                <div class="opcao">Eles decidiram regressar fugindo à força em muitos e velhos navios</div>
+                <div class="porque">Muitos e muitos não tinham chance e nem vontade de fazer travessias duras lá.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">As antigas e amargas marcas das desigualdades não foram apagadas lá</div>
+                <div class="porque">Libertos foram empurrados para a rua na imensa miséria e sem amparo de Estado.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Recusaram o alto dinheiro das belas indenizações das casas reais ricas</div>
+                <div class="porque">O império nunca deu e não chegou a oferecer suporte ou fartas moedas para ex-servos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A grande Princesa Isabel vetou todo o uso das novas moedas locais velhas</div>
+                <div class="porque">Não houve veto às moedas; a falta extrema de dignidade é que arruinou suas vidas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Como o eficaz método de luta de Martin Luther King contrastava tanto com a força e violência do próprio Estado?</div>
+            <div class="alternativa">
+                <div class="opcao">Ele usava imensas bombas nas vias e muitas ameaças cruéis nos locais</div>
+                <div class="porque">A doutrina do pastor e líder excluía a barbárie, pautando atitudes da paz ali.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Trocava muitos favores ilegais e sombrios para abafar casos com eles</div>
+                <div class="porque">O seu poderoso e belo discurso nascia justamente atacando a grave imoralidade de leis.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ele usava intensas marchas e enormes boicotes sem ataques de armas</div>
+                <div class="porque">Enquanto a grande polícia feria, MLK pedia que nenhum soco forte fosse dado de volta.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Agia processando em muitos longos tribunais fechados e lentos de papel</div>
+                <div class="porque">Mesmo com ações de lei, sua tática principal famosa era usar todo o povo farto nas ruas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">O que o doloroso fim do regime do apartheid na África do Sul representou na época para o mundo?</div>
+            <div class="alternativa certa">
+                <div class="opcao">A bela e grande vitória de toda a resistência sobre os governos segregadores</div>
+                <div class="porque">Inspirou todo o planeta em saber que regimes longos opressores podem ser derrotados.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O duro recomeço forte da temida escravidão para castigar rebeldes distantes</div>
+                <div class="porque">O fim do apartheid significava, na realidade, acabar e dar um basta com os abusos lá.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A imediata queda violenta veloz de todas as democracias nas velhas colônias</div>
+                <div class="porque">Ele estimulou o amplo crescimento direto das democracias e garantias e não as findou.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A vingança imensa autorizada pela lei contra o antigo povo opressor branco ali</div>
+                <div class="porque">Mandela defendeu muito e enormemente a união, perdoando muito os fortes desafetos ali.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">As pesadas Leis Jim Crow jamais revogaram de fato a famosa abolição americana. O que elas conseguiram manter?</div>
+            <div class="alternativa">
+                <div class="opcao">Devolveram a dura posse farta dos escravos antigos do país logo aos donos originais da rica terra</div>
+                <div class="porque">Não recriaram legalmente o cativeiro e a escravidão, atuaram nos duros direitos locais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Obrigaram ricos ex-escravizados fortes a repassarem impostos muito caros absurdos na venda ali fora</div>
+                <div class="porque">O foco não era taxa financeira sobre quem enriqueceu, já que quase não havia ascensão grande ali.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Impediram abertamente que as grandes fábricas de peças contratassem brancos rurais para o lugar duro</div>
+                <div class="porque">Não vetavam a classe branca do uso e acesso, vetavam de modo total o lado negro das calçadas e tudo.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O uso da dura marginalização para fixar pessoas pretas na imensa base ruim cheia de problemas locais na vida</div>
+                <div class="porque">Separando escolas, bebedouros duros e o voto forte, barravam muito o avanço rápido deles nos dias.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Em exatos termos de forte punição, o que a grande e bela Constituição de 1988 modificou na árdua luta anti-racismo?</div>
+            <div class="alternativa">
+                <div class="opcao">Passou e mandou multar sempre qualquer grande empresa sem pena lá sem julgamentos</div>
+                <div class="porque">Sempre existe a forte e dura regra de um processo legal justo, não de pura punição cega logo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Converteu muito os casos antigos de preconceito leve em aulas e punição leve boa educativa escolar</div>
+                <div class="porque">Ela fez bem mais; endureceu muito e enormemente o rigor duro e penal mandando prender muitos lá fora.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Marcou pesadamente as tristes ações racistas duras virando crime sem a chance rápida branda de uma fiança fácil</div>
+                <div class="porque">Colocou o alto ato e fato repugnante entre os delitos e crimes piores do Brasil, sem data de vencer na lei.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Determinou logo e de forma ampla o grande banimento direto longo do agressor cruel do país rico jogando em mares</div>
+                <div class="porque">O exílio enorme imposto sumiu antes e não é uma dura pena vigente e oficial atual nas pesadas punições nossas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Ao tratar de fato uma intensa ofensa agressiva à cor da pele alheia alegando que "foi só brincadeira alegre", o sujeito:</div>
+            <div class="alternativa">
+                <div class="opcao">Demonstra muito boa e forte intenção leve em ensinar uma lenda antiga na aula lá e ajuda bastante nisso</div>
+                <div class="porque">Nenhuma ofensa serve para o ensino de lendas pacíficas reais.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Comete nitidamente o duro racismo do modelo recreativo forte, violando fortemente leis na face das graves e duras punições</div>
+                <div class="porque">Disfarçar racismo de humor é crime. A injúria racial não tem desculpa e deve ser punida.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Absolve as duras atitudes e fortes agressões faladas, já que o riso solto nas faces ameniza a dor feia dos grandes insultos locais</div>
+                <div class="porque">Dizer que foi piada não apaga o crime. O racismo recreativo humilha da mesma forma.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Acerta ao usar do grande e belo humor solto rápido com a finalidade clara boa pacífica e pura de unir amigos na velha escola no pátio</div>
+                <div class="porque">O humor que ofende e humilha não une as pessoas; ele separa e machuca quem é alvo.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Por qual valor grandioso fundamental Nelson Mandela chocou os radicais de sua época pregando firme após liberto nos anos lá?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Preferiu firmar e apoiar a imensa reconciliação total barrando duras revoltas novas contra o enorme opressor lá para ter a paz real no meio</div>
+                <div class="porque">Mesmo após 27 anos preso, Mandela perdoou os opressores, evitando uma guerra sangrenta.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Decidiu firmemente aprovar a severa expulsão letal punitiva de todos grandes imigrantes ingleses muito duros opressores tristes logo em massa ali</div>
+                <div class="porque">Ele queria construir uma nação unida para todas as cores, sem recorrer a expulsões.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Lutou muito focando imensamente recriar o forte sistema escravista duro velho e amargo de forma invertida castigando a elite lá rica isolada no pó</div>
+                <div class="porque">Inverter o apartheid destruiria a paz. Ele lutava pela real igualdade e democracia.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Iniciou rapidamente o forte boicote militar total pesado contra todas as lindas escolas públicas distantes antigas ali do longo país para poder criar outras</div>
+                <div class="porque">O projeto de Mandela não focava na destruição, mas sim em unificar a África do Sul.</div>
+            </div>
+        </div>
+    </section>
+    <!-- ZONA 5 FIM -->
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+</footer>
+
+<!-- BLOCO TRAVADO: SELOS E MOTOR. COPIE IGUAL. -->
+<script id="selo">
+const SELO_MOTOR = "db5bcc72";
+const SELO_CSS = "1b813fa0";
+</script>
+<script id="motor">
+const searchInput = document.getElementById('searchInput');
+const contentGroups = document.querySelectorAll('.content-group');
+const noResultsMsg = document.getElementById('no-results');
+
+searchInput.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let totalVisible = 0;
+    contentGroups.forEach(group => {
+        const textContent = group.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (textContent.includes(term)) {
+            group.style.display = 'flex';
+            totalVisible++;
+        } else {
+            group.style.display = 'none';
+        }
+    });
+    noResultsMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+});
+
+// --- LEITURA DAS QUESTOES (vem do HTML) ---
+function htmlDe(pai, seletor) {
+    const el = pai ? pai.querySelector(seletor) : null;
+    return el ? el.innerHTML.trim() : '';
+}
+
+const questions = Array.from(document.querySelectorAll('#bancoQuestoes .questao')).map((bloco, i) => {
+    const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+    const certa = Math.max(alternativas.findIndex(a => a.classList.contains('certa')), 0);
+    return {
+        id: i + 1,
+        level: bloco.dataset.nivel,
+        text: htmlDe(bloco, ':scope > .enunciado'),
+        options: alternativas.map(a => htmlDe(a, ':scope > .opcao')),
+        correct: certa,
+        explanation: {
+            correct: htmlDe(alternativas[certa], ':scope > .porque'),
+            options: alternativas.map((a, j) => j === certa ? 'Certa' : htmlDe(a, ':scope > .porque'))
+        }
+    };
+});
+
+// --- SISTEMA DE SALVAMENTO (LOCALSTORAGE) E LÓGICA ---
+const storageKey = 'promover_quiz_' + document.title.replace(/\s+/g, '_');
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+try {
+    const savedAnswers = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(savedAnswers) && savedAnswers.length === questions.length) userAnswers = savedAnswers;
+} catch (e) { /* Sem salvamento disponível: a página continua funcionando. */ }
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+    if(mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+    }
+    window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+    if(questions.length === 0) return;
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+    let badgeClass = '';
+    if(q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if(q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); padding: 15px; border-radius: 12px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+        </div>
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `<button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '✅ Raciocínio Aprovado!' : '❌ Ops! Falha Detectada:'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>A Verdade Direta e Certa:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top:10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                ${q.explanation.correct}
+            </div>
+            <div style="margin-top:15px; border-top:1px dashed var(--theme-light); padding-top:10px;">
+                <small style="color:var(--theme-dark);"><strong>Diagnóstico das Rasteiras e Distratores:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>${letters[i]})</strong> ${exp}</div>` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>
+    `;
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    userAnswers[currentQuestion] = idx;
+    try { localStorage.setItem(storageKey, JSON.stringify(userAnswers)); } catch (e) { /* Sem salvamento disponível. */ }
+    if (idx === questions[currentQuestion].correct) {
+        if (window.confetti) {
+            const duration = 1500;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    renderQuestion();
+    renderMap();
+    const feedback = document.querySelector('.feedback-box');
+    if (feedback) feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderMap() {
+    if(questions.length === 0) return;
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            const mapBox = map.getBoundingClientRect();
+            const dotBox = activeDot.getBoundingClientRect();
+            map.scrollTo({ left: map.scrollLeft + dotBox.left - mapBox.left - (mapBox.width - dotBox.width) / 2, behavior: 'smooth' });
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (window.confetti) confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+    document.getElementById('qMap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar Diagnóstico";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Avançar";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct / questions.length) * 100);
+    if (window.confetti) confetti.reset();
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você acertou ${correct} de ${questions.length} questões.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "⭐⭐⭐⭐⭐" : percent >= 60 ? "⭐⭐⭐" : "⭐";
+    let summary = '<div style="text-align:left; margin-top:20px;">';
+    if (percent < 80) {
+        summary += `<div style="background:var(--wrong-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--wrong-border); color:var(--wrong-border);">
+            <strong>⚠️ Domínio Insuficiente!</strong> O seu desempenho não atingiu a meta de 80%. Revise a teoria com atenção antes de tentar novamente.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Limpar Histórico e Refazer Prova</button>`;
+    } else {
+        summary += `<div style="background:var(--correct-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--correct-border); color:var(--correct-border);">
+            <strong>🎉 Excelente Desempenho!</strong> Você demonstrou uma base sólida sobre os conceitos avaliados. Continue revisando para fazer a prova com segurança.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Refazer Prova (Zerar Histórico)</button>`;
+    }
+    if (correct < questions.length) {
+        summary += '<h4 style="margin-bottom:10px; color:var(--text-color);">Relatório de Falhas e Correções:</h4>';
+        questions.forEach((q, i) => {
+            if(userAnswers[i] !== q.correct) {
+                summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
+                    <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
+                    <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">${userAnswers[i] === null ? 'Questão não respondida' : 'Seu Erro: ' + q.options[userAnswers[i]]}</span>
+                    <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">A Verdade: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    try { localStorage.removeItem(storageKey); } catch (e) { /* Sem salvamento disponível. */ }
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
+
+// --- VERIFICADOR AUTOMATICO DA PAGINA ---
+function seloDe(texto) {
+    const limpo = texto.replace(/[^\x21-\x7E]/g, '');
+    let h = 2166136261;
+    for (let i = 0; i < limpo.length; i++) {
+        h ^= limpo.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+}
+
+function textoDe(html) {
+    const modelo = document.createElement('template');
+    modelo.innerHTML = html;
+    return modelo.content.textContent.replace(/\s+/g, ' ').trim();
+}
+
+function verificarPagina() {
+    const erros = [];
+    const letras = ['A', 'B', 'C', 'D'];
+    const conteudo = [
+        document.title,
+        document.querySelector('.logo-header').innerHTML,
+        document.getElementById('viewExplanation').innerHTML,
+        document.getElementById('bancoQuestoes').innerHTML
+    ].join(' ');
+
+    const seloMotor = document.getElementById('motor');
+    const seloCss = document.getElementById('css-motor');
+    if (typeof SELO_MOTOR === 'undefined' || !seloMotor || seloDe(seloMotor.textContent) !== SELO_MOTOR) erros.push('O motor JavaScript foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (typeof SELO_CSS === 'undefined' || !seloCss || seloDe(seloCss.textContent) !== SELO_CSS) erros.push('O CSS do motor foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (conteudo.includes('[[') || conteudo.includes(']]')) erros.push('Ficou algum campo [[...]] sem preencher.');
+    if (conteudo.includes('**')) erros.push('Há Markdown (**) dentro do HTML. Use <strong>.');
+    if (document.querySelector('#viewExplanation script, #bancoQuestoes script, #viewExplanation iframe, #bancoQuestoes iframe')) erros.push('Há script ou iframe dentro das zonas de conteúdo.');
+    if (document.querySelector('#viewExplanation img, #bancoQuestoes img')) erros.push('Há imagem externa. Desenhe com SVG.');
+
+    document.querySelectorAll('#viewExplanation svg, #bancoQuestoes svg').forEach((svg, i) => {
+        if (!svg.getAttribute('viewBox') || !svg.getAttribute('aria-label')) erros.push('O desenho SVG ' + (i + 1) + ' precisa de viewBox e aria-label.');
+    });
+
+    const grupos = document.querySelectorAll('#viewExplanation .content-group');
+    if (grupos.length < 2) erros.push('A teoria precisa de pelo menos 2 temas.');
+    grupos.forEach((g, i) => {
+        if (!g.querySelector('.section-badge') || !g.querySelector('.theory-box')) erros.push('O tema ' + (i + 1) + ' da teoria está sem .section-badge ou .theory-box.');
+    });
+
+    const blocos = Array.from(document.querySelectorAll('#bancoQuestoes .questao'));
+    if (blocos.length !== 30) erros.push('São ' + blocos.length + ' questões, mas precisam ser exatamente 30.');
+
+    const enunciados = new Set();
+    const contagem = [0, 0, 0, 0];
+    let longas = 0;
+    let sequencia = 0;
+    let ultima = -1;
+
+    blocos.forEach((bloco, i) => {
+        const q = 'Questão ' + (i + 1) + ': ';
+        const esperado = i < 10 ? 'Fácil' : i < 20 ? 'Médio' : 'Difícil';
+        if (bloco.dataset.nivel !== esperado) erros.push(q + 'o nível deveria ser ' + esperado + '.');
+
+        const enunciadoEl = bloco.querySelector(':scope > .enunciado');
+        const enunciado = enunciadoEl ? textoDe(enunciadoEl.innerHTML) : '';
+        if (!enunciado) erros.push(q + 'falta o enunciado.');
+        if (enunciado && enunciados.has(enunciado)) erros.push(q + 'enunciado repetido.');
+        enunciados.add(enunciado);
+
+        const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+        if (alternativas.length !== 4) erros.push(q + 'precisa de exatamente 4 alternativas.');
+        const certas = alternativas.filter(a => a.classList.contains('certa'));
+        if (certas.length !== 1) erros.push(q + 'precisa de exatamente 1 alternativa certa.');
+
+        const textos = alternativas.map(a => {
+            const el = a.querySelector(':scope > .opcao');
+            return el ? textoDe(el.innerHTML) : '';
+        });
+        if (textos.some(t => !t)) erros.push(q + 'há alternativa sem texto.');
+        if (new Set(textos).size !== textos.length) erros.push(q + 'há alternativas repetidas.');
+
+        alternativas.forEach((a, j) => {
+            const el = a.querySelector(':scope > .porque');
+            const porque = el ? textoDe(el.innerHTML) : '';
+            const letra = letras[j] || '?';
+            if (!porque) erros.push(q + 'a alternativa ' + letra + ' está sem explicação.');
+            if (porque.length > 110) erros.push(q + 'a explicação da alternativa ' + letra + ' passou de 110 caracteres.');
+        });
+
+        const indice = alternativas.findIndex(a => a.classList.contains('certa'));
+        if (indice >= 0 && indice < 4) {
+            contagem[indice]++;
+            sequencia = indice === ultima ? sequencia + 1 : 1;
+            ultima = indice;
+            if (sequencia === 4) erros.push(q + 'são 4 respostas seguidas com a mesma letra.');
+            const tamanhos = textos.map(t => t.length);
+            const outros = tamanhos.filter((_, j) => j !== indice);
+            if (tamanhos[indice] > 20 && tamanhos[indice] - Math.max(...outros) >= 6) longas++;
+        }
+    });
+
+    contagem.forEach((total, i) => {
+        if (blocos.length === 30 && (total < 5 || total > 10)) erros.push('A letra ' + letras[i] + ' é a certa em ' + total + ' questões. Use de 6 a 9.');
+    });
+    if (longas > 3) erros.push('A alternativa certa é claramente a mais longa em ' + longas + ' questões. Equilibre os tamanhos.');
+
+    const aviso = document.getElementById('avisoMotor');
+    if (erros.length === 0) {
+        aviso.remove();
+        window.PAGINA_OK = true;
+        return;
+    }
+    const lista = erros.slice(0, 25).map(e => '<li>' + e.replace(/</g, '&lt;') + '</li>').join('');
+    aviso.innerHTML = '<strong>⚠️ A página precisa de correção. Não envie aos alunos.</strong><br>Copie esta lista, cole no Gemini e peça para corrigir só estes itens:<ol style="margin:8px 0 0 20px;">' + lista + '</ol>';
+}
+
+verificarPagina();
+</script>
+</body>
+</html>
