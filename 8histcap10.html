@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ZONA 1 INICIO: TITULO DA ABA -->
+<title>Fim do Império 8º Ano - Promover</title>
+<!-- ZONA 1 FIM -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- BLOCO TRAVADO: CSS DO MOTOR. COPIE IGUAL. -->
+<style id="css-motor">
+:root {
+    --border-color: #000000;
+    --white: #FFFFFF;
+    --theme-text-active: #FFFFFF;
+    --correct-bg: #D1FAE5;
+    --correct-border: #059669;
+    --wrong-bg: #FFE4E6;
+    --wrong-border: #BE123C;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color);
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; padding-bottom: 100px;
+    background-image: linear-gradient(var(--theme-light) 1px, transparent 1px), linear-gradient(90deg, var(--theme-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+.shake-effect { animation: shake 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.pulse-effect { animation: pulse 1s infinite; display: inline-block; }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); color: var(--theme-contrast); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); color: var(--theme-contrast); }
+    100% { transform: scale(1); }
+}
+.logo-header { width: 100%; max-width: 600px; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px 0; }
+.css-logo { font-size: 1.6rem; font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -1px; border: 3px solid var(--border-color); padding: 8px 20px; border-radius: 12px; background: var(--theme-dark); box-shadow: 4px 4px 0px var(--theme-contrast); text-align: center; margin-bottom: 15px; }
+h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-color); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); text-align: center; }
+.subtitle { font-size: 0.95rem; color: var(--theme-dark); font-weight: 600; text-align: center;}
+.container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.toggle-container { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 50px; padding: 4px; display: flex; margin-bottom: 10px; box-shadow: 3px 3px 0px var(--border-color); }
+.toggle-btn { flex: 1; border: none; background: none; padding: 12px 0; border-radius: 40px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--theme-dark); cursor: pointer; transition: all 0.3s ease; }
+.toggle-btn.active { background-color: var(--theme-dark); color: var(--theme-text-active); box-shadow: 0px 2px 5px rgba(0,0,0,0.2); }
+.view-section { display: none; animation: fadeIn 0.4s ease; flex-direction: column; gap: 20px; }
+.search-container { position: relative; width: 100%; }
+.search-input { width: 100%; padding: 15px 20px 15px 50px; border: 2px solid var(--border-color); border-radius: 50px; background-color: var(--white); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-color); box-shadow: 4px 4px 0px var(--border-color); outline: none; transition: all 0.2s ease; }
+.search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; opacity: 0.7; }
+#no-results { text-align: center; color: var(--theme-dark); font-weight: 600; display: none; }
+.content-group { display: flex; flex-direction: column; gap: 12px; }
+.section-badge { display: inline-block; padding: 8px 16px; background-color: var(--theme-dark); color: var(--white); font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); text-transform: uppercase; align-self: flex-start; margin-bottom: 5px; }
+.theory-box { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background-color: var(--white); border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); font-weight: 500; font-size: 0.95rem; line-height: 1.6; position: relative; overflow: hidden; gap: 15px; }
+.theory-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: var(--theme-contrast); border-right: 2px solid var(--border-color); }
+.theory-box h3 { font-size: 1.2rem; font-weight: 900; color: var(--theme-dark); margin-bottom: 5px; border-bottom: 2px solid var(--theme-light); padding-bottom: 5px; display: flex; align-items: center; gap: 8px;}
+.visual-area { background: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 8px; padding: 15px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; font-weight: bold; font-size: 1.5rem; color: var(--theme-contrast); text-align: center; }
+.highlight-box { background-color: #E0F2FE; border-left: 4px solid var(--theme-contrast); padding: 15px; border-radius: 6px; font-size: 0.9rem; color: #075985; }
+.highlight-box.warning { background-color: #FEF2F2; border-left-color: #BE123C; color: #881337; }
+.difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+.dif-facil { background: #D1FAE5; color: #065F46; }
+.dif-medio { background: #FEF08A; color: #713F12; }
+.dif-dificil { background: #FECACA; color: #7F1D1D; }
+.question-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 5px; margin-bottom: 20px; white-space: nowrap; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.question-map::-webkit-scrollbar { display: none; }
+.map-dot { min-width: 35px; height: 35px; border: 2px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--theme-dark); background: white; cursor: pointer; transition: all 0.2s; }
+.map-dot.active { background-color: var(--theme-dark); color: white; box-shadow: 2px 2px 0px var(--theme-contrast); transform: scale(1.1); }
+.map-dot.answered-correct { background-color: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-border); }
+.map-dot.answered-wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-border); }
+.option-btn { display: flex; align-items: center; width: 100%; padding: 16px; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.1s ease; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; color: var(--text-color); }
+.option-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--theme-contrast); border-color: var(--theme-dark); }
+.opt-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-color); margin-right: 15px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; background: var(--theme-light); color: var(--theme-dark); }
+.option-btn.correct { background-color: var(--correct-bg); border-color: var(--correct-border); box-shadow: 2px 2px 0px var(--correct-border); }
+.option-btn.correct .opt-circle { background-color: var(--correct-border); color: white; border-color: var(--correct-border); }
+.option-btn.wrong { background-color: var(--wrong-bg); border-color: var(--wrong-border); opacity: 0.9; box-shadow: none; }
+.option-btn.wrong .opt-circle { background-color: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+.option-btn.disabled { pointer-events: none; opacity: 0.7; }
+.feedback-box { display: block; margin-top: 20px; background-color: #FAFAFA; border: 2px dashed var(--theme-dark); border-radius: 12px; padding: 20px; animation: slideUp 0.3s ease-out; }
+.feedback-title { font-weight: 900; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 10px; display:flex; align-items:center; gap:8px; color: var(--theme-dark); }
+.feedback-item { margin-bottom: 8px; font-size: 0.85rem; padding-left: 10px; border-left: 3px solid #CBD5E1; line-height: 1.5; color: #0F172A; }
+.feedback-item.correct-opt { border-left-color: var(--correct-border); font-weight: 700; color: var(--correct-border); background: var(--correct-bg); padding: 10px; border-radius: 0 6px 6px 0; }
+.feedback-item.wrong-opt { border-left-color: var(--wrong-border); color: #7F1D1D; }
+.result-card { background: white; border: 3px solid var(--border-color); border-radius: 20px; padding: 30px; box-shadow: 6px 6px 0px var(--border-color); margin-bottom: 30px; text-align: center; }
+.stars-container { font-size: 3.5rem; margin: 10px 0; letter-spacing: 5px; }
+.percentage-big { font-size: 4.5rem; font-weight: 900; color: var(--theme-dark); line-height: 1; margin: 10px 0; text-shadow: 3px 3px 0px var(--theme-contrast); }
+.btn-action { width: 100%; padding: 18px; background-color: var(--theme-dark); color: white; border: 3px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 4px 4px 0px var(--theme-contrast); transition: all 0.1s; text-transform: uppercase; margin-top: 20px; }
+.btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--theme-contrast); }
+.quiz-footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--bg-color); border-top: 3px solid var(--border-color); padding: 15px 20px; display: none; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-btn { padding: 12px 24px; border-radius: 8px; font-weight: 800; border: 2px solid var(--border-color); cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); font-family: 'Poppins', sans-serif; text-transform: uppercase;}
+.btn-next { background-color: var(--theme-dark); color: white; }
+.btn-prev { background-color: white; color: var(--text-color); }
+.nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.feedback-box { scroll-margin-top: 12px; scroll-margin-bottom: 90px; }
+.question-map { scroll-margin-top: 8px; }
+td, th { padding: 6px 8px; }
+#bancoQuestoes { display: none; }
+.visual-area.texto { font-size: 0.95rem; flex-direction: column; gap: 8px; }
+.tabela { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+.tabela th { background: var(--theme-light); }
+.tabela th, .tabela td { border: 1px solid var(--border-color); }
+.lista { padding-left: 20px; }
+.desenho { width: 100%; max-width: 420px; height: auto; display: block; margin: 10px auto; }
+.d-cor1 { fill: var(--theme-dark); }
+.d-cor2 { fill: var(--theme-contrast); }
+.d-cor3 { fill: var(--theme-medium); }
+.d-fundo { fill: var(--theme-light); stroke: var(--text-color); stroke-width: 2; }
+.d-linha { fill: none; stroke: var(--text-color); stroke-width: 2; }
+.d-texto { fill: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; }
+</style>
+<!-- ZONA 2 INICIO: CORES E CSS EXTRA -->
+<style id="css-tema">
+:root {
+    --bg-color: #EFF6FF;
+    --text-color: #0F172A;
+    --theme-light: #DBEAFE;
+    --theme-medium: #60A5FA;
+    --theme-dark: #1E3A8A;
+    --theme-contrast: #B45309;
+    --theme-accent: #2563EB;
+}
+</style>
+<!-- ZONA 2 FIM -->
+</head>
+<body>
+<div id="avisoMotor" style="display:block; max-width:600px; width:100%; margin:0 auto 16px; padding:14px; background:#FFE4E6; color:#881337; border:3px solid #BE123C; border-radius:12px; font-family:sans-serif; font-size:15px; font-weight:600; line-height:1.5;">⚠️ Este arquivo está incompleto ou com erro no código. Não envie aos alunos. Peça ao Gemini para gerar o arquivo completo de novo.</div>
+<div class="container">
+    <header class="logo-header">
+        <div class="css-logo"><span class="pulse-effect">🚀</span> PROMOVER</div>
+        <!-- ZONA 3 INICIO: CABECALHO -->
+        <h1>História – 8º&nbsp;Ano</h1>
+        <p class="subtitle">O Fim da Escravidão e a Queda do Império</p>
+        <!-- ZONA 3 FIM -->
+    </header>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" id="btnExp" onclick="setMode('explanation')">📘 Teoria</button>
+        <button class="toggle-btn" id="btnPrac" onclick="setMode('practice')">🧠 Prática (30)</button>
+    </div>
+
+    <div id="viewExplanation" class="view-section" style="display: flex;">
+        <div class="search-container">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" aria-label="Pesquisar conteúdo" placeholder="Pesquisar conceito...">
+        </div>
+        <div id="no-results"><p>😕 Termo não encontrado.</p></div>
+
+        <!-- ZONA 4 INICIO: TEORIA -->
+        <div class="content-group">
+            <span class="section-badge">1. O Segundo Reinado e o Fim do Tráfico</span>
+            <div class="theory-box">
+                <h3>☕ A Economia e a Pressão Inglesa</h3>
+                <p>No <strong>Segundo Reinado (1840-1889)</strong>, sob o comando do imperador D. Pedro II, a economia brasileira girava fortemente em torno da produção de <strong>café</strong>. O plantio acontecia no Vale do Paraíba e no Oeste Paulista, apoiado de forma total no intenso trabalho escravo.</p>
+                <div class="highlight-box"><strong>Detalhe:</strong> A Inglaterra pressionou duramente pelo fim do tráfico de africanos porque lucrava mais com o trabalho livre, buscando ampliar o seu mercado consumidor para os produtos industrializados que vendia.</div>
+                <p>Em 1845, a Inglaterra aprovou o <strong>Bill Aberdeen</strong>, uma lei rígida que autorizou a poderosa Marinha inglesa a invadir, perseguir e prender navios negreiros pelo oceano.</p>
+                <p>Mesmo com o fim oficial do tráfico externo posterior, o império brasileiro manteve a sua produção comprando pessoas cativas em massa do Norte e Nordeste brasileiro para as grandes lavouras de café no Sudeste. Esse cruel comércio ficou conhecido como <strong>tráfico interno</strong>.</p>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">2. As Leis Abolicionistas e a Terra</span>
+            <div class="theory-box">
+                <h3>📜 As Leis a caminho do Fim</h3>
+                <p>O longo caminho para a abolição foi marcado por diversas leis:</p>
+                <ul class="lista">
+                    <li><strong>Lei Feijó (1831):</strong> Proibiu o tráfico negreiro, mas a lei não pegou. Ficou famosa como uma "lei para inglês ver".</li>
+                    <li><strong>Lei Eusébio de Queirós (1850):</strong> Extinguiu oficialmente e de fato o violento tráfico pelo oceano Atlântico.</li>
+                    <li><strong>Lei do Ventre Livre (1871):</strong> Filhos de escravizadas nasceriam livres dali para frente, porém trabalhavam de graça para o senhor até completarem 21 anos.</li>
+                    <li><strong>Lei dos Sexagenários (1885):</strong> Liberação dos idosos maiores de 60 anos (eram raros e não tinham forças para trabalhar mais).</li>
+                    <li><strong>Lei Áurea (1888):</strong> Em 13 de maio, a princesa Isabel finalmente assinou a lei extinguindo a escravidão brasileira sem pagar indenizações.</li>
+                </ul>
+                <svg class="desenho" viewBox="0 0 320 90" role="img" aria-label="Linha do tempo: 1850 Fim do Tráfico, 1871 Ventre Livre, 1888 Lei Áurea">
+                    <line class="d-linha" x1="20" y1="45" x2="300" y2="45"/>
+                    <circle class="d-cor1" cx="60" cy="45" r="7"/>
+                    <circle class="d-cor2" cx="160" cy="45" r="7"/>
+                    <circle class="d-cor1" cx="260" cy="45" r="7"/>
+                    <text class="d-texto" x="60" y="25" text-anchor="middle">1850</text>
+                    <text class="d-texto" x="160" y="25" text-anchor="middle">1871</text>
+                    <text class="d-texto" x="260" y="25" text-anchor="middle">1888</text>
+                    <text class="d-texto" x="60" y="65" text-anchor="middle" style="font-size:10px;">Sem Tráfico</text>
+                    <text class="d-texto" x="160" y="65" text-anchor="middle" style="font-size:10px;">Ventre Livre</text>
+                    <text class="d-texto" x="260" y="65" text-anchor="middle" style="font-size:10px;">Áurea</text>
+                </svg>
+                <h3>🏞️ A Lei de Terras (1850)</h3>
+                <p>Criada no mesmo ano do fim do tráfico, determinou que ninguém mais conseguiria terra a não ser pagando altos valores. Com isso, <strong>libertos e imigrantes pobres não conseguiam comprar chão</strong>, amarrando sua mão de obra nas plantações da elite (os latifúndios).</p>
+            </div>
+        </div>
+
+        <div class="content-group">
+            <span class="section-badge">3. Imigração, Racismo e a Queda</span>
+            <div class="theory-box">
+                <h3>🌍 Embranquecimento e os Imigrantes</h3>
+                <p>Faltando mão de obra, os fazendeiros incentivaram a entrada maciça de <strong>imigrantes europeus</strong>, pagando suas viagens sob a promessa de trabalho (o sistema de colonato). </p>
+                <div class="highlight-box warning"><strong>Cuidado:</strong> Existia o forte interesse racista do governo na teoria falha do "embranquecimento" populacional, visando substituir o povo negro. Assim, o liberto que sofreu pela coroa amargou o escanteio e a total pobreza, gerando profundas feridas abertas até hoje.</div>
+                <h3>✊ A Pressão Popular Abolicionista</h3>
+                <p>O Movimento Abolicionista era muito forte e ativo, envolvendo a imprensa, o povo e intelectuais notáveis como Joaquim Nabuco, Luís Gama e José do Patrocínio. A província do <strong>Ceará</strong> realizou greves com o jangadeiro <strong>Dragão do Mar</strong> e conseguiu sua abolição pioneira em 1884.</p>
+                <h3>👑 O Fim de um Império</h3>
+                <p>O governo de D. Pedro II derreteu nos anos seguintes ao som de críticas variadas:</p>
+                <ul class="lista">
+                    <li><strong>Questão Religiosa:</strong> O governo puniu severamente bispos que atacaram a maçonaria. A Igreja Católica ficou irada e se isolou.</li>
+                    <li><strong>Questão Militar:</strong> Oficiais voltaram da Guerra do Paraguai sentindo-se esquecidos, aliando-se logo ao projeto republicano.</li>
+                    <li><strong>Barões do Café:</strong> Sem cativos e muito irritados com a falta de indenização estatal, eles rasgaram a bandeira de D. Pedro.</li>
+                </ul>
+                <p>Sem qualquer apoio sólido da elite e das Forças Armadas, a monarquia sucumbiu. Em <strong>15 de novembro de 1889</strong>, o Marechal Deodoro da Fonseca proclamou a República.</p>
+            </div>
+        </div>
+        <!-- ZONA 4 FIM -->
+
+        <button class="btn-action" onclick="setMode('practice')">
+            Iniciar Diagnóstico (30 Q) ➜
+        </button>
+    </div>
+
+    <div id="viewPractice" class="view-section">
+        <div style="margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 12px; border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color);">
+            <h2 style="color:var(--theme-dark); font-weight:900; margin-bottom: 5px;">A Prova de Fogo</h2>
+            <p style="color: #0F172A; font-size: 0.95rem; font-weight:600;">30 questões rigorosas. Acerte <strong>80% (24/30)</strong> para provar seu domínio. Leia a correção de cada erro!</p>
+        </div>
+        <div class="question-map" id="qMap"></div>
+        <div id="quizContainer" style="margin-bottom: 100px;"></div>
+    </div>
+
+    <div id="viewResult" class="view-section">
+        <div class="result-card">
+            <h2 style="font-weight:900; text-transform:uppercase;">Relatório Final</h2>
+            <div class="stars-container" id="finalStars">⭐⭐⭐</div>
+            <div class="percentage-big" id="finalPercent">0%</div>
+            <p style="font-size:1.2rem; font-weight:700; color:#555;" id="finalScoreText">Você acertou 0 de 30</p>
+            <div id="review-container"></div>
+        </div>
+        <div id="action-buttons"></div>
+    </div>
+
+    <!-- ZONA 5 INICIO: 30 QUESTOES -->
+    <section id="bancoQuestoes" hidden>
+        <!-- FÁCEIS (1 a 10) -->
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual foi o principal produto da economia brasileira durante o Segundo Reinado?</div>
+            <div class="alternativa certa">
+                <div class="opcao">O café</div>
+                <div class="porque">Foi cultivado no Vale do Paraíba e depois no Oeste Paulista.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A cana-de-açúcar</div>
+                <div class="porque">O açúcar foi o foco colonial, o Segundo Reinado foi do café.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O pau-brasil</div>
+                <div class="porque">Foi o primeiro produto de 1500, não a base do Império.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A mineração</div>
+                <div class="porque">O auge do ouro ocorreu no século XVIII, antes do Império.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O que a Lei Feijó, de 1831, determinava no papel?</div>
+            <div class="alternativa">
+                <div class="opcao">O fim oficial da monarquia</div>
+                <div class="porque">A República só foi proclamada muito depois, em 1889.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">A proibição do tráfico africano</div>
+                <div class="porque">Declarou livres os recém-chegados, mas não foi cumprida.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A doação de terras a ex-escravizados</div>
+                <div class="porque">O Império jamais adotou políticas de doação de terras.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A expulsão dos imigrantes</div>
+                <div class="porque">O governo imperial passou a incentivar a imigração europeia.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual país europeu mais pressionou o Brasil para abolir o tráfico de africanos?</div>
+            <div class="alternativa">
+                <div class="opcao">França</div>
+                <div class="porque">A França não liderou essa pressão econômica no séc XIX.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Portugal</div>
+                <div class="porque">Portugal lucrava também com o comércio escravista anterior.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Inglaterra</div>
+                <div class="porque">Lucrava com o trabalho livre e desejava mercado consumidor.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Espanha</div>
+                <div class="porque">A Espanha estava passando por diferentes crises na época.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Como ficou conhecida a lei de 1845 que autorizava a Marinha inglesa a prender navios negreiros?</div>
+            <div class="alternativa">
+                <div class="opcao">Lei Eusébio de Queirós</div>
+                <div class="porque">Essa foi a lei brasileira de 1850 contra o tráfico atlântico.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Lei de Terras</div>
+                <div class="porque">Regulou a posse de terras no Brasil, exigindo compra cara.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Manifesto Republicano</div>
+                <div class="porque">Foi um documento político pedindo o fim da monarquia.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Bill Aberdeen</div>
+                <div class="porque">Foi o ato inglês que gerou forte repressão aos navios.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O que determinou a Lei do Ventre Livre, assinada em 1871?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Liberdade aos filhos de escravizadas</div>
+                <div class="porque">Eles nasceriam livres a partir daquela data em específico.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Liberdade a escravizados doentes</div>
+                <div class="porque">Nenhuma lei focava em conceder liberdade por doenças.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fim imediato do cativeiro no Brasil</div>
+                <div class="porque">Isso só ocorreu quase duas décadas depois com a Lei Áurea.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Indenização aos africanos</div>
+                <div class="porque">O Estado não indenizou as vítimas da escravidão.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Quem assinou a Lei Áurea em 13 de maio de 1888?</div>
+            <div class="alternativa">
+                <div class="opcao">Dom Pedro II</div>
+                <div class="porque">Ele estava em viagem; sua filha, princesa, assumiu o trono.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Princesa Isabel</div>
+                <div class="porque">Ela era a regente do Brasil e assinou a abolição oficial.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Marechal Deodoro</div>
+                <div class="porque">Ele proclamou a República, não liderou assinatura abolicionista.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Joaquim Nabuco</div>
+                <div class="porque">Ele foi grande líder abolicionista, mas não era governante.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual foi a província brasileira pioneira a abolir a escravidão, antes mesmo de 1888?</div>
+            <div class="alternativa">
+                <div class="opcao">Rio de Janeiro</div>
+                <div class="porque">Coração do império, relutou bastante em abolir a escravidão.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">São Paulo</div>
+                <div class="porque">Cafeicultores de lá precisavam muito da forte mão de obra.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ceará</div>
+                <div class="porque">Aboliu em 1884, antecipando em quatro anos a lei nacional.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Minas Gerais</div>
+                <div class="porque">Sua enorme população escrava só foi libertada em 1888.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Qual grupo liderou com força a insatisfação armada com a monarquia após a Guerra do Paraguai?</div>
+            <div class="alternativa">
+                <div class="opcao">Os Barões do Café</div>
+                <div class="porque">Eles eram civis poderosos e não tropas militares de farda.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O clero católico</div>
+                <div class="porque">Eles tiveram um grande atrito, mas a revolta armada foi de oficiais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os imigrantes</div>
+                <div class="porque">Eram civis trabalhando exaustos no campo buscando sobreviver.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Os militares</div>
+                <div class="porque">Retornaram fortalecidos mas sentiram-se desvalorizados.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">Que documento de 1870 criticava abertamente a monarquia, pedia mudanças e fomentava o novo regime?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Manifesto Republicano</div>
+                <div class="porque">Criticava o forte voto restrito e o grande poder imperial.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Lei de Terras</div>
+                <div class="porque">Essa tratou inteiramente da compra de latifúndios no Brasil.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Bill Aberdeen</div>
+                <div class="porque">Ato dos ingleses ordenando a caçada aberta a navios negreiros.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Carta de Alforria</div>
+                <div class="porque">Era documento local, individual, permitindo fuga do cativeiro.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Fácil">
+            <div class="enunciado">O que foi o modelo conhecido como "colonato" no Brasil do século XIX?</div>
+            <div class="alternativa">
+                <div class="opcao">Trabalho indígena na Amazônia</div>
+                <div class="porque">Colonato operou nas famosas lavouras ricas focadas em café.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Trabalho assalariado imigrante</div>
+                <div class="porque">Recebiam a promessa de salário nas ricas fazendas de café.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Escravidão disfarçada no nordeste</div>
+                <div class="porque">A principal força eram brancos europeus trazidos ao sudeste.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Arrendamento para a marinha militar</div>
+                <div class="porque">Sua natureza era cível e privada em fazendas longe dos portos.</div>
+            </div>
+        </div>
+
+        <!-- MÉDIAS (11 a 20) -->
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Após a proibição do tráfico atlântico em 1850, de onde vinham os novos escravizados para as ricas fazendas de São Paulo?</div>
+            <div class="alternativa">
+                <div class="opcao">De perigosos presídios europeus</div>
+                <div class="porque">Não houve comércio escravista vindo da forte região da Europa.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Da caça a nativos no Sul gelado</div>
+                <div class="porque">A elite contava com uma enorme população de cativos existente.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Do grande comércio com o Nordeste</div>
+                <div class="porque">Com sua própria economia enfraquecida, venderam aos paulistas.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">De grandes leilões nas frotas asiáticas</div>
+                <div class="porque">A enorme e rica fonte local era o tráfico negreiro interno no país.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Por qual importante razão a Lei dos Sexagenários (1885) teve pouco impacto social ao tentar libertar os escravizados?</div>
+            <div class="alternativa">
+                <div class="opcao">Libertava apenas bebês e filhos</div>
+                <div class="porque">A lei específica que tratou dos recém-nascidos era a Ventre Livre.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Pagava valores muito simbólicos</div>
+                <div class="porque">A crítica à lei não residiu no preço da alforria paga ao governo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Devolvia as passagens de navio deles</div>
+                <div class="porque">A cruel lei libertava velhos doentes, mas não promovia retornos.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Idosos exaustos não duravam até os 60 anos</div>
+                <div class="porque">Pela dura miséria da violência escrava, morrer cedo era a regra.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">A Questão Religiosa (1872-1875) foi um conflito que ajudou muito a desgastar o Império. Qual foi a sua causa central?</div>
+            <div class="alternativa certa">
+                <div class="opcao">A prisão dos bispos inimigos da maçonaria</div>
+                <div class="porque">D. Pedro II interveio duramente contra decisões dos bispos lá.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A grande proibição total da missa católica</div>
+                <div class="porque">A religião da coroa ainda continuava forte sendo a base do povo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O fechamento dos grandes asilos clericais</div>
+                <div class="porque">Não houve esse foco punitivo do Estado imperial sobre as caridades.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O forte batismo obrigatório dos republicanos</div>
+                <div class="porque">O desentendimento se firmou em ordens do Vaticano ignoradas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Por qual principal motivo os ricos barões do café deixaram rapidamente de apoiar a monarquia na reta final em 1888?</div>
+            <div class="alternativa">
+                <div class="opcao">Forte taxação da colheita cafeeira final</div>
+                <div class="porque">O mercado do lucro cafeeiro continuava intenso pagando normal.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Perda de posses e nenhuma indenização legal</div>
+                <div class="porque">Com a abolição imediata da Lei Áurea, sofreram calote do império.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Obrigação dura no exército paraguaio vizinho</div>
+                <div class="porque">Os fazendeiros não enfrentavam severas ordens para pegar na arma.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Transferência da grande capital carioca real</div>
+                <div class="porque">A grande transição regional de Brasília foi muito tempo após isso.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Quem era conhecido popularmente como Dragão do Mar e por qual feito grandioso foi marcado na abolição do Ceará?</div>
+            <div class="alternativa">
+                <div class="opcao">Foi um poeta negro de livros famosos no Rio</div>
+                <div class="porque">O famoso e abolicionista poeta foi Castro Alves, não cearense lá.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Feroz quilombola em montanhas escondidas</div>
+                <div class="porque">Ele operava as jangadas nos ancoradouros nordestinos costeiros.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Jangadeiro que barrou os grandes embarques</div>
+                <div class="porque">Realizou forte greve no litoral cortando rotas negreiras locais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Militar inglês da perseguição nas águas fundas</div>
+                <div class="porque">Era brasileiro humilde cearense unindo frentes muito poderosas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Como os grandes senhores rurais distorceram a Lei do Ventre Livre para continuar obtendo altas vantagens econômicas?</div>
+            <div class="alternativa">
+                <div class="opcao">Exportando os adultos idosos livres nas rotas</div>
+                <div class="porque">A lei focava inteiramente no bebê que acabara de nascer da escrava.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Cobrando aluguel de cada senzala lotada lá</div>
+                <div class="porque">Eles nem ofertavam condições aos infantes de moradia melhor cobrada.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Cancelando totalmente as doações das fazendas</div>
+                <div class="porque">Isso ocorreu por leis da Terra distantes e muito elitistas na época.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Prendendo os cativos em trabalho até os 21 anos</div>
+                <div class="porque">Recusando o pagamento, sugavam todo o trabalho forte da juventude.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">O que historicamente passou a significar a forte expressão popular "lei para inglês ver" na dura época do Império?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Lei criada apenas de enfeite, sem o poder de fato</div>
+                <div class="porque">A lei Feijó que vetou o horror marítimo foi desrespeitada abertamente.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Documento legal imposto por generais de fora ali</div>
+                <div class="porque">Eram papéis internos formulados nos próprios porões nacionais falhos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Acordo aduaneiro proibindo a forte venda do café</div>
+                <div class="porque">O foco não residia na planta comercial, mas sim em tráficos de escravos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Uma lei militar exigindo forte alistamento em paz</div>
+                <div class="porque">Se referia ao escambo dissimulado humano do período diplomático fraco.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">O que foi duramente criticado na Lei Áurea por muitos intelectuais já no momento forte da sua assinatura festiva?</div>
+            <div class="alternativa">
+                <div class="opcao">O atraso nos repasses das quantias da indenização</div>
+                <div class="porque">A crítica progressista abominava pagar quem explorava, apoiando calotes.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O completo e imenso esquecimento social dos libertos</div>
+                <div class="porque">Eles foram jogados fora às ruas desprovidos de direitos ou ajuda básica.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A grande exclusividade de alcance urbano apenas nela</div>
+                <div class="porque">Ela servia nacionalmente, sua profunda mancha era de exclusão social.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A permissão secreta do forte tráfico atlântico voltar</div>
+                <div class="porque">Na época, esse grande pesadelo de travessia cruel não foi liberado mais.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Por que o famoso movimento abolicionista se consolidou como tão incômodo e potente contra a firme base da escravidão?</div>
+            <div class="alternativa">
+                <div class="opcao">Pois operava com imenso exército secreto pago ali</div>
+                <div class="porque">A causa andou alicerçada em grandes movimentos populares e jornalismo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Sendo o plano de oficiais veteranos do Paraguai duro</div>
+                <div class="porque">Eles debatiam república forte, mas os ativistas vinham de mil setores.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Uniu populares, resistência dos quilombos e a imprensa</div>
+                <div class="porque">Era causa civil forte, espalhando discursos potentes contra o mal feito.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Trabalhou focado na importação forte de metralhadoras</div>
+                <div class="porque">Agiram na quebra do pacto rural de silêncio promovendo as fáceis fugas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Médio">
+            <div class="enunciado">Qual papel essencial o famoso Marechal Deodoro da Fonseca exerceu ao acordar em novembro de 1889 na grande crise final?</div>
+            <div class="alternativa">
+                <div class="opcao">Proteger firmemente Pedro II com canhões velozes fardados</div>
+                <div class="porque">O lado tomado pelo comandante e oficial foi na oposição e derrubada.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Assinar as penas duras dos grandes libertos revolucionários</div>
+                <div class="porque">A derrubada foi contra as amarras militares velhas, não populares pretos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Retomar imediatamente posses com indenização de café limpo</div>
+                <div class="porque">Eles agiram alinhados, contudo sua meta era derrubar governo imperial total.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Comandar e deflagrar o golpe oficial derrubando a monarquia</div>
+                <div class="porque">Ele foi o enorme líder do levante proclamando em seguida nova República pura.</div>
+            </div>
+        </div>
+
+        <!-- DIFÍCEIS (21 a 30) -->
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Analisando a Lei de Terras de 1850, percebemos um forte mecanismo cruel de controle. Como ela encurralou o trabalhador e favoreceu só os grandes donos de fazendas da época?</div>
+            <div class="alternativa certa">
+                <div class="opcao">Tornando a grande posse ilegal e livre bloqueada, exigindo altos recursos</div>
+                <div class="porque">Sem acesso à terra cara, o povão pobre precisava trabalhar para os ricos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Proibindo totalmente doações gratuitas a grandes condes escravistas fortes</div>
+                <div class="porque">A lei visava apenas travar o pequeno produtor pobre sem grandes recursos lá.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Criando regras brandas para regular vastas porções de solo a preços módicos</div>
+                <div class="porque">Foi totalmente inverso, encarecendo brutalmente os meios legais de sustento.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Dividindo de imediato partes valiosas para recém imigrantes rurais vizinhos</div>
+                <div class="porque">Os latifúndios enormes intocados jamais seriam fatiados ao povo humilde ali.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">O que explica a absurda contradição brasileira: o fim do tráfico atlântico forçado pelos ingleses em 1850 em contrapartida ao duradouro crescimento econômico da exploração cafeeira ali?</div>
+            <div class="alternativa">
+                <div class="opcao">O povo substituiu as grandes colheitas pesadas usando indígenas amarrados nativos</div>
+                <div class="porque">A forte grande mão de obra contínua pesada baseava-se em matriz escravizada negra.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Os fortes coronéis passaram a sugar enorme tráfico negreiro interno das regiões fracas</div>
+                <div class="porque">Eles compravam pessoas do nordeste desesperado, escapando da interdição inglesa.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os trabalhadores braçais passaram a receber bons salários em grandes parcerias rurais</div>
+                <div class="porque">Esse modelo tentou existir mas falhou cruelmente por calotes violentos aos imigrados.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">As novas colheitas mecânicas modernas agilizaram processos lentos reduzindo a dor escrava</div>
+                <div class="porque">A colheita sempre dependeu de muita dor e sangue, não de peças e fortes polias inglesas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">A forte teoria de "embranquecimento" moldou as regras do império focando imigrações rurais europeias em São Paulo. O que esse perverso projeto escancarou a longo prazo na sociedade livre nacional?</div>
+            <div class="alternativa">
+                <div class="opcao">O ódio fatal exclusivo e puramente contra os italianos nas roças coloniais distantes locais</div>
+                <div class="porque">A pesada aversão e desvantagem operada partia fortemente de cima sobre negros libertos.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">A grande rejeição estatal focada em impedir navios italianos portando papéis do trabalho ali</div>
+                <div class="porque">O próprio alto império financiava os custos para que enchessem o campo de brancos lá fora.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">O forte racismo institucional em escantear a massa negra das vagas remuneradas fáceis das vilas</div>
+                <div class="porque">As pessoas escravizadas ficaram abandonadas sem acesso rápido a ofícios bons nas urbes.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O triste fracasso retumbante na adaptação do ex-cativo ao clima europeu invernal severo do império</div>
+                <div class="porque">As questões e desvantagens de empregabilidade derivavam e vinham só de chagas sociais abertas.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Pode-se afirmar seriamente que a abrupta e violenta grande queda e encerramento imposto ao Segundo Reinado imperial constituiu uma real revolução forte do povo das cidades apoiada pelos libertos ali?</div>
+            <div class="alternativa">
+                <div class="opcao">Com absoluta certeza, já que ex-escravizados indignados atearam fogueiras nos lindos paços caros</div>
+                <div class="porque">A população comum dormiu súdita e acordou na República desconhecendo planos e acordos obscuros.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Correto afirmar, devido aos inúmeros manifestos longos de revoltas operárias fortes exigindo voto</div>
+                <div class="porque">Os civis operários não participaram grandemente coordenando ações bélicas nesse duro embate lá atrás.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Negativo, tratou-se apenas de mera transferência papal comandada de dentro dos altos altares em Roma</div>
+                <div class="porque">Não foi puramente clerical a faísca da explosão; o clero aborrecido sequer encabeçou ataques finais ali.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Não, configurou-se um verdadeiro ato rápido elitizado liderado por altas cúpulas armadas sem as massas</div>
+                <div class="porque">Formou-se um forte golpe de oficiais militares aliados à burguesia ofendida de grandes fazendas em 1889.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">No que tangencia as drásticas transformações laborais logo depois das grandes e sonhadas leis abolicionistas assinadas, como reagiu e comportou-se de pronto a rica e farta elite dona das lavouras?</div>
+            <div class="alternativa">
+                <div class="opcao">Concordaram e distribuíram grandes prêmios bonificados partilhando ricos dotes valiosos da poupança</div>
+                <div class="porque">Os endinheirados e cruéis antigos barões focaram-se na retenção integral de imensas posses seguras ricas.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Rechaçaram oferecer vínculos trabalhistas dignos para seus ex-servos apelando forte por imigrantes frios</div>
+                <div class="porque">As fortes ideias preconceituosas da fase impeliram chefões em negar vagas decentes às grandes vítimas ali.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Pressionaram felizes e rápido a coroa na tentativa de repassar glebas fartas gigantes gratuitas de coração</div>
+                <div class="porque">Jamais existiu mobilização solidária filantrópica dos nobres em partilhar os seus oásis aos pobres.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Fecharam rapidamente portões enormes rurais e partiram para lucrar nos shoppings da urbanidade em crise</div>
+                <div class="porque">O campo e os grandes plantios de café verde ainda regiam ditando as polpudas receitas nos bolsos antigos.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Muitas vezes esquecida ou ofuscada pelo ato nobre dos velhos poetas finos nas tribunas, qual valiosa contribuição ativa interna vinha frequentemente de corajosos grandes revoltosos abolicionistas diretos?</div>
+            <div class="alternativa">
+                <div class="opcao">Fundação pacífica e demorada de grandes sindicatos patronais puros com juízes limpos defendendo o bom povo</div>
+                <div class="porque">Lutas no século XIX dependiam de ferramentas agressivas e rápidas, não apenas da lei pacífica cega.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Promoveram leilões de joias finas da majestade pagando a libertação em cartórios grandes caros nas grandes avenidas</div>
+                <div class="porque">O método pacífico era lento; a ação direta incluía amparar esconderijos e o caos rural gigante ali.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Atuação encoberta perigosa instigando e protegendo dezenas de imensas grandes fugas coletivas nas roças locais diárias</div>
+                <div class="porque">Redes secretas estimulavam escravizados ao combate e refúgio direto, quebrando a economia escravista.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Invenção imediata de fortes explosivos destruindo inteiramente estradas férreas federais de São Paulo parando safras secas</div>
+                <div class="porque">A resistência popular focava na libertação das correntes e refúgios locais, e não destruir pontes.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">As dolorosas marcas presentes nas extremas favelas confirmam fortes acusações modernas em cima dos velhos e inoperantes textos e parágrafos cegos da comemorada Lei Áurea. Qual grande e terrível omissão central desmascara as suas alegrias cívicas comemorativas de festa?</div>
+            <div class="alternativa">
+                <div class="opcao">A forte blindagem intocável permitindo escravizar severos grandes homens livres de pura origem índia bravia na rica mata ali</div>
+                <div class="porque">O decreto apenas mirou no cativeiro interno; o abandono social das etnias negras durou muito tempo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Manteve intacta e duradoura a antiga autorização cruel e desumana comercial internacional permitindo compras imensas diárias</div>
+                <div class="porque">A grande proibição magna do infame comércio negreiro global pelo mar foi decretada décadas atrás ali.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Relegou severamente os fortes e ricos coronéis a imensos e terríveis ostracismos pesados políticos sem fortes vozes de lei no congresso</div>
+                <div class="porque">A alta elite manteve total força e poder após a queda real, ditando o rumo e futuro duro de todos nós.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Ignorou profundamente amparar milhares destituídos fornecendo grandes terras livres de trabalho forte e letramentos que integram justos à nação viva e cívica</div>
+                <div class="porque">Nenhum amparo, casa ou emprego ocorreu, forçando a população preta à marginalização e miséria dura.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Explique exatamente por quais pormenores cruciais o fim de uma dolorosa e gigantesca guerra extrema contra o Paraguai causou fendas letais irreversíveis à bela imagem e sólida estrutura do idoso imperador brasileiro reinante em seu forte palácio seguro em 1889 na transição caótica do sistema.</div>
+            <div class="alternativa certa">
+                <div class="opcao">Os bravos quadros militares regressaram imensos fortíssimos questionando exclusões e punições impostas pelo civil forte no topo imperial velho lá</div>
+                <div class="porque">Vitoriosos na guerra, os militares passaram a recusar fortemente qualquer submissão aos civis do rei.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Os combates longos secaram fatalmente enormes baús repletos minerais forçando fortes taxações pesadíssimas cruéis nos nobres patrícios fortes</div>
+                <div class="porque">A raiz do desgaste final militar não se resumiu puramente a taxas fiscais, mas sim a pautas morais.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Trouxe intensos fluxos fortes enormes epidêmicos varrendo longas vilas costeiras apagando a forte devoção fiel ao rei bondoso do povo simples e leigo triste</div>
+                <div class="porque">A monarquia não tombou por pestes epidêmicas mortais; sua base implodiu após rupturas políticas lá.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">O império faliu feio tendo sido fortemente invadido impiedosamente na capital fluminense pelos duros resquícios valentes vindos dos grandes exércitos distantes paraguaios invictos sem chance contra a velha força naval do rei triste lá na baía escura e triste ao sol sem força final caindo dura.</div>
+                <div class="porque">Os batalhões imperiais venceram o inimigo fronteiriço, o real abalo interno veio do próprio exército.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">Baseando-se estritamente na forma astuta legislativa desenhada no congresso que extinguiu o doloroso trabalho forçado em longas e pesadas etapas morosas lentas contínuas em nosso país imenso, qual dedução clara revela fielmente o real e cínico projeto oculto naquelas ricas cabeças poderosas no poder do trono da enorme coroa nacional e imperial da forte elite brasileira agrária e cruéis senhores brancos mandões?</div>
+            <div class="alternativa">
+                <div class="opcao">Fazia-se estrita vontade direta humilde focada fiel aos pedidos vindos veloz dos navios ingleses rápidos livres ali</div>
+                <div class="porque">A repressão inglesa focou nos mares. O restante do longo roteiro serviu somente ao dolo brasileiro.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Almejava proteger duramente os pobres exauridos com longos períodos e curas preparando transições brandas fáceis</div>
+                <div class="porque">Leis para idosos serviram apenas para tirar de cima do senhor o peso financeiro de um escravo doente.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Postergar exaustivamente libertação visando exaurir sangue cativo prolongando lucros enormes ilesos grandes até o limite total forte brutal agudo duro amargo cego ali</div>
+                <div class="porque">Agiram retardando o fim do mal para exaurir lucros da mão escrava, salvando a fortuna agrária suja.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Temiam unicamente pesadas revoltas simultâneas armadas generalizadas apressadas no Brasil continental gigante enorme cheio de perigo fatal imenso aos ricos locais</div>
+                <div class="porque">A demora revoltava cada vez mais as massas. A morosidade no plenário não apaziguava as lutas locais.</div>
+            </div>
+        </div>
+
+        <div class="questao" data-nivel="Difícil">
+            <div class="enunciado">No amargo rompimento súbito fatal dos vínculos dos ricos barões perante as fortes e bonitas pompas do palácio logo nos apagar das grandes luzes em 1888, percebe-se grande e dura mudança repentina de opiniões políticas. Como esses fazendeiros justificaram cinicamente e de pronto aderirem firmemente à então emergente ideia republicana distante esquecendo D. Pedro, virando os famosos "republicanos fortes de última hora e vingança pesada raivosa lá sem perdão nenhum contra os velhos acordos de império firme da velha e fraca e idosa monarquia doente ali"?</div>
+            <div class="alternativa">
+                <div class="opcao">Abraçaram grandes teses modernas revolucionárias sonhando pátria sem reis inúteis velhos</div>
+                <div class="porque">O real motivo que afastou os antigos coronéis foi puramente avareza cruel, não virtude republicana.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Seguiram ordens dos generais fardados paraguaios perigosos vizinhos amedrontados rápidos caindo no poder das armas duras deles lá perto das raias e fortes do sertão e serras perigosas ali antes da forte e brutal batalha final na baía da forte armada forte naval nossa bela esquadra invencível e grande enorme.</div>
+                <div class="porque">A elite rural aliou-se ao exército local insatisfeito, longe de agir acossada por ordens estrangeiras.</div>
+            </div>
+            <div class="alternativa certa">
+                <div class="opcao">Sentiram-se gravemente traídos nos bolsos pela forte abolição total negada de gordo ressarcimento oficial e viraram as belas e fortes costas em dura retaliação ao império velho falido lá nas capitais grandes frias caladas cegas</div>
+                <div class="porque">Sem a esperada e gorda indenização pela liberdade negra, a elite enfureceu-se traindo o governo logo.</div>
+            </div>
+            <div class="alternativa">
+                <div class="opcao">Exigiam liberdade forte dos portos e estradas que a rainha forte amada impunha travados secos barrando fortunas aos cofres federais secos nos cantos tristes parados calados lentos distantes cheios das pedras rudes das serras esquecidas onde jazia a base escrava.</div>
+                <div class="porque">As exportações nunca sofreram bloqueio da coroa carioca. A ira decorria puramente da caneta de lei.</div>
+            </div>
+        </div>
+    </section>
+    <!-- ZONA 5 FIM -->
+</div>
+
+<footer class="quiz-footer" id="quizFooter">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="changeQuestion(-1)">Anterior</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="changeQuestion(1)">Próxima</button>
+</footer>
+
+<!-- BLOCO TRAVADO: SELOS E MOTOR. COPIE IGUAL. -->
+<script id="selo">
+const SELO_MOTOR = "db5bcc72";
+const SELO_CSS = "1b813fa0";
+</script>
+<script id="motor">
+const searchInput = document.getElementById('searchInput');
+const contentGroups = document.querySelectorAll('.content-group');
+const noResultsMsg = document.getElementById('no-results');
+
+searchInput.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let totalVisible = 0;
+    contentGroups.forEach(group => {
+        const textContent = group.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (textContent.includes(term)) {
+            group.style.display = 'flex';
+            totalVisible++;
+        } else {
+            group.style.display = 'none';
+        }
+    });
+    noResultsMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+});
+
+// --- LEITURA DAS QUESTOES (vem do HTML) ---
+function htmlDe(pai, seletor) {
+    const el = pai ? pai.querySelector(seletor) : null;
+    return el ? el.innerHTML.trim() : '';
+}
+
+const questions = Array.from(document.querySelectorAll('#bancoQuestoes .questao')).map((bloco, i) => {
+    const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+    const certa = Math.max(alternativas.findIndex(a => a.classList.contains('certa')), 0);
+    return {
+        id: i + 1,
+        level: bloco.dataset.nivel,
+        text: htmlDe(bloco, ':scope > .enunciado'),
+        options: alternativas.map(a => htmlDe(a, ':scope > .opcao')),
+        correct: certa,
+        explanation: {
+            correct: htmlDe(alternativas[certa], ':scope > .porque'),
+            options: alternativas.map((a, j) => j === certa ? 'Certa' : htmlDe(a, ':scope > .porque'))
+        }
+    };
+});
+
+// --- SISTEMA DE SALVAMENTO (LOCALSTORAGE) E LÓGICA ---
+const storageKey = 'promover_quiz_' + document.title.replace(/\s+/g, '_');
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+try {
+    const savedAnswers = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(savedAnswers) && savedAnswers.length === questions.length) userAnswers = savedAnswers;
+} catch (e) { /* Sem salvamento disponível: a página continua funcionando. */ }
+
+function setMode(mode) {
+    const views = ['viewExplanation', 'viewPractice', 'viewResult'];
+    views.forEach(v => document.getElementById(v).style.display = 'none');
+    document.getElementById('quizFooter').style.display = 'none';
+    if(mode === 'explanation') {
+        document.getElementById('viewExplanation').style.display = 'flex';
+        document.getElementById('btnExp').classList.add('active');
+        document.getElementById('btnPrac').classList.remove('active');
+    } else if (mode === 'practice') {
+        document.getElementById('viewPractice').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'flex';
+        document.getElementById('btnExp').classList.remove('active');
+        document.getElementById('btnPrac').classList.add('active');
+        renderQuestion();
+        renderMap();
+    } else if (mode === 'result') {
+        document.getElementById('viewResult').style.display = 'block';
+        document.getElementById('quizFooter').style.display = 'none';
+    }
+    window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+    if(questions.length === 0) return;
+    const q = questions[currentQuestion];
+    const container = document.getElementById('quizContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    const ans = userAnswers[currentQuestion];
+    let badgeClass = '';
+    if(q.level === 'Fácil') badgeClass = 'dif-facil';
+    else if(q.level === 'Médio') badgeClass = 'dif-medio';
+    else badgeClass = 'dif-dificil';
+
+    container.innerHTML = `
+    <div class="card-content" style="border: 3px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); padding: 15px; border-radius: 12px; background: white;">
+        <span class="difficulty-badge ${badgeClass}">${q.level}</span>
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--theme-dark);">QUESTÃO ${currentQuestion + 1} DE ${questions.length}</span>
+            <h2 style="font-size: 1.15rem; margin-top: 5px; color: var(--text-color); font-weight: 900;">${q.text}</h2>
+        </div>
+        <div class="options-list">
+            ${q.options.map((opt, i) => {
+                let cls = '';
+                if (ans !== null) {
+                    if (i === q.correct) cls = 'correct';
+                    else if (i === ans) cls = 'wrong';
+                    else cls = 'disabled';
+                }
+                return `<button class="option-btn ${cls}" onclick="handleAnswer(${i})" ${ans !== null ? 'disabled' : ''}>
+                    <div class="opt-circle">${letters[i]}</div>
+                    <div>${opt}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+        ${ans !== null ? `
+        <div class="feedback-box">
+            <div class="feedback-title" style="color:${ans === q.correct ? 'var(--correct-border)' : 'var(--wrong-border)'}">
+                ${ans === q.correct ? '✅ Raciocínio Aprovado!' : '❌ Ops! Falha Detectada:'}
+            </div>
+            <div class="feedback-item correct-opt"><strong>A Verdade Direta e Certa:</strong> ${q.options[q.correct]}</div>
+            <div style="margin-top:10px; font-size:0.95rem; color:var(--text-color); margin-bottom:15px; font-weight:600;">
+                ${q.explanation.correct}
+            </div>
+            <div style="margin-top:15px; border-top:1px dashed var(--theme-light); padding-top:10px;">
+                <small style="color:var(--theme-dark);"><strong>Diagnóstico das Rasteiras e Distratores:</strong></small>
+                ${q.explanation.options.map((exp, i) => i !== q.correct ? `<div class="feedback-item wrong-opt" style="margin-top:8px;"><strong>${letters[i]})</strong> ${exp}</div>` : '').join('')}
+            </div>
+        </div>
+        ` : ''}
+    </div>
+    `;
+    updateNav();
+}
+
+function handleAnswer(idx) {
+    if (userAnswers[currentQuestion] !== null) return;
+    userAnswers[currentQuestion] = idx;
+    try { localStorage.setItem(storageKey, JSON.stringify(userAnswers)); } catch (e) { /* Sem salvamento disponível. */ }
+    if (idx === questions[currentQuestion].correct) {
+        if (window.confetti) {
+            const duration = 1500;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#10B981', '#059669', '#34D399', '#047857'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    } else {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.classList.remove('shake-effect');
+        void quizContainer.offsetWidth;
+        quizContainer.classList.add('shake-effect');
+        setTimeout(() => quizContainer.classList.remove('shake-effect'), 500);
+    }
+    renderQuestion();
+    renderMap();
+    const feedback = document.querySelector('.feedback-box');
+    if (feedback) feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderMap() {
+    if(questions.length === 0) return;
+    const map = document.getElementById('qMap');
+    map.innerHTML = questions.map((q, i) => {
+        let cls = 'map-dot';
+        if (i === currentQuestion) cls += ' active';
+        if (userAnswers[i] !== null) {
+            cls += userAnswers[i] === q.correct ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<div class="${cls}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+    setTimeout(() => {
+        const activeDot = map.querySelector('.map-dot.active');
+        if (activeDot) {
+            const mapBox = map.getBoundingClientRect();
+            const dotBox = activeDot.getBoundingClientRect();
+            map.scrollTo({ left: map.scrollLeft + dotBox.left - mapBox.left - (mapBox.width - dotBox.width) / 2, behavior: 'smooth' });
+        }
+    }, 50);
+}
+
+function goTo(i) {
+    if (window.confetti) confetti.reset();
+    currentQuestion = i;
+    renderQuestion();
+    renderMap();
+    document.getElementById('qMap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function changeQuestion(d) {
+    let n = currentQuestion + d;
+    if (n >= 0 && n < questions.length) goTo(n);
+}
+
+function updateNav() {
+    document.getElementById('btnPrev').disabled = (currentQuestion === 0);
+    const next = document.getElementById('btnNext');
+    if (currentQuestion === questions.length - 1) {
+        next.textContent = "Finalizar Diagnóstico";
+        next.onclick = finish;
+    } else {
+        next.textContent = "Avançar";
+        next.onclick = () => changeQuestion(1);
+    }
+}
+
+function finish() {
+    let correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+    let percent = Math.round((correct / questions.length) * 100);
+    if (window.confetti) confetti.reset();
+    document.getElementById('finalPercent').textContent = percent + "%";
+    document.getElementById('finalScoreText').textContent = `Você acertou ${correct} de ${questions.length} questões.`;
+    document.getElementById('finalStars').textContent = percent >= 80 ? "⭐⭐⭐⭐⭐" : percent >= 60 ? "⭐⭐⭐" : "⭐";
+    let summary = '<div style="text-align:left; margin-top:20px;">';
+    if (percent < 80) {
+        summary += `<div style="background:var(--wrong-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--wrong-border); color:var(--wrong-border);">
+            <strong>⚠️ Domínio Insuficiente!</strong> O seu desempenho não atingiu a meta de 80%. Revise a teoria com atenção antes de tentar novamente.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Limpar Histórico e Refazer Prova</button>`;
+    } else {
+        summary += `<div style="background:var(--correct-bg); padding:15px; border-radius:8px; margin-bottom:20px; border:2px solid var(--correct-border); color:var(--correct-border);">
+            <strong>🎉 Excelente Desempenho!</strong> Você demonstrou uma base sólida sobre os conceitos avaliados. Continue revisando para fazer a prova com segurança.
+        </div>`;
+        document.getElementById('action-buttons').innerHTML = `<button class="btn-action" onclick="reset()">🔄 Refazer Prova (Zerar Histórico)</button>`;
+    }
+    if (correct < questions.length) {
+        summary += '<h4 style="margin-bottom:10px; color:var(--text-color);">Relatório de Falhas e Correções:</h4>';
+        questions.forEach((q, i) => {
+            if(userAnswers[i] !== q.correct) {
+                summary += `<div style="margin-bottom:10px; padding:15px; background:var(--white); border-radius:8px; border:2px dashed var(--theme-dark);">
+                    <strong style="color:var(--theme-dark);">Q${i+1}:</strong> ${q.text}<br>
+                    <span style="color:var(--wrong-border); font-size:0.9rem; font-weight:600; display:block; margin-top:5px;">${userAnswers[i] === null ? 'Questão não respondida' : 'Seu Erro: ' + q.options[userAnswers[i]]}</span>
+                    <span style="color:var(--correct-border); font-size:0.9rem; font-weight:600; display:block; margin-top:2px;">A Verdade: ${q.options[q.correct]}</span>
+                </div>`;
+            }
+        });
+    }
+    summary += '</div>';
+    document.getElementById('review-container').innerHTML = summary;
+    setMode('result');
+}
+
+function reset() {
+    try { localStorage.removeItem(storageKey); } catch (e) { /* Sem salvamento disponível. */ }
+    userAnswers = new Array(questions.length).fill(null);
+    currentQuestion = 0;
+    setMode('practice');
+}
+
+setMode(userAnswers.some(ans => ans !== null) ? 'practice' : 'explanation');
+
+// --- VERIFICADOR AUTOMATICO DA PAGINA ---
+function seloDe(texto) {
+    const limpo = texto.replace(/[^\x21-\x7E]/g, '');
+    let h = 2166136261;
+    for (let i = 0; i < limpo.length; i++) {
+        h ^= limpo.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+}
+
+function textoDe(html) {
+    const modelo = document.createElement('template');
+    modelo.innerHTML = html;
+    return modelo.content.textContent.replace(/\s+/g, ' ').trim();
+}
+
+function verificarPagina() {
+    const erros = [];
+    const letras = ['A', 'B', 'C', 'D'];
+    const conteudo = [
+        document.title,
+        document.querySelector('.logo-header').innerHTML,
+        document.getElementById('viewExplanation').innerHTML,
+        document.getElementById('bancoQuestoes').innerHTML
+    ].join(' ');
+
+    const seloMotor = document.getElementById('motor');
+    const seloCss = document.getElementById('css-motor');
+    if (typeof SELO_MOTOR === 'undefined' || !seloMotor || seloDe(seloMotor.textContent) !== SELO_MOTOR) erros.push('O motor JavaScript foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (typeof SELO_CSS === 'undefined' || !seloCss || seloDe(seloCss.textContent) !== SELO_CSS) erros.push('O CSS do motor foi alterado. Copie de novo o bloco do esqueleto, sem mudar nada.');
+    if (conteudo.includes('[[') || conteudo.includes(']]')) erros.push('Ficou algum campo [[...]] sem preencher.');
+    if (conteudo.includes('**')) erros.push('Há Markdown (**) dentro do HTML. Use <strong>.');
+    if (document.querySelector('#viewExplanation script, #bancoQuestoes script, #viewExplanation iframe, #bancoQuestoes iframe')) erros.push('Há script ou iframe dentro das zonas de conteúdo.');
+    if (document.querySelector('#viewExplanation img, #bancoQuestoes img')) erros.push('Há imagem externa. Desenhe com SVG.');
+
+    document.querySelectorAll('#viewExplanation svg, #bancoQuestoes svg').forEach((svg, i) => {
+        if (!svg.getAttribute('viewBox') || !svg.getAttribute('aria-label')) erros.push('O desenho SVG ' + (i + 1) + ' precisa de viewBox e aria-label.');
+    });
+
+    const grupos = document.querySelectorAll('#viewExplanation .content-group');
+    if (grupos.length < 2) erros.push('A teoria precisa de pelo menos 2 temas.');
+    grupos.forEach((g, i) => {
+        if (!g.querySelector('.section-badge') || !g.querySelector('.theory-box')) erros.push('O tema ' + (i + 1) + ' da teoria está sem .section-badge ou .theory-box.');
+    });
+
+    const blocos = Array.from(document.querySelectorAll('#bancoQuestoes .questao'));
+    if (blocos.length !== 30) erros.push('São ' + blocos.length + ' questões, mas precisam ser exatamente 30.');
+
+    const enunciados = new Set();
+    const contagem = [0, 0, 0, 0];
+    let longas = 0;
+    let sequencia = 0;
+    let ultima = -1;
+
+    blocos.forEach((bloco, i) => {
+        const q = 'Questão ' + (i + 1) + ': ';
+        const esperado = i < 10 ? 'Fácil' : i < 20 ? 'Médio' : 'Difícil';
+        if (bloco.dataset.nivel !== esperado) erros.push(q + 'o nível deveria ser ' + esperado + '.');
+
+        const enunciadoEl = bloco.querySelector(':scope > .enunciado');
+        const enunciado = enunciadoEl ? textoDe(enunciadoEl.innerHTML) : '';
+        if (!enunciado) erros.push(q + 'falta o enunciado.');
+        if (enunciado && enunciados.has(enunciado)) erros.push(q + 'enunciado repetido.');
+        enunciados.add(enunciado);
+
+        const alternativas = Array.from(bloco.querySelectorAll(':scope > .alternativa'));
+        if (alternativas.length !== 4) erros.push(q + 'precisa de exatamente 4 alternativas.');
+        const certas = alternativas.filter(a => a.classList.contains('certa'));
+        if (certas.length !== 1) erros.push(q + 'precisa de exatamente 1 alternativa certa.');
+
+        const textos = alternativas.map(a => {
+            const el = a.querySelector(':scope > .opcao');
+            return el ? textoDe(el.innerHTML) : '';
+        });
+        if (textos.some(t => !t)) erros.push(q + 'há alternativa sem texto.');
+        if (new Set(textos).size !== textos.length) erros.push(q + 'há alternativas repetidas.');
+
+        alternativas.forEach((a, j) => {
+            const el = a.querySelector(':scope > .porque');
+            const porque = el ? textoDe(el.innerHTML) : '';
+            const letra = letras[j] || '?';
+            if (!porque) erros.push(q + 'a alternativa ' + letra + ' está sem explicação.');
+            if (porque.length > 110) erros.push(q + 'a explicação da alternativa ' + letra + ' passou de 110 caracteres.');
+        });
+
+        const indice = alternativas.findIndex(a => a.classList.contains('certa'));
+        if (indice >= 0 && indice < 4) {
+            contagem[indice]++;
+            sequencia = indice === ultima ? sequencia + 1 : 1;
+            ultima = indice;
+            if (sequencia === 4) erros.push(q + 'são 4 respostas seguidas com a mesma letra.');
+            const tamanhos = textos.map(t => t.length);
+            const outros = tamanhos.filter((_, j) => j !== indice);
+            if (tamanhos[indice] > 20 && tamanhos[indice] - Math.max(...outros) >= 6) longas++;
+        }
+    });
+
+    contagem.forEach((total, i) => {
+        if (blocos.length === 30 && (total < 5 || total > 10)) erros.push('A letra ' + letras[i] + ' é a certa em ' + total + ' questões. Use de 6 a 9.');
+    });
+    if (longas > 3) erros.push('A alternativa certa é claramente a mais longa em ' + longas + ' questões. Equilibre os tamanhos.');
+
+    const aviso = document.getElementById('avisoMotor');
+    if (erros.length === 0) {
+        aviso.remove();
+        window.PAGINA_OK = true;
+        return;
+    }
+    const lista = erros.slice(0, 25).map(e => '<li>' + e.replace(/</g, '&lt;') + '</li>').join('');
+    aviso.innerHTML = '<strong>⚠️ A página precisa de correção. Não envie aos alunos.</strong><br>Copie esta lista, cole no Gemini e peça para corrigir só estes itens:<ol style="margin:8px 0 0 20px;">' + lista + '</ol>';
+}
+
+verificarPagina();
+</script>
+</body>
+</html>
