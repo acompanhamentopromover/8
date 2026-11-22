@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo Completo 8º Ano | Geografia e História</title>
+<script>try{if(localStorage.getItem("estudo8ano_tema")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<style>
+:root{
+  --paper:#f7f2e8; --card:#fffdf8; --ink:#1f2633; --soft:#5d6472; --line:#e3dacb;
+  --geo:#c2512b; --geo-l:#fbe6dc; --his:#1d6b73; --his-l:#dcefee; --sim:#6b4fa0; --sim-l:#ece6f6;
+  --mark:#ffe27a; --ok:#2f8a4c; --ok-l:#e2f4e7; --bad:#c0392b; --bad-l:#fbe3e0; --mid:#b7791f; --mid-l:#fdf0d5;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"Segoe UI","Trebuchet MS",system-ui,sans-serif;
+  --acc:var(--ink); --acc-l:#eee6d6;
+  --on:#fff; --input:#fff; --dot:#e9e0cf; --ban:#fff8dc; --ban-bd:#d1a422;
+}
+:root[data-theme=dark]{
+  --paper:#15181e; --card:#1e222a; --ink:#e8e4dc; --soft:#a3a9b5; --line:#343a46;
+  --geo:#ec8a62; --geo-l:#3a2a23; --his:#4fb8bf; --his-l:#1f3436; --sim:#a98ee0; --sim-l:#2c2640;
+  --mark:#6e5615; --ok:#5cc27a; --ok-l:#1f3a28; --bad:#ef7a6c; --bad-l:#41231f; --mid:#e0a64a; --mid-l:#3d3020;
+  --on:#14181f; --input:#262b35; --dot:#232831; --ban:#2e2a1b; --ban-bd:#9a7a24;
+  color-scheme:dark;
+}
+.themebtn{margin-left:auto;font:600 15px var(--body);border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:999px;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--body);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;padding-bottom:80px}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px}
+header{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:end;margin-bottom:18px}
+.kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:600}
+h1{font:700 clamp(30px,5vw,48px)/1.05 var(--display);margin:8px 0 10px}
+h1 em{font-style:italic;color:var(--geo)} h1 b{color:var(--his)}
+.lede{margin:0;color:var(--soft);max-width:580px}
+.score{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(1deg)}
+.score .row{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
+.score .big{font:700 30px/1 var(--display)}
+.bar{height:9px;background:var(--line);border-radius:9px;margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--geo),var(--his));transition:width .5s}
+.tabs{display:flex;gap:10px;margin:6px 0 20px;flex-wrap:wrap;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(var(--paper) 80%,transparent)}
+.tab{font:600 15.5px var(--body);border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:9px 17px;border-radius:999px;cursor:pointer;transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--on)}
+.panel{display:none;animation:in .35s ease}.panel.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel.geo{--acc:var(--geo);--acc-l:var(--geo-l)} .panel.his{--acc:var(--his);--acc-l:var(--his-l)} .panel.sim{--acc:var(--sim);--acc-l:var(--sim-l)}
+.ph{border-bottom:2px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
+.ph h2{font:700 34px/1.1 var(--display);margin:0;color:var(--acc)} .ph span{color:var(--soft);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;min-width:0}
+.card h3{font:700 21px/1.2 var(--display);margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--acc-l);font-weight:600}
+ul,ol{padding-left:20px;margin:6px 0} li{margin:4px 0}
+/* stepper */
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.stepper a{font-size:14px;text-decoration:none;color:var(--ink);border:1.5px solid var(--acc);border-radius:10px;padding:6px 12px;background:var(--card)}
+.stepper a.done{background:var(--acc);color:var(--on)}
+.stepper a.done::before{content:"✓ "}
+/* topic */
+.topic{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:22px 24px;margin-bottom:26px;box-shadow:5px 5px 0 var(--acc);scroll-margin-top:70px}
+.topic>h3{font:700 27px/1.15 var(--display);margin:0 0 4px;display:flex;gap:12px;align-items:center}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 16px var(--body)}
+.topic .meta{color:var(--soft);font-size:14px;margin:0 0 14px 46px}
+.blk{margin-top:18px}
+.lbl{display:inline-block;font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--acc);color:var(--on);border-radius:6px;padding:3px 9px;margin-bottom:8px}
+.lbl.k2{background:var(--mark);color:var(--ink)} .lbl.k3{background:var(--ink)}
+.trick{background:var(--mark);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px}
+.trick b:first-child{margin-right:4px}
+.note{background:var(--acc-l);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px}
+.chain{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chain div{flex:1 1 150px;background:var(--acc-l);border:1.5px solid var(--acc);border-radius:10px;padding:10px;text-align:center;font-weight:600;font-size:14px}
+.chain div small{display:block;font-weight:400;color:var(--soft)}
+.chain .arr{flex:0 0 auto;background:none;border:none;align-self:center;font-size:22px;color:var(--acc);padding:0}
+/* quizzes */
+.q{border-top:1px solid var(--line);padding:13px 0}
+.q:first-child{border-top:none}
+.q .qt{font-weight:600;margin-bottom:8px}
+.q .src{font:600 11.5px var(--body);color:var(--soft);letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.opts{display:grid;gap:7px}
+.opt{text-align:left;font:15px/1.4 var(--body);padding:9px 12px;border:1.5px solid var(--line);background:var(--input);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.pick{border-color:var(--acc);background:var(--acc-l)}
+.opt.right{background:var(--ok-l);border-color:var(--ok)} .opt.wrong{background:var(--bad-l);border-color:var(--bad)}
+.exp{display:none;margin-top:8px;font-size:14.5px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--acc-l);border-radius:0 8px 8px 0}
+.q.show .exp{display:block}
+/* open question */
+.open .prompt{font-weight:600;margin-bottom:8px}
+.open textarea{width:100%;min-height:96px;font:15px/1.5 var(--body);border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--input);color:var(--ink);resize:vertical}
+.btn{font:600 14.5px var(--body);border:1.5px solid var(--ink);background:var(--input);color:var(--ink);border-radius:999px;padding:8px 15px;cursor:pointer;margin:8px 8px 0 0}
+.btn.main{background:var(--ink);color:var(--on)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.model{display:none;margin-top:12px;background:var(--acc-l);border-radius:12px;padding:12px 16px}
+.open.show .model{display:block}
+.keys label{display:block;font-size:15px;margin:4px 0;cursor:pointer}
+.rate .btn.sel{outline:3px solid var(--mark)}
+.donebar{margin-top:20px;padding-top:14px;border-top:2px dashed var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.donebar .btn.on{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.banana{background:var(--ban);border:1.5px dashed var(--ban-bd);border-radius:14px;padding:16px 20px;margin-bottom:16px}
+.banana h3{font:700 21px var(--display);margin:0 0 8px}
+s{color:var(--bad)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.flip{perspective:600px;height:96px;cursor:pointer;border:none;background:none;padding:0;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;padding:8px;text-align:center;backface-visibility:hidden}
+.flip .f{background:var(--card);border:1.5px solid var(--acc);font:700 21px var(--display);color:var(--acc)}
+.flip .b{background:var(--acc);color:var(--on);transform:rotateY(180deg);font-size:13.5px;line-height:1.3}
+.bridge{background:var(--ink);color:var(--on);border-radius:14px;padding:16px 20px;margin:0 0 16px;display:flex;gap:14px;align-items:center}
+.bridge b{color:var(--mark)} .bridge .ico{font-size:28px}
+/* start */
+.plan{counter-reset:p;list-style:none;padding:0;margin:0}
+.plan li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan li::before{content:counter(p);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--on);display:grid;place-items:center;font:700 16px var(--body)}
+.plan small{color:var(--soft)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rules div{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:14px}
+.rules b{display:block;font:700 18px var(--display);margin-bottom:4px}
+/* sim */
+.simpick{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.simres{display:none;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:16px 20px;margin:14px 0;box-shadow:4px 4px 0 var(--acc)}
+.simres.on{display:block}
+.simres .big{font:700 38px/1 var(--display);color:var(--acc)}
+footer{text-align:center;color:var(--soft);margin-top:30px;font-size:14px}
+@media (max-width:760px){header{grid-template-columns:1fr}.grid2,.rules{grid-template-columns:minmax(0,1fr)}.score{transform:none}.topic{padding:18px}.topic .meta{margin-left:0}}
+@media print{
+  body{background-image:none;padding:0;font-size:14px}
+  .tabs,.btn,.stepper,.donebar,.open textarea,.score,.simpick,#sim{display:none!important}
+  .panel{display:block!important;break-before:page} #geo{break-before:auto}
+  .topic{box-shadow:none;break-inside:auto}
+  .q,.card,.banana,table{break-inside:avoid}
+  .exp,.model{display:block!important}
+  .flip{height:auto}.flip .in{transform:none!important}.flip .f,.flip .b{position:static;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="kicker">Mentoria Educacional Promover · 8º ano · Prova dia 23</div>
+    <h1>Estudo completo: <em>Geografia</em> e <b>História</b></h1>
+    <p class="lede">Tudo o que cai na prova está aqui: explicação, exercícios da apostila corrigidos na hora, perguntas para responder com suas palavras e um simulado final. Não precisa de outro material.</p>
+  </div>
+  <div class="score" aria-live="polite">
+    <div class="kicker">Seu progresso</div>
+    <div class="big" id="pTxt">0 de 12</div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="row"><span>Acertos nos exercícios</span><b id="aTxt">0 / 0</b></div>
+    <div class="row"><span>Simulado Geo · Hist</span><b id="sTxt">– · –</b></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-t="geo">🌍 Geografia</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="his">🏭 História</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="sim">📝 Simulado final</button>
+  <button class="themebtn" id="themeBtn" type="button">🌙 Tema escuro</button>
+</nav>
+
+<section class="panel geo on" id="geo"></section>
+<section class="panel his" id="his"></section>
+
+<section class="panel sim" id="sim">
+  <div class="ph"><h2>Simulado final</h2><span>Perguntas novas, diferentes das da apostila. Responda tudo e só depois corrija, como na prova.</span></div>
+  <div class="simpick">
+    <button class="btn acc" data-sim="geo">🌍 Simulado de Geografia</button>
+    <button class="btn acc" data-sim="his">🏭 Simulado de História</button>
+    <button class="btn acc" data-sim="all">⭐ As duas misturadas</button>
+  </div>
+  <div class="simres" id="simres"></div>
+  <div class="card" id="simbox"><p style="margin:0;color:var(--soft)">Escolha um simulado acima. Faça depois de estudar todos os tópicos.</p></div>
+</section>
+
+<footer>Mentoria Educacional Promover · Boa prova! 🍀</footer>
+</div>
+<script src="geo.js"></script>
+<script src="his.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
