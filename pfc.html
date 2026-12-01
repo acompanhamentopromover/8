@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemática 8º ano: Princípio Fundamental da Contagem</title>
+<style>
+:root{
+  --papel:#fdfcf7; --grade:#e3ecf5; --tinta:#1d2b3a; --azul:#1f6fb2; --laranja:#e8702a;
+  --verde:#2f8a5c; --vermelho:#c23b2f; --amarelo:#ffe27a; --suave:#64748b; --cartao:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--tinta); font-family:"Segoe UI","Trebuchet MS",sans-serif; font-size:17px; line-height:1.6;
+  background-color:var(--papel);
+  background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:920px; margin:0 auto; padding:26px 20px 100px}
+.mao,h1,h2,h3{font-family:"Segoe Print","Comic Sans MS","Bradley Hand",cursive}
+.tag{display:inline-block; background:var(--amarelo); padding:2px 12px; transform:rotate(-2deg); font-weight:700; border-radius:3px; box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+h1{font-size:clamp(28px,5vw,44px); line-height:1.15; margin:14px 0 6px; color:var(--azul)}
+.sub{color:var(--suave); margin:0}
+nav{position:sticky; top:0; z-index:5; background:rgba(253,252,247,.95); backdrop-filter:blur(4px); margin:18px -10px 10px; padding:10px; border-bottom:2px dashed #c9d8e8; display:flex; gap:8px; flex-wrap:wrap}
+nav a{text-decoration:none; color:var(--tinta); font-size:14px; padding:4px 10px; border:1.5px solid var(--tinta); border-radius:20px; background:var(--cartao)}
+nav a:hover{background:var(--tinta); color:#fff}
+section{margin:40px 0; scroll-margin-top:70px}
+h2{font-size:26px; color:var(--laranja); margin:0 0 10px; display:flex; align-items:center; gap:10px}
+h2 .n{background:var(--laranja); color:#fff; font-size:15px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-family:"Segoe UI",sans-serif; flex:none}
+h3{font-size:19px; color:var(--azul); margin:16px 0 6px}
+.card{background:var(--cartao); border:1.5px solid #d5e0ea; border-radius:8px; padding:18px 20px; box-shadow:3px 4px 0 rgba(29,43,58,.08)}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px}
+mark{background:linear-gradient(transparent 55%,#ffe27a 55%); padding:0 2px}
+.regra{font-size:clamp(18px,3vw,22px); text-align:center; padding:18px; border:3px solid var(--azul); border-radius:10px; background:#eef5fc; margin:12px 0}
+.regra b{color:var(--azul)}
+.conta{font-family:Consolas,"Courier New",monospace; font-weight:700; background:#fff4e8; border:1.5px dashed var(--laranja); padding:2px 8px; border-radius:5px; white-space:nowrap}
+.lembre{border-left:5px solid var(--verde); background:#eef7f1; padding:10px 14px; margin-top:14px; border-radius:0 6px 6px 0}
+.lembre b{color:var(--verde)}
+.alerta{border-left:5px solid var(--vermelho); background:#fdeeea; padding:10px 14px; margin-top:14px; border-radius:0 6px 6px 0}
+.alerta b{color:var(--vermelho)}
+/* caixinhas */
+.caixas{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; justify-content:center; margin:12px 0}
+.cx{text-align:center}
+.cx .num{width:60px; height:60px; border:3px solid var(--tinta); border-radius:8px; display:grid; place-items:center; font-size:26px; font-weight:800; background:#fff; color:var(--azul)}
+.cx small{display:block; font-size:12px; color:var(--suave); max-width:80px; margin-top:4px; line-height:1.2}
+.vezes{font-size:26px; font-weight:800; padding-bottom:28px; color:var(--laranja)}
+/* arvore */
+.arvore{width:100%; overflow-x:auto}
+.arvore svg{display:block; margin:0 auto; max-width:100%; height:auto}
+/* montador */
+.controles{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:12px}
+.ctl{background:#f6f9fc; border:1.5px solid #d5e0ea; border-radius:8px; padding:10px 12px}
+.ctl label{font-weight:700; display:flex; justify-content:space-between}
+.ctl input{width:100%; accent-color:var(--laranja)}
+.resultado{font-size:clamp(20px,3.5vw,28px); text-align:center; margin:14px 0 8px; font-weight:800}
+.resultado span{color:var(--laranja)}
+.lista{display:flex; flex-wrap:wrap; gap:6px; max-height:230px; overflow:auto; padding:4px}
+.chip{font-size:13px; background:#fff; border:1.5px solid #cbd5e1; border-radius:14px; padding:2px 9px}
+/* exemplos */
+details{background:#fff; border:1.5px solid #d5e0ea; border-radius:8px; padding:10px 14px; margin:10px 0}
+summary{cursor:pointer; font-weight:700}
+details[open] summary{color:var(--azul); margin-bottom:6px}
+.resp{color:var(--verde); font-weight:700}
+/* quiz */
+.q{margin:0 0 18px}
+.q p{font-weight:700; margin:0 0 8px}
+.op{display:block; width:100%; text-align:left; font:inherit; font-size:16px; background:#fff; border:1.5px solid #cbd5e1; border-radius:6px; padding:8px 12px; margin:6px 0; cursor:pointer; color:var(--tinta)}
+.op:hover:not(:disabled){border-color:var(--azul)}
+.op.certa{background:#dff3e7; border-color:var(--verde)}
+.op.errada{background:#fbe1dc; border-color:var(--vermelho)}
+.exp{display:none; font-size:15px; padding:6px 12px; border-left:4px solid var(--verde); background:#f1f8f3}
+.placar{position:sticky; bottom:60px; margin-top:16px; text-align:center}
+.placar span{display:inline-block; background:var(--tinta); color:#fff; padding:8px 18px; border-radius:30px; font-weight:700}
+button.btn{font:inherit; background:var(--laranja); color:#fff; border:0; padding:8px 18px; border-radius:30px; cursor:pointer; margin-left:8px}
+footer{color:var(--suave); font-size:14px; margin-top:40px}
+@media print{
+  nav,.placar,button.btn,#montador{display:none}
+  details{display:block} details>*{display:block}
+  .exp{display:block}
+  section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag mao">Matemática · 8º ano · Revisão!</span>
+  <h1>Princípio Fundamental da Contagem</h1>
+  <p class="sub">Aprenda a descobrir de quantas maneiras algo pode acontecer sem precisar listar uma por uma. Leia, brinque com o montador e faça o quiz no final.</p>
+</header>
+
+<nav>
+  <a href="#ideia">A ideia</a>
+  <a href="#arvore">Árvore</a>
+  <a href="#caixinhas">Caixinhas</a>
+  <a href="#montador">Montador</a>
+  <a href="#e-ou">“E” ou “OU”?</a>
+  <a href="#exemplos">Exemplos</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<section id="ideia">
+  <h2><span class="n">1</span>A ideia principal</h2>
+  <div class="card">
+    <p>Imagine que você tem <b>3 camisetas</b> e <b>2 bermudas</b>. De quantas formas diferentes você pode se vestir usando uma camiseta <b>e</b> uma bermuda?</p>
+    <p>Para cada camiseta, existem 2 bermudas possíveis. Como são 3 camisetas: <span class="conta">3 × 2 = 6</span> maneiras.</p>
+    <div class="regra">
+      Se uma decisão pode ser tomada de <b>m</b> maneiras e, depois dela, outra decisão pode ser tomada de <b>n</b> maneiras,<br>
+      então as duas juntas podem ser tomadas de <b>m × n</b> maneiras.
+    </div>
+    <p>Funciona para quantas etapas você quiser: <span class="conta">n₁ × n₂ × n₃ × …</span></p>
+    <div class="lembre"><b>Resumindo:</b> divida o problema em <mark>etapas</mark>, descubra <mark>quantas opções há em cada etapa</mark> e <mark>multiplique</mark>.</div>
+  </div>
+</section>
+
+<section id="arvore">
+  <h2><span class="n">2</span>Árvore de possibilidades</h2>
+  <div class="card">
+    <p>A <b>árvore de possibilidades</b> mostra todas as combinações. Cada “galho” é uma escolha. Contando as pontas finais, chegamos ao total.</p>
+    <div class="arvore" id="arvoreBox"></div>
+    <p style="text-align:center">Camisetas: <b>Azul, Branca, Preta</b> · Bermudas: <b>Jeans, Moletom</b> → <span class="conta">3 × 2 = 6</span> combinações</p>
+    <div class="lembre"><b>Dica:</b> a árvore é ótima para entender e conferir, mas fica enorme com números grandes. Por isso usamos a multiplicação.</div>
+  </div>
+</section>
+
+<section id="caixinhas">
+  <h2><span class="n">3</span>O método das caixinhas</h2>
+  <div class="card">
+    <p>Desenhe <b>uma caixinha para cada etapa</b> e escreva dentro dela o número de opções. Depois, multiplique.</p>
+    <h3>Exemplo: senha de 3 algarismos (pode repetir)</h3>
+    <div class="caixas">
+      <div class="cx"><div class="num">10</div><small>1º algarismo (0 a 9)</small></div><div class="vezes">×</div>
+      <div class="cx"><div class="num">10</div><small>2º algarismo</small></div><div class="vezes">×</div>
+      <div class="cx"><div class="num">10</div><small>3º algarismo</small></div><div class="vezes">=</div>
+      <div class="cx"><div class="num" style="width:90px;color:var(--laranja)">1000</div><small>senhas</small></div>
+    </div>
+    <h3>Exemplo: senha de 3 algarismos DIFERENTES</h3>
+    <div class="caixas">
+      <div class="cx"><div class="num">10</div><small>qualquer um</small></div><div class="vezes">×</div>
+      <div class="cx"><div class="num">9</div><small>não pode repetir o 1º</small></div><div class="vezes">×</div>
+      <div class="cx"><div class="num">8</div><small>não pode repetir os 2 anteriores</small></div><div class="vezes">=</div>
+      <div class="cx"><div class="num" style="width:90px;color:var(--laranja)">720</div><small>senhas</small></div>
+    </div>
+    <div class="alerta"><b>Cuidado!</b> Sempre leia se o problema permite <mark>repetição</mark>. Se não permitir, cada caixinha seguinte tem uma opção a menos.</div>
+    <div class="alerta"><b>Cuidado com o zero!</b> Um número de vários algarismos <b>não pode começar com 0</b>. Ex.: números de 2 algarismos: <span class="conta">9 × 10 = 90</span> (de 10 a 99).</div>
+    <div class="lembre"><b>Dica de ouro:</b> comece pela etapa que tem <b>restrição</b> (ex.: “tem que ser par”, “não pode começar com zero”). Depois preencha as outras.</div>
+  </div>
+</section>
+
+<section id="montador">
+  <h2><span class="n">4</span>Montador de lanches</h2>
+  <div class="card">
+    <p>Mexa nos controles e veja o total de lanches diferentes que dá para montar escolhendo <b>1 de cada</b>.</p>
+    <div class="controles">
+      <div class="ctl"><label>🥪 Sanduíches <span id="vA">3</span></label><input type="range" min="1" max="6" value="3" id="sA"></div>
+      <div class="ctl"><label>🥤 Bebidas <span id="vB">2</span></label><input type="range" min="1" max="6" value="2" id="sB"></div>
+      <div class="ctl"><label>🍰 Sobremesas <span id="vC">2</span></label><input type="range" min="1" max="6" value="2" id="sC"></div>
+    </div>
+    <div class="resultado" id="res"></div>
+    <div class="lista" id="lista"></div>
+  </div>
+</section>
+
+<section id="e-ou">
+  <h2><span class="n">5</span>“E” multiplica, “OU” soma</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>“E” → multiplica ✖️</h3>
+      <p>Quando você faz uma escolha <b>e</b> depois outra (as duas acontecem).</p>
+      <p>Escolher 1 de 4 sucos <b>e</b> 1 de 3 salgados: <span class="conta">4 × 3 = 12</span></p>
+    </div>
+    <div class="card">
+      <h3>“OU” → soma ➕</h3>
+      <p>Quando você faz <b>uma única escolha</b> entre grupos diferentes (só uma acontece).</p>
+      <p>Escolher 1 suco <b>ou</b> 1 salgado (só um item): <span class="conta">4 + 3 = 7</span></p>
+    </div>
+  </div>
+  <div class="lembre"><b>Pergunte-se:</b> “vou escolher uma coisa de cada grupo, ou só uma coisa no total?”</div>
+</section>
+
+<section id="exemplos">
+  <h2><span class="n">6</span>Exemplos resolvidos</h2>
+  <p class="dica" style="color:var(--suave)">Tente resolver antes de abrir a resposta!</p>
+
+  <details><summary>a) Uma moeda é lançada 3 vezes. Quantos resultados são possíveis?</summary>
+    Cada lançamento tem 2 resultados (cara ou coroa): <span class="conta">2 × 2 × 2 = 8</span>. <span class="resp">Resposta: 8</span></details>
+
+  <details><summary>b) Um dado e uma moeda são lançados juntos. Quantos resultados são possíveis?</summary>
+    Dado: 6 resultados. Moeda: 2 resultados. <span class="conta">6 × 2 = 12</span>. <span class="resp">Resposta: 12</span></details>
+
+  <details><summary>c) De uma cidade A para B há 3 estradas, e de B para C há 4 estradas. De quantas formas posso ir de A até C passando por B?</summary>
+    <span class="conta">3 × 4 = 12</span>. <span class="resp">Resposta: 12 caminhos</span></details>
+
+  <details><summary>d) Quantos números de 3 algarismos distintos podemos formar com 1, 2, 3, 4 e 5?</summary>
+    1ª posição: 5 opções; 2ª: 4 (não repete); 3ª: 3. <span class="conta">5 × 4 × 3 = 60</span>. <span class="resp">Resposta: 60</span></details>
+
+  <details><summary>e) Com 1, 2, 3, 4 e 5, quantos números PARES de 3 algarismos distintos podemos formar?</summary>
+    Comece pela restrição: a última posição precisa ser 2 ou 4 → 2 opções. Sobram 4 algarismos para a 1ª posição e 3 para a do meio.
+    <span class="conta">4 × 3 × 2 = 24</span>. <span class="resp">Resposta: 24</span></details>
+
+  <details><summary>f) Quantos anagramas tem a palavra AMOR?</summary>
+    Anagrama é qualquer ordem das letras. 4 letras para a 1ª posição, 3 para a 2ª, 2 para a 3ª e 1 para a última:
+    <span class="conta">4 × 3 × 2 × 1 = 24</span>. <span class="resp">Resposta: 24</span></details>
+
+  <details><summary>g) De quantas formas 5 alunos podem se sentar em fila em 5 cadeiras?</summary>
+    <span class="conta">5 × 4 × 3 × 2 × 1 = 120</span>. <span class="resp">Resposta: 120</span></details>
+
+  <details><summary>h) Uma placa tem 3 letras (26 opções) e 4 algarismos (0 a 9), podendo repetir. Quantas placas são possíveis?</summary>
+    <span class="conta">26 × 26 × 26 × 10 × 10 × 10 × 10 = 175.760.000</span>. <span class="resp">Resposta: 175.760.000 placas</span></details>
+</section>
+
+<section id="quiz">
+  <h2><span class="n">?</span>Quiz de revisão</h2>
+  <div class="card" id="quizbox"></div>
+  <div class="placar"><span id="placar">Acertos: 0 de 0</span><button class="btn" onclick="montaQuiz()">Recomeçar</button></div>
+</section>
+
+<footer class="mao">Bons estudos! Lembre: etapas → opções em cada etapa → multiplique.</footer>
+</div>
+
+<script>
+/* Árvore */
+(function(){
+  const cam=[["Azul","#1f6fb2"],["Branca","#94a3b8"],["Preta","#1d2b3a"]], ber=["Jeans","Moletom"];
+  const W=560,H=330, x0=40, x1=200, x2=360;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Árvore de possibilidades">`;
+  s+=`<circle cx="${x0}" cy="${H/2}" r="8" fill="#e8702a"/>`;
+  let k=0;
+  cam.forEach((c,i)=>{
+    const y=55+i*110;
+    s+=`<line x1="${x0}" y1="${H/2}" x2="${x1}" y2="${y}" stroke="#1d2b3a" stroke-width="2"/>`;
+    s+=`<rect x="${x1-38}" y="${y-15}" width="76" height="30" rx="6" fill="${c[1]}"/><text x="${x1}" y="${y+5}" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">${c[0]}</text>`;
+    ber.forEach((b,j)=>{
+      const yy=y-24+j*48; k++;
+      s+=`<line x1="${x1+38}" y1="${y}" x2="${x2-42}" y2="${yy}" stroke="#1d2b3a" stroke-width="2"/>`;
+      s+=`<rect x="${x2-42}" y="${yy-13}" width="84" height="26" rx="6" fill="#fff" stroke="#1d2b3a" stroke-width="1.5"/><text x="${x2}" y="${yy+5}" font-size="13" text-anchor="middle" fill="#1d2b3a">${b}</text>`;
+      s+=`<text x="${x2+54}" y="${yy+5}" font-size="13" fill="#e8702a" font-weight="700">${k}. ${c[0]} + ${b}</text>`;
+    });
+  });
+  s+=`</svg>`;
+  document.getElementById('arvoreBox').innerHTML=s;
+})();
+
+/* Montador */
+const nomes={A:["X-burguer","Misto","Frango","Vegetariano","Atum","Peru"],B:["Suco","Refri","Água","Chá","Leite","Limonada"],C:["Bolo","Pudim","Sorvete","Fruta","Gelatina","Brigadeiro"]};
+function monta(){
+  const a=+sA.value,b=+sB.value,c=+sC.value;
+  vA.textContent=a; vB.textContent=b; vC.textContent=c;
+  res.innerHTML=`${a} × ${b} × ${c} = <span>${a*b*c}</span> lanches`;
+  let h="";
+  for(let i=0;i<a;i++)for(let j=0;j<b;j++)for(let k=0;k<c;k++)
+    h+=`<span class="chip">${nomes.A[i]} + ${nomes.B[j]} + ${nomes.C[k]}</span>`;
+  lista.innerHTML=h;
+}
+[sA,sB,sC].forEach(e=>e.oninput=monta); monta();
+
+/* Quiz */
+const perguntas=[
+  {p:"Tenho 4 camisetas e 3 calças. Quantas combinações de roupa (1 camiseta e 1 calça) posso fazer?",o:["7","12","9","16"],c:1,e:"4 × 3 = 12. Usamos “e”: escolho uma camiseta E uma calça, então multiplicamos."},
+  {p:"Uma lanchonete tem 4 sanduíches, 3 sucos e 2 sobremesas. Quantos lanches diferentes (1 de cada) são possíveis?",o:["9","12","24","36"],c:2,e:"4 × 3 × 2 = 24."},
+  {p:"Uma moeda é lançada 4 vezes. Quantas sequências de resultados são possíveis?",o:["8","16","4","32"],c:1,e:"2 × 2 × 2 × 2 = 16."},
+  {p:"Quantas senhas de 4 algarismos (0 a 9) podem ser formadas, podendo repetir algarismos?",o:["40","5.040","10.000","1.000"],c:2,e:"10 × 10 × 10 × 10 = 10.000."},
+  {p:"E se os 4 algarismos da senha tiverem que ser todos diferentes?",o:["5.040","10.000","3.024","24"],c:0,e:"10 × 9 × 8 × 7 = 5.040. A cada posição, uma opção a menos."},
+  {p:"Quantos números de 2 algarismos existem (de 10 a 99)?",o:["100","99","90","81"],c:2,e:"O primeiro algarismo não pode ser 0: 9 opções. O segundo: 10 opções. 9 × 10 = 90."},
+  {p:"Quantos anagramas tem a palavra GATO?",o:["4","16","12","24"],c:3,e:"4 × 3 × 2 × 1 = 24."},
+  {p:"Uma biblioteca tem 5 livros de romance e 6 de aventura. Você vai pegar APENAS UM livro. Quantas escolhas tem?",o:["30","11","5","6"],c:1,e:"Aqui é “ou”: um de romance OU um de aventura. Então somamos: 5 + 6 = 11."},
+  {p:"Com os algarismos 1, 2, 3, 4 e 5, quantos números de 3 algarismos distintos podem ser formados?",o:["125","60","15","20"],c:1,e:"5 × 4 × 3 = 60."},
+  {p:"Com 1, 2, 3, 4 e 5, quantos números ÍMPARES de 3 algarismos distintos podem ser formados?",o:["36","24","60","48"],c:0,e:"A última posição precisa ser 1, 3 ou 5 (3 opções). Sobram 4 para a primeira e 3 para a do meio: 3 × 4 × 3 = 36."},
+  {p:"Uma turma tem 10 alunos. De quantas formas podemos escolher um representante e um vice (pessoas diferentes)?",o:["20","100","90","19"],c:2,e:"Representante: 10 opções. Vice: 9 (não pode ser o mesmo). 10 × 9 = 90."},
+  {p:"Um dado é lançado 2 vezes. Quantos resultados possíveis existem?",o:["12","36","6","18"],c:1,e:"6 × 6 = 36."}
+];
+let acertos=0,respondidas=0;
+function montaQuiz(){
+  acertos=0;respondidas=0;atualiza();
+  const box=document.getElementById('quizbox');box.innerHTML='';
+  perguntas.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q.p}</p>`;
+    const exp=document.createElement('div');exp.className='exp';exp.textContent=q.e;
+    q.o.forEach((t,j)=>{
+      const b=document.createElement('button');b.className='op';b.textContent=t;
+      b.onclick=()=>{
+        d.querySelectorAll('.op').forEach((x,k)=>{x.disabled=true;if(k===q.c)x.classList.add('certa')});
+        if(j!==q.c)b.classList.add('errada');else acertos++;
+        respondidas++;exp.style.display='block';atualiza();
+      };
+      d.appendChild(b);
+    });
+    d.appendChild(exp);box.appendChild(d);
+  });
+}
+function atualiza(){
+  let m=`Acertos: ${acertos} de ${respondidas}`;
+  if(respondidas===perguntas.length)m+=acertos>=10?' · Excelente! 🎉':acertos>=7?' · Muito bom, revise os erros!':' · Revise os exemplos e tente de novo!';
+  document.getElementById('placar').textContent=m;
+}
+montaQuiz();
+</script>
+</body>
+</html>
