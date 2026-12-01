@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemática 7º ano: Probabilidade e estimativa</title>
+<style>
+:root{
+  --papel:#fff9f2; --tinta:#2a2340; --roxo:#6b4fc9; --rosa:#e8578a; --menta:#2fa58a; --limao:#c9d63a;
+  --amarelo:#ffe07a; --vermelho:#d0453a; --suave:#6e6884; --cartao:#ffffff; --borda:#ecdfd0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--tinta); font-family:"Segoe UI","Trebuchet MS",sans-serif; font-size:17px; line-height:1.6;
+  background:var(--papel);
+  background-image:radial-gradient(#f1dcc8 1.2px,transparent 1.2px); background-size:22px 22px;
+}
+.wrap{max-width:920px; margin:0 auto; padding:26px 20px 100px}
+.mao,h1,h2,h3{font-family:"Segoe Print","Comic Sans MS","Bradley Hand",cursive}
+.tag{display:inline-block; background:var(--amarelo); padding:2px 12px; transform:rotate(-2deg); font-weight:700; border-radius:3px; box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+h1{font-size:clamp(28px,5vw,44px); line-height:1.15; margin:14px 0 6px; color:var(--roxo)}
+.sub{color:var(--suave); margin:0}
+nav{position:sticky; top:0; z-index:5; background:rgba(255,249,242,.95); backdrop-filter:blur(4px); margin:18px -10px 10px; padding:10px; border-bottom:2px dashed var(--borda); display:flex; gap:8px; flex-wrap:wrap}
+nav a{text-decoration:none; color:var(--tinta); font-size:14px; padding:4px 10px; border:1.5px solid var(--tinta); border-radius:20px; background:var(--cartao)}
+nav a:hover{background:var(--tinta); color:#fff}
+section{margin:40px 0; scroll-margin-top:70px}
+h2{font-size:26px; color:var(--rosa); margin:0 0 10px; display:flex; align-items:center; gap:10px}
+h2 .n{background:var(--rosa); color:#fff; font-size:15px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-family:"Segoe UI",sans-serif; flex:none}
+h3{font-size:19px; color:var(--roxo); margin:16px 0 6px}
+.card{background:var(--cartao); border:1.5px solid var(--borda); border-radius:10px; padding:18px 20px; box-shadow:3px 4px 0 rgba(42,35,64,.07)}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px}
+mark{background:linear-gradient(transparent 55%,#ffe07a 55%); padding:0 2px}
+.conta{font-family:Consolas,"Courier New",monospace; font-weight:700; background:#f3efff; border:1.5px dashed var(--roxo); padding:2px 8px; border-radius:5px; white-space:nowrap}
+.tri{display:inline-flex; border:2px solid var(--tinta); border-radius:8px; overflow:hidden; vertical-align:middle; font-family:Consolas,"Courier New",monospace; font-weight:800; font-size:15px; white-space:nowrap; margin:2px 0}
+.tri span{padding:1px 10px}
+.tri span:nth-child(1){background:#efe9ff}
+.tri span:nth-child(2){background:#fff3cf; border-left:2px solid var(--tinta); border-right:2px solid var(--tinta)}
+.tri span:nth-child(3){background:#dcf3ea}
+.legenda-tri{display:flex; gap:8px; flex-wrap:wrap; font-size:13px; font-weight:700}
+.legenda-tri span{padding:2px 10px; border-radius:6px; border:1.5px solid var(--tinta)}
+.cola{background:#fffbe8; border:2.5px dashed var(--tinta); border-radius:10px; padding:16px 20px}
+.cola ol{margin:6px 0; padding-left:22px}
+.formula{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; font-size:clamp(17px,2.6vw,21px); padding:16px; border:3px solid var(--roxo); border-radius:12px; background:#f6f3ff; margin:12px 0; text-align:center}
+.frac{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle}
+.frac span:first-child{border-bottom:2.5px solid var(--tinta); padding:0 6px}
+.frac span:last-child{padding:0 6px}
+.lembre{border-left:5px solid var(--menta); background:#ecf8f4; padding:10px 14px; margin-top:14px; border-radius:0 8px 8px 0}
+.lembre b{color:var(--menta)}
+.alerta{border-left:5px solid var(--vermelho); background:#fdeeec; padding:10px 14px; margin-top:14px; border-radius:0 8px 8px 0}
+.alerta b{color:var(--vermelho)}
+/* régua */
+.regua{position:relative; height:54px; margin:76px 14px 8px; border-radius:30px; background:linear-gradient(90deg,#f6c3c0,#ffe9a8,#c4ecd9)}
+.regua div{position:absolute; top:-64px; transform:translateX(-50%); font-size:12px; line-height:1.2; text-align:center; white-space:nowrap; font-weight:700}
+.regua div::after{content:""; display:block; width:2px; height:56px; background:var(--tinta); margin:2px auto 0}
+.regua-legenda{display:flex; justify-content:space-between; font-size:13px; color:var(--suave); padding:0 4px}
+/* tabela */
+table{width:100%; border-collapse:collapse; font-size:16px}
+th,td{border:1.5px solid var(--borda); padding:8px 10px; text-align:left}
+th{background:#fbeee2}
+td.c{text-align:center}
+.tabela-scroll{overflow-x:auto}
+/* barras */
+.barras{display:flex; align-items:flex-end; gap:18px; height:190px; padding:10px 10px 0; border-left:2px solid var(--tinta); border-bottom:2px solid var(--tinta); position:relative; max-width:420px; margin:10px auto 4px}
+.barra{flex:1; background:var(--roxo); border-radius:6px 6px 0 0; position:relative; display:flex; justify-content:center; transition:height .3s}
+.barra b{position:absolute; top:-24px; font-size:14px}
+.barra small{position:absolute; bottom:-26px; font-weight:700}
+.passo{counter-increment:p; position:relative; padding-left:38px; margin:10px 0}
+.passo::before{content:counter(p); position:absolute; left:0; top:1px; width:26px; height:26px; border-radius:50%; background:var(--menta); color:#fff; display:grid; place-items:center; font-size:14px; font-weight:700}
+.passos{counter-reset:p}
+.selo{display:inline-block; padding:4px 12px; border-radius:20px; font-weight:800; color:#fff; background:var(--menta)}
+/* simulador */
+.sim-bot{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:8px 0}
+.sim-bot button{font:inherit; font-weight:700; border:2px solid var(--tinta); background:#fff; color:var(--tinta); padding:6px 14px; border-radius:24px; cursor:pointer}
+.sim-bot button:hover{background:var(--tinta); color:#fff}
+.sim{position:relative; display:flex; align-items:flex-end; gap:10px; height:200px; border-bottom:2px solid var(--tinta); padding:0 6px; margin:30px 0 34px}
+.sim .col{flex:1; position:relative; height:100%; display:flex; align-items:flex-end}
+.sim .col div{width:100%; background:var(--rosa); border-radius:6px 6px 0 0; transition:height .35s}
+.sim .col span{position:absolute; bottom:-26px; left:50%; transform:translateX(-50%); font-size:22px}
+.sim .col em{position:absolute; left:50%; transform:translateX(-50%); font-style:normal; font-size:13px; font-weight:700; white-space:nowrap}
+.sim .meta{position:absolute; left:0; right:0; border-top:2.5px dashed var(--roxo); pointer-events:none}
+.sim .meta i{position:absolute; right:0; top:-22px; font-size:12px; font-style:normal; color:var(--roxo); font-weight:700; background:#fff; padding:0 4px}
+.info-sim{text-align:center; font-weight:700}
+details{background:#fff; border:1.5px solid var(--borda); border-radius:8px; padding:10px 14px; margin:10px 0}
+summary{cursor:pointer; font-weight:700}
+details[open] summary{color:var(--roxo); margin-bottom:6px}
+.resp{color:var(--menta); font-weight:700}
+/* quiz */
+.q{margin:0 0 18px}
+.q p{font-weight:700; margin:0 0 8px}
+.op{display:block; width:100%; text-align:left; font:inherit; font-size:16px; background:#fff; border:1.5px solid #d9cfe0; border-radius:6px; padding:8px 12px; margin:6px 0; cursor:pointer; color:var(--tinta)}
+.op:hover:not(:disabled){border-color:var(--roxo)}
+.op.certa{background:#dff3ea; border-color:var(--menta)}
+.op.errada{background:#fbe1dc; border-color:var(--vermelho)}
+.exp{display:none; font-size:15px; padding:6px 12px; border-left:4px solid var(--menta); background:#f1f8f5}
+.placar{position:sticky; bottom:60px; margin-top:16px; text-align:center}
+.placar span{display:inline-block; background:var(--tinta); color:#fff; padding:8px 18px; border-radius:30px; font-weight:700}
+button.btn{font:inherit; background:var(--rosa); color:#fff; border:0; padding:8px 18px; border-radius:30px; cursor:pointer; margin-left:8px}
+footer{color:var(--suave); font-size:14px; margin-top:40px}
+@media print{
+  nav,.placar,button.btn,#simulador{display:none}
+  .exp{display:block}
+  section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag mao">Matemática · 7º ano · Revisão!</span>
+  <h1>Probabilidade: a clássica e a estimada</h1>
+  <p class="sub">Material de estudo para a prova: como calcular a chance de algo acontecer pelo raciocínio e pelos dados, com todas as respostas em fração, decimal e porcentagem.</p>
+</header>
+
+<nav>
+  <a href="#resumo">Resumo</a>
+  <a href="#ideia">O que é</a>
+  <a href="#classica">Clássica</a>
+  <a href="#estimativa">Estimativa</a>
+  <a href="#porcentagem">Fração · decimal · %</a>
+  <a href="#simulador">Simulador</a>
+  <a href="#ex1">Exemplo 1</a>
+  <a href="#ex2">Exemplo 2</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<section id="resumo">
+  <h2><span class="n">★</span>Resumo para a prova</h2>
+  <div class="cola">
+    <p style="margin-top:0">Em todos os resultados desta página, a resposta aparece nas <b>três formas</b>:</p>
+    <div class="legenda-tri"><span style="background:#efe9ff">Fração</span><span style="background:#fff3cf">Decimal</span><span style="background:#dcf3ea">Porcentagem</span></div>
+    <p>Exemplo: <span class="tri"><span>1/4</span><span>0,25</span><span>25%</span></span> são três jeitos de escrever <b>o mesmo número</b>.</p>
+    <h3>Como resolver uma questão de probabilidade</h3>
+    <ol>
+      <li>Descubra o <b>total</b> (todos os casos possíveis ou todas as observações). Se for uma tabela ou gráfico, <b>some tudo</b>.</li>
+      <li>Descubra quantos casos <b>interessam</b> (casos favoráveis).</li>
+      <li>Monte a <b>fração</b>: favoráveis ÷ total. <b>Simplifique</b> se der.</li>
+      <li>Transforme em <b>decimal</b> (divida o de cima pelo de baixo).</li>
+      <li>Transforme em <b>porcentagem</b> (multiplique o decimal por 100).</li>
+      <li>Leia a pergunta de novo: ela pede <b>comparar</b> com algum valor? Pede a forma clássica ou a estimada?</li>
+    </ol>
+    <h3>Não esqueça</h3>
+    <ul>
+      <li>A probabilidade vai de <b>0 a 1</b> (ou de <b>0% a 100%</b>).</li>
+      <li><b>Clássica:</b> todos os resultados com a mesma chance (moeda, dado, sorteio).</li>
+      <li><b>Estimada:</b> usa dados que já aconteceram (tabela, gráfico, pesquisa).</li>
+      <li>A soma das probabilidades de todos os resultados possíveis dá <b>1</b> (ou <b>100%</b>).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ideia">
+  <h2><span class="n">1</span>O que é probabilidade?</h2>
+  <div class="card">
+    <p><b>Probabilidade</b> é um número que mede a <mark>chance de um evento acontecer</mark>. Ela pode ser escrita como <b>fração</b>, <b>número decimal</b> ou <b>porcentagem</b>.</p>
+    <div class="grid">
+      <div><h3>Espaço amostral</h3><p style="margin:0">Todos os resultados possíveis. No dado: {1, 2, 3, 4, 5, 6}.</p></div>
+      <div><h3>Evento</h3><p style="margin:0">O resultado que nos interessa. Ex.: “sair número par” = {2, 4, 6}.</p></div>
+    </div>
+    <h3>A régua da probabilidade</h3>
+    <div class="regua">
+      <div style="left:0%">0<br>0<br>0%</div>
+      <div style="left:25%">1/4<br>0,25<br>25%</div>
+      <div style="left:50%">1/2<br>0,5<br>50%</div>
+      <div style="left:75%">3/4<br>0,75<br>75%</div>
+      <div style="left:100%">1<br>1<br>100%</div>
+    </div>
+    <div class="regua-legenda"><span>impossível<br>(sair 7 no dado)</span><span>pouco provável</span><span>meio a meio<br>(cara na moeda)</span><span>muito provável</span><span style="text-align:right">certo<br>(sair menos que 7)</span></div>
+    <div class="alerta"><b>Atenção:</b> a probabilidade fica sempre <b>entre 0 e 1</b> (ou entre 0% e 100%). Nunca é negativa e nunca passa de 100%.</div>
+  </div>
+</section>
+
+<section id="classica">
+  <h2><span class="n">2</span>Probabilidade clássica (teórica)</h2>
+  <div class="card">
+    <p>Usamos quando <mark>todos os resultados têm a mesma chance</mark> de acontecer (são <b>equiprováveis</b>), como numa moeda ou num dado sem defeito. Não precisamos fazer nenhum experimento: basta raciocinar.</p>
+    <div class="formula">
+      <span>P(evento) =</span>
+      <span class="frac"><span>nº de casos favoráveis</span><span>nº de casos possíveis</span></span>
+    </div>
+    <ul>
+      <li>Sair <b>cara</b> numa moeda: <span class="tri"><span>1/2</span><span>0,5</span><span>50%</span></span></li>
+      <li>Sair <b>número par</b> num dado (3 de 6): <span class="tri"><span>3/6 = 1/2</span><span>0,5</span><span>50%</span></span></li>
+      <li>Sair o <b>número 5</b> num dado: <span class="tri"><span>1/6</span><span>≈ 0,167</span><span>≈ 16,7%</span></span></li>
+      <li>Sortear <b>1 fruta entre 4</b>, supondo que todas têm a mesma chance: <span class="tri"><span>1/4</span><span>0,25</span><span>25%</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="estimativa">
+  <h2><span class="n">3</span>Estimativa da probabilidade (pela frequência)</h2>
+  <div class="card">
+    <p>Na vida real, nem tudo tem a mesma chance. Uma fruta pode ser mais preferida que outra! Nesses casos, usamos <mark>dados que já aconteceram</mark> (uma pesquisa, uma tabela, um gráfico) para <b>estimar</b> a probabilidade.</p>
+    <div class="formula">
+      <span>Estimativa ≈</span>
+      <span class="frac"><span>nº de vezes que o evento aconteceu</span><span>nº total de observações</span></span>
+    </div>
+    <p>Esse resultado também é chamado de <b>frequência relativa</b>.</p>
+    <div class="grid">
+      <div class="card" style="background:#f6f3ff">
+        <h3 style="margin-top:0">Clássica</h3>
+        <ul style="margin:0;padding-left:20px">
+          <li>Baseada no <b>raciocínio</b></li>
+          <li>Supõe que tudo tem <b>a mesma chance</b></li>
+          <li>Ex.: 1 fruta entre 4 → <span class="tri"><span>1/4</span><span>0,25</span><span>25%</span></span></li>
+        </ul>
+      </div>
+      <div class="card" style="background:#fff0f5">
+        <h3 style="margin-top:0">Estimada</h3>
+        <ul style="margin:0;padding-left:20px">
+          <li>Baseada em <b>dados reais</b> (experiência)</li>
+          <li>Mostra o que <b>costuma acontecer</b></li>
+          <li>Ex.: 9 de 30 alunos preferem banana → <span class="tri"><span>9/30 = 3/10</span><span>0,3</span><span>30%</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lembre"><b>Importante:</b> quanto <b>mais dados</b> (mais repetições), mais confiável fica a estimativa. Veja no simulador abaixo!</div>
+  </div>
+</section>
+
+<section id="porcentagem">
+  <h2><span class="n">4</span>Fração, decimal e porcentagem</h2>
+  <div class="card">
+    <p>Na prova, a resposta pode ser pedida em qualquer uma das três formas. Saiba ir de uma para a outra:</p>
+    <div class="grid">
+      <div><h3>Fração → decimal</h3><p style="margin:0">Divida o de cima pelo de baixo.<br><span class="conta">3/5 → 3 ÷ 5 = 0,6</span></p></div>
+      <div><h3>Decimal → porcentagem</h3><p style="margin:0">Multiplique por 100.<br><span class="conta">0,6 × 100 = 60%</span></p></div>
+      <div><h3>Porcentagem → fração</h3><p style="margin:0">Coloque sobre 100 e simplifique.<br><span class="conta">60% = 60/100 = 3/5</span></p></div>
+      <div><h3>Porcentagem → decimal</h3><p style="margin:0">Divida por 100.<br><span class="conta">60% ÷ 100 = 0,6</span></p></div>
+    </div>
+    <h3>Tabela das que mais aparecem</h3>
+    <div class="tabela-scroll">
+    <table>
+      <tr><th>Fração</th><th>Conta</th><th>Decimal</th><th>Porcentagem</th></tr>
+      <tr><td>1/2</td><td>1 ÷ 2</td><td>0,5</td><td><b>50%</b></td></tr>
+      <tr><td>1/4</td><td>1 ÷ 4</td><td>0,25</td><td><b>25%</b></td></tr>
+      <tr><td>3/4</td><td>3 ÷ 4</td><td>0,75</td><td><b>75%</b></td></tr>
+      <tr><td>1/5</td><td>1 ÷ 5</td><td>0,2</td><td><b>20%</b></td></tr>
+      <tr><td>2/5</td><td>2 ÷ 5</td><td>0,4</td><td><b>40%</b></td></tr>
+      <tr><td>3/5</td><td>3 ÷ 5</td><td>0,6</td><td><b>60%</b></td></tr>
+      <tr><td>1/10</td><td>1 ÷ 10</td><td>0,1</td><td><b>10%</b></td></tr>
+      <tr><td>3/10</td><td>3 ÷ 10</td><td>0,3</td><td><b>30%</b></td></tr>
+      <tr><td>18/25</td><td>18 ÷ 25</td><td>0,72</td><td><b>72%</b></td></tr>
+      <tr><td>1/3</td><td>1 ÷ 3</td><td>≈ 0,333</td><td><b>≈ 33,3%</b></td></tr>
+      <tr><td>1/6</td><td>1 ÷ 6</td><td>≈ 0,167</td><td><b>≈ 16,7%</b></td></tr>
+    </table>
+    </div>
+    <div class="lembre"><b>Atalho:</b> se der para transformar o denominador em 100, fica mais fácil! Ex.: <span class="conta">3/5 = 60/100 = 0,60 = 60%</span> (multipliquei em cima e embaixo por 20).</div>
+    <div class="alerta"><b>Cuidado:</b> 0,5 é <b>50%</b>, e não 5%! E 0,05 é 5%.</div>
+  </div>
+</section>
+
+<section id="simulador">
+  <h2><span class="n">5</span>Simulador: lance um dado!</h2>
+  <div class="card">
+    <p>A probabilidade <b>clássica</b> de cada face é <span class="tri"><span>1/6</span><span>≈ 0,167</span><span>≈ 16,7%</span></span>. Lance o dado muitas vezes e veja a <b>estimativa</b> (frequência) de cada face chegando perto da linha tracejada.</p>
+    <div class="sim-bot">
+      <button onclick="lanca(1)">Lançar 1 vez</button>
+      <button onclick="lanca(10)">+10</button>
+      <button onclick="lanca(100)">+100</button>
+      <button onclick="lanca(1000)">+1000</button>
+      <button onclick="zera()" style="border-color:var(--vermelho);color:var(--vermelho)">Zerar</button>
+    </div>
+    <div class="sim" id="sim"></div>
+    <p class="info-sim" id="infoSim">Total de lançamentos: 0</p>
+    <div class="lembre"><b>O que você deve perceber:</b> com poucos lançamentos, as barras ficam bem diferentes umas das outras. Com milhares, todas ficam perto de 16,7%.</div>
+  </div>
+</section>
+
+<section id="ex1">
+  <h2><span class="n">6</span>Exemplo 1: a fruta preferida da turma</h2>
+  <div class="card">
+    <p>A professora perguntou aos alunos qual é a fruta preferida de cada um. <b>Qual a estimativa da probabilidade de um aluno sorteado preferir banana?</b> Compare com a probabilidade clássica.</p>
+    <div class="tabela-scroll">
+    <table style="max-width:420px">
+      <tr><th>Fruta</th><th>Nº de alunos</th></tr>
+      <tr><td>🍎 Maçã</td><td class="c">12</td></tr>
+      <tr><td>🍌 Banana</td><td class="c"><b>9</b></td></tr>
+      <tr><td>🍇 Uva</td><td class="c">6</td></tr>
+      <tr><td>🥭 Manga</td><td class="c">3</td></tr>
+      <tr><th>Total</th><th class="c">30</th></tr>
+    </table>
+    </div>
+    <p style="font-size:13px;color:var(--suave)">Fonte: dados fictícios.</p>
+    <div class="passos">
+      <div class="passo"><b>Some o total de alunos:</b> <span class="conta">12 + 9 + 6 + 3 = 30</span></div>
+      <div class="passo"><b>Estimativa (pelos dados):</b> 9 alunos de 30 → <span class="tri"><span>9/30 = 3/10</span><span>0,3</span><span>30%</span></span></div>
+      <div class="passo"><b>Probabilidade clássica</b> (4 frutas com a mesma chance): <span class="tri"><span>1/4</span><span>0,25</span><span>25%</span></span></div>
+      <div class="passo"><b>Compare:</b> a estimativa (0,3 ou 30%) é <b>maior</b> que a clássica (0,25 ou 25%). Ou seja, na turma, a banana é escolhida mais do que seria se todas as frutas tivessem a mesma chance.</div>
+    </div>
+    <h3>Todas as frutas nas três formas</h3>
+    <div class="tabela-scroll">
+    <table>
+      <tr><th>Fruta</th><th>Fração</th><th>Decimal</th><th>Porcentagem</th></tr>
+      <tr><td>🍎 Maçã</td><td>12/30 = 2/5</td><td>0,4</td><td><b>40%</b></td></tr>
+      <tr><td>🍌 Banana</td><td>9/30 = 3/10</td><td>0,3</td><td><b>30%</b></td></tr>
+      <tr><td>🍇 Uva</td><td>6/30 = 1/5</td><td>0,2</td><td><b>20%</b></td></tr>
+      <tr><td>🥭 Manga</td><td>3/30 = 1/10</td><td>0,1</td><td><b>10%</b></td></tr>
+      <tr><th>Total</th><th>30/30 = 1</th><th>1</th><th>100%</th></tr>
+    </table>
+    </div>
+    <div class="lembre"><b>Repare:</b> somando todas, dá <b>1</b> (ou <b>100%</b>). A probabilidade clássica de 25% para cada fruta não mostra essas diferenças.</div>
+  </div>
+</section>
+
+<section id="ex2">
+  <h2><span class="n">7</span>Exemplo 2: os lances livres da Júlia</h2>
+  <div class="card">
+    <p>Júlia joga basquete. Nos treinos, ela fez 25 lances livres. A treinadora disse que Júlia só vai cobrar os lances livres no campeonato se a <b>estimativa da probabilidade de acerto for maior que 70%</b>.</p>
+    <h3 style="text-align:center">Lances livres da Júlia nos treinos</h3>
+    <div class="barras" style="max-width:300px">
+      <div class="barra" style="height:100%;background:var(--menta)"><b>18</b><small>Acertos</small></div>
+      <div class="barra" style="height:39%;background:var(--rosa)"><b>7</b><small>Erros</small></div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--suave);margin-top:32px">Fonte: dados fictícios.</p>
+    <div class="passos">
+      <div class="passo"><b>Leia o gráfico:</b> 18 acertos e 7 erros.</div>
+      <div class="passo"><b>Total de arremessos:</b> <span class="conta">18 + 7 = 25</span></div>
+      <div class="passo"><b>Estimativa de acerto:</b> 18 de 25 → <span class="tri"><span>18/25 = 72/100</span><span>0,72</span><span>72%</span></span></div>
+      <div class="passo"><b>Estimativa de erro:</b> 7 de 25 → <span class="tri"><span>7/25 = 28/100</span><span>0,28</span><span>28%</span></span></div>
+      <div class="passo"><b>Compare com 70%</b> <span class="tri"><span>7/10</span><span>0,7</span><span>70%</span></span>: 72% (0,72) é <b>maior</b> que 70% (0,70). <span class="selo">Júlia vai cobrar os lances livres! 🏀</span></div>
+    </div>
+    <div class="alerta"><b>Erro comum:</b> dividir os acertos pelos erros (18/7). O total precisa incluir <b>todos os arremessos</b>: acertos + erros.</div>
+  </div>
+</section>
+
+<section id="treino">
+  <h2><span class="n">✎</span>Treine mais</h2>
+  <p style="color:var(--suave)">Tente resolver antes de abrir a resposta.</p>
+  <details><summary>a) Numa pesquisa com 30 alunos, 6 preferem uva. Qual a estimativa de um aluno sorteado preferir uva?</summary>
+    6 de 30: <span class="tri"><span>6/30 = 1/5</span><span>0,2</span><span>20%</span></span> <span class="resp">É menor que a clássica de 25%.</span></details>
+  <details><summary>b) Numa caixa há 3 bolas azuis, 5 vermelhas e 2 verdes. Qual a probabilidade de sortear uma verde? E uma vermelha?</summary>
+    Total: 3 + 5 + 2 = 10 bolas.<br>
+    Verde: <span class="tri"><span>2/10 = 1/5</span><span>0,2</span><span>20%</span></span><br>
+    Vermelha: <span class="tri"><span>5/10 = 1/2</span><span>0,5</span><span>50%</span></span></details>
+  <details><summary>c) Em uma pesquisa com 50 alunos, 18 preferem futebol. Qual a estimativa de um aluno escolhido ao acaso preferir futebol?</summary>
+    <span class="tri"><span>18/50 = 9/25 = 36/100</span><span>0,36</span><span>36%</span></span></details>
+  <details><summary>d) Ao lançar um dado, qual a probabilidade de sair um número maior que 4?</summary>
+    Maiores que 4: 5 e 6 → 2 casos de 6. <span class="tri"><span>2/6 = 1/3</span><span>≈ 0,333</span><span>≈ 33,3%</span></span></details>
+  <details><summary>e) Num sorteio com 40 rifas, Ana comprou 8. Qual a chance de Ana ganhar?</summary>
+    <span class="tri"><span>8/40 = 1/5</span><span>0,2</span><span>20%</span></span></details>
+  <details><summary>f) Escreva 45% como fração simplificada e como decimal.</summary>
+    <span class="tri"><span>45/100 = 9/20</span><span>0,45</span><span>45%</span></span> (dividi 45 e 100 por 5).</details>
+  <details><summary>g) Lucas lançou uma moeda 10 vezes e saiu cara 7 vezes. A moeda está “viciada”?</summary>
+    Estimativa: <span class="tri"><span>7/10</span><span>0,7</span><span>70%</span></span> · Clássica: <span class="tri"><span>1/2</span><span>0,5</span><span>50%</span></span><br>
+    Mas 10 lançamentos são <b>poucos</b>! Para saber, ele precisaria lançar muito mais vezes. <span class="resp">Resposta: não dá para concluir com tão poucos lançamentos.</span></details>
+</section>
+
+<section id="quiz">
+  <h2><span class="n">?</span>Quiz de revisão</h2>
+  <div class="card" id="quizbox"></div>
+  <div class="placar"><span id="placar">Acertos: 0 de 0</span><button class="btn" onclick="montaQuiz()">Recomeçar</button></div>
+</section>
+
+<footer class="mao">Bons estudos! Lembre: probabilidade = o que eu quero ÷ o total.</footer>
+</div>
+
+<script>
+/* Simulador */
+const faces=["⚀","⚁","⚂","⚃","⚄","⚅"]; let cont=[0,0,0,0,0,0], tot=0;
+const sim=document.getElementById('sim'); const ESC=40; // eixo vai até 40%
+sim.innerHTML=faces.map((f,i)=>`<div class="col"><div id="b${i}" style="height:0"></div><em id="e${i}" style="bottom:4px">0%</em><span>${f}</span></div>`).join('')+
+  `<div class="meta" style="bottom:${(100/6)/ESC*100}%"><i>clássica: 16,7%</i></div>`;
+function desenha(){
+  for(let i=0;i<6;i++){
+    const p= tot? cont[i]/tot*100 : 0;
+    const h=Math.min(p,ESC)/ESC*100;
+    document.getElementById('b'+i).style.height=h+'%';
+    const e=document.getElementById('e'+i); e.style.bottom=`calc(${h}% + 4px)`;
+    e.textContent=p.toFixed(1).replace('.',',')+'%';
+  }
+  document.getElementById('infoSim').textContent=`Total de lançamentos: ${tot.toLocaleString('pt-BR')}`;
+}
+function lanca(n){for(let k=0;k<n;k++){cont[Math.floor(Math.random()*6)]++;tot++}desenha()}
+function zera(){cont=[0,0,0,0,0,0];tot=0;desenha()}
+desenha();
+
+/* Quiz */
+const perguntas=[
+  {p:"Qual a probabilidade de sair um número par ao lançar um dado comum?",o:["1/6","1/3","1/2","2/3"],c:2,e:"Pares: 2, 4 e 6 → 3 de 6. Fração: 3/6 = 1/2 · Decimal: 0,5 · Porcentagem: 50%."},
+  {p:"Qual a probabilidade de sair o número 7 em um dado comum?",o:["0","1/7","1/6","1"],c:0,e:"O dado só tem faces de 1 a 6. É um evento impossível. Fração: 0/6 = 0 · Decimal: 0 · Porcentagem: 0%."},
+  {p:"Qual destes valores NÃO pode ser uma probabilidade?",o:["0,5","3/4","1,2","0%"],c:2,e:"A probabilidade vai de 0 a 1 (0% a 100%). 1,2 é o mesmo que 120%, maior que 1. Impossível!"},
+  {p:"Uma urna tem 3 bolas azuis, 5 vermelhas e 2 verdes. Qual a probabilidade de sortear uma azul? (resposta em decimal)",o:["0,03","0,3","0,33","0,5"],c:1,e:"Total: 10 bolas. Azuis: 3. Fração: 3/10 · Decimal: 0,3 · Porcentagem: 30%."},
+  {p:"Em uma lanchonete, 200 clientes foram observados e 50 pediram suco de laranja. Qual a estimativa de o próximo cliente pedir suco de laranja?",o:["50%","20%","25%","40%"],c:2,e:"Fração: 50/200 = 1/4 · Decimal: 0,25 · Porcentagem: 25%."},
+  {p:"Uma loja vendeu 80 camisetas: 32 eram azuis. Qual a estimativa de a próxima camiseta vendida ser azul? (resposta em fração simplificada)",o:["32/100","1/4","2/5","1/2"],c:2,e:"32/80: dividindo por 16 → 2/5. Decimal: 0,4 · Porcentagem: 40%."},
+  {p:"A loja vende camisetas em 5 cores. Qual a probabilidade CLÁSSICA de a próxima vendida ser azul, supondo que todas as cores têm a mesma chance?",o:["0,4","0,2","0,25","0,5"],c:1,e:"1 cor entre 5. Fração: 1/5 · Decimal: 0,2 · Porcentagem: 20%."},
+  {p:"Um time jogou 20 partidas e venceu 12. Qual a estimativa da probabilidade de vitória?",o:["12%","60%","40%","1/12"],c:1,e:"Fração: 12/20 = 3/5 · Decimal: 0,6 · Porcentagem: 60%."},
+  {p:"Pedro só entra no time de vôlei se a estimativa de acertar o saque for maior que 80%. Ele acertou 17 de 20 saques. Ele entra no time?",o:["Sim, porque 17/20 = 0,85 = 85%, maior que 80%","Não, porque 17/20 = 17%","Não, porque errou 3 saques","Sim, porque 17 é maior que 3"],c:0,e:"Fração: 17/20 = 85/100 · Decimal: 0,85 · Porcentagem: 85%. Como 85% > 80%, Pedro entra no time!"},
+  {p:"Transforme 3/4 em decimal e porcentagem:",o:["0,34 e 34%","0,75 e 75%","0,43 e 43%","7,5 e 75%"],c:1,e:"3 ÷ 4 = 0,75 → 0,75 × 100 = 75%."},
+  {p:"Qual fração é igual a 0,35?",o:["7/20","3/5","35/10","1/35"],c:0,e:"0,35 = 35/100. Dividindo em cima e embaixo por 5: 7/20. Porcentagem: 35%."},
+  {p:"Qual destas NÃO representa a mesma probabilidade que as outras?",o:["1/4","0,25","25%","0,4"],c:3,e:"1/4 = 0,25 = 25%. Já 0,4 é 40% (ou 2/5)."},
+  {p:"Quanto é 0,5 em porcentagem?",o:["5%","0,5%","50%","500%"],c:2,e:"0,5 × 100 = 50%. Cuidado: 5% seria 0,05."},
+  {p:"Qual é a diferença entre a probabilidade clássica e a estimada?",o:["Não há diferença","A clássica usa raciocínio supondo chances iguais; a estimada usa dados que já aconteceram","A estimada é sempre maior","A clássica só serve para moedas"],c:1,e:"A clássica é teórica (casos favoráveis ÷ casos possíveis). A estimada vem da frequência observada em dados reais."},
+  {p:"Ao lançar um dado muitas e muitas vezes, o que acontece com a frequência de cada face?",o:["Fica cada vez mais perto de 1/6","Fica cada vez mais longe de 1/6","Fica sempre igual a zero","Uma face sempre ganha"],c:0,e:"Quanto mais repetições, mais a estimativa se aproxima da clássica: 1/6 ≈ 0,167 ≈ 16,7%. Teste no simulador!"}
+];
+let acertos=0,respondidas=0;
+function montaQuiz(){
+  acertos=0;respondidas=0;atualiza();
+  const box=document.getElementById('quizbox');box.innerHTML='';
+  perguntas.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q.p}</p>`;
+    const exp=document.createElement('div');exp.className='exp';exp.textContent=q.e;
+    q.o.forEach((t,j)=>{
+      const b=document.createElement('button');b.className='op';b.textContent=t;
+      b.onclick=()=>{
+        d.querySelectorAll('.op').forEach((x,k)=>{x.disabled=true;if(k===q.c)x.classList.add('certa')});
+        if(j!==q.c)b.classList.add('errada');else acertos++;
+        respondidas++;exp.style.display='block';atualiza();
+      };
+      d.appendChild(b);
+    });
+    d.appendChild(exp);box.appendChild(d);
+  });
+}
+function atualiza(){
+  let m=`Acertos: ${acertos} de ${respondidas}`;
+  if(respondidas===perguntas.length)m+=acertos>=13?' · Excelente! 🎉':acertos>=9?' · Muito bom, revise os erros!':' · Revise os exercícios e tente de novo!';
+  document.getElementById('placar').textContent=m;
+}
+montaQuiz();
+</script>
+</body>
+</html>
