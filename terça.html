@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova de terça · 9º ano · Português e Geografia</title>
+<style>
+:root{
+  --papel:#fbf8f1; --tinta:#1e2433; --suave:#667085; --cartao:#fff; --borda:#e7dfcf;
+  --pt:#b8432f; --pt-claro:#fbeae5; --geo:#0f7c8c; --geo-claro:#e2f3f4;
+  --verde:#2e8a5a; --vermelho:#c23a2e; --amarelo:#ffe17a;
+  --cor:var(--pt); --cor-claro:var(--pt-claro);
+}
+body.geo{--cor:var(--geo); --cor-claro:var(--geo-claro)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--tinta); font-family:"Segoe UI","Trebuchet MS",sans-serif; font-size:17px; line-height:1.6; background:var(--papel);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.025) 1px,transparent 1px); background-size:28px 100%}
+.wrap{max-width:940px; margin:0 auto; padding:24px 20px 110px}
+.mao,h1,h2,h3{font-family:"Segoe Print","Comic Sans MS","Bradley Hand",cursive}
+header{text-align:center; padding:18px 0 8px}
+.tag{display:inline-block; background:var(--amarelo); padding:2px 14px; transform:rotate(-2deg); font-weight:700; border-radius:3px; box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+h1{font-size:clamp(34px,7vw,58px); margin:10px 0 2px; line-height:1.1}
+h1 span{color:var(--pt)} h1 em{font-style:normal; color:var(--geo)}
+.sub{color:var(--suave); margin:0}
+.abas{display:flex; gap:10px; justify-content:center; margin:20px 0 8px; flex-wrap:wrap}
+.aba{font:inherit; font-weight:800; font-size:18px; padding:10px 24px; border-radius:14px 14px 4px 4px; border:2.5px solid var(--tinta); background:#fff; cursor:pointer; color:var(--tinta)}
+.aba.pt.ativa{background:var(--pt); color:#fff; border-color:var(--pt)}
+.aba.geo.ativa{background:var(--geo); color:#fff; border-color:var(--geo)}
+nav{position:sticky; top:0; z-index:5; background:rgba(251,248,241,.96); backdrop-filter:blur(4px); margin:0 -10px 10px; padding:10px; border-bottom:2px dashed var(--borda); display:flex; gap:7px; flex-wrap:wrap; justify-content:center}
+nav a{text-decoration:none; color:var(--tinta); font-size:14px; padding:3px 11px; border:1.5px solid var(--cor); border-radius:20px; background:#fff}
+nav a:hover{background:var(--cor); color:#fff}
+.materia{display:none} .materia.ativa{display:block}
+section{margin:36px 0; scroll-margin-top:80px}
+h2{font-size:26px; color:var(--cor); margin:0 0 10px; display:flex; align-items:center; gap:10px}
+h2 .n{background:var(--cor); color:#fff; font-size:15px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-family:"Segoe UI",sans-serif; flex:none}
+h3{font-size:19px; color:var(--cor); margin:16px 0 6px}
+.card{background:var(--cartao); border:1.5px solid var(--borda); border-radius:10px; padding:18px 20px; box-shadow:3px 4px 0 rgba(30,36,51,.07)}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px}
+mark{background:linear-gradient(transparent 55%,#ffe17a 55%); padding:0 2px}
+.ex{background:var(--cor-claro); border-radius:8px; padding:8px 12px; margin:8px 0; font-style:italic}
+.ex b{font-style:normal; color:var(--cor)}
+.ok{color:var(--verde); font-weight:800} .no{color:var(--vermelho); font-weight:800}
+.lembre{border-left:5px solid var(--verde); background:#ecf7f0; padding:10px 14px; margin-top:14px; border-radius:0 8px 8px 0}
+.lembre b{color:var(--verde)}
+.alerta{border-left:5px solid var(--vermelho); background:#fdeeec; padding:10px 14px; margin-top:14px; border-radius:0 8px 8px 0}
+.alerta b{color:var(--vermelho)}
+table{width:100%; border-collapse:collapse; font-size:15.5px}
+th,td{border:1.5px solid var(--borda); padding:8px 10px; text-align:left; vertical-align:top}
+th{background:var(--cor-claro)}
+.tabela-scroll{overflow-x:auto}
+.texto{background:#fffdf6; border:1.5px dashed var(--cor); border-radius:8px; padding:16px 20px; font-family:Georgia,"Times New Roman",serif; font-size:17.5px}
+.texto p{margin:0 0 10px; text-indent:1.5em}
+.icone{font-size:34px; line-height:1}
+.geo-card{display:flex; gap:14px; align-items:flex-start}
+/* quiz */
+.q{margin:0 0 18px}
+.q p{font-weight:700; margin:0 0 8px}
+.op{display:block; width:100%; text-align:left; font:inherit; font-size:16px; background:#fff; border:1.5px solid #d7d2c6; border-radius:6px; padding:8px 12px; margin:6px 0; cursor:pointer; color:var(--tinta)}
+.op:hover:not(:disabled){border-color:var(--cor)}
+.op.certa{background:#dff3e7; border-color:var(--verde)}
+.op.errada{background:#fbe1dc; border-color:var(--vermelho)}
+.exp{display:none; font-size:15px; padding:6px 12px; border-left:4px solid var(--verde); background:#f1f8f3}
+.placar{position:sticky; bottom:60px; margin-top:16px; text-align:center}
+.placar span{display:inline-block; background:var(--tinta); color:#fff; padding:8px 18px; border-radius:30px; font-weight:700}
+button.btn{font:inherit; background:var(--cor); color:#fff; border:0; padding:8px 18px; border-radius:30px; cursor:pointer; margin-left:8px}
+footer{color:var(--suave); font-size:14px; margin-top:40px; text-align:center}
+@media print{
+  .abas,nav,.placar,button.btn{display:none}
+  .materia{display:block!important}
+  #geo{break-before:page}
+  .exp{display:block}
+  section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag mao">9º ano · Revisão</span>
+  <h1>Prova de <span>ter</span><em>ça</em></h1>
+  <p class="sub">Escolha a matéria, leia o resumo e faça o quiz no final de cada uma.</p>
+</header>
+
+<div class="abas">
+  <button class="aba pt ativa" onclick="troca('pt')">📖 Português</button>
+  <button class="aba geo" onclick="troca('geo')">🌏 Geografia</button>
+</div>
+
+<!-- ===================== PORTUGUÊS ===================== -->
+<div class="materia ativa" id="pt">
+<nav>
+  <a href="#interp">Interpretação</a>
+  <a href="#adjetiva">Oração adjetiva</a>
+  <a href="#relativo">Pronome relativo</a>
+  <a href="#colocacao">Colocação pronominal</a>
+  <a href="#crase">Crase</a>
+  <a href="#quiz-pt">Quiz</a>
+</nav>
+
+<section id="interp">
+  <h2><span class="n">1</span>Interpretação de texto</h2>
+  <div class="card">
+    <div class="grid">
+      <div>
+        <h3>Antes de responder</h3>
+        <ul>
+          <li>Leia o texto <b>inteiro</b> uma vez, sem pressa.</li>
+          <li>Leia a <b>pergunta</b> e volte ao texto para procurar a resposta.</li>
+          <li>Descubra o <b>tema</b> (assunto) e a <b>ideia principal</b> (o que o autor quer dizer sobre o assunto).</li>
+          <li>Repare no <b>título</b>, no gênero (notícia, crônica, artigo de opinião...) e na <b>intenção</b> do autor: informar, convencer, divertir, emocionar?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tipos de pergunta</h3>
+        <ul>
+          <li><b>Informação explícita:</b> a resposta está escrita no texto.</li>
+          <li><b>Inferência:</b> a resposta não está escrita, mas dá para <mark>deduzir</mark> pelas pistas do texto.</li>
+          <li><b>Sentido de palavra:</b> o significado depende do <b>contexto</b>.</li>
+          <li><b>Linguagem figurada:</b> comparações, metáforas, ironia.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alerta"><b>Cuidado:</b> não responda com a sua opinião nem com o que “você acha”. A resposta precisa ter <b>base no texto</b>. Desconfie de alternativas com palavras exageradas, como “sempre”, “nunca” e “todos”.</div>
+  </div>
+</section>
+
+<section id="adjetiva">
+  <h2><span class="n">2</span>Oração subordinada adjetiva</h2>
+  <div class="card">
+    <p>É uma oração que <mark>funciona como um adjetivo</mark>: caracteriza um substantivo (ou pronome) que vem antes dela, chamado de <b>antecedente</b>. Ela começa com um <b>pronome relativo</b>.</p>
+    <div class="ex">O aluno <b>estudioso</b> passou. → O aluno <b>que estuda</b> passou.</div>
+    <div class="grid">
+      <div>
+        <h3>Restritiva (sem vírgula)</h3>
+        <p><b>Restringe</b>, ou seja, separa um grupo dentro de outro. É essencial para o sentido.</p>
+        <div class="ex">Os alunos <b>que estudaram</b> foram bem na prova.<br><small>→ Só alguns estudaram, e foram esses que foram bem.</small></div>
+      </div>
+      <div>
+        <h3>Explicativa (entre vírgulas)</h3>
+        <p><b>Explica</b> ou acrescenta uma informação sobre o antecedente inteiro. Pode ser retirada.</p>
+        <div class="ex">Os alunos<b>, que estudaram,</b> foram bem na prova.<br><small>→ Todos os alunos estudaram.</small></div>
+      </div>
+    </div>
+    <div class="lembre"><b>Dica:</b> as vírgulas mudam o sentido! Ex.: “A Terra<b>, que gira em torno do Sol,</b> é um planeta” é explicativa, porque só existe uma Terra.</div>
+    <h3>Oração adjetiva reduzida</h3>
+    <p>Às vezes ela aparece sem pronome relativo, com o verbo no particípio, gerúndio ou infinitivo:</p>
+    <div class="ex">Encontrei uma carta <b>escrita</b> pelo meu avô. (= que foi escrita)</div>
+  </div>
+</section>
+
+<section id="relativo">
+  <h2><span class="n">3</span>Pronome relativo</h2>
+  <div class="card">
+    <p>Retoma uma palavra que já apareceu (o antecedente) e <b>liga duas orações</b>, evitando repetição.</p>
+    <div class="ex">Li o livro. O livro é ótimo. → Li o livro <b>que</b> é ótimo.</div>
+    <div class="tabela-scroll">
+    <table>
+      <tr><th>Pronome</th><th>Quando usar</th><th>Exemplo</th></tr>
+      <tr><td><b>que</b></td><td>O mais usado; pessoas ou coisas</td><td>O filme <b>que</b> vi era bom.</td></tr>
+      <tr><td><b>quem</b></td><td>Só pessoas, geralmente com preposição</td><td>A amiga <b>de quem</b> falei chegou.</td></tr>
+      <tr><td><b>o qual, a qual, os quais, as quais</b></td><td>Substitui “que”, concordando com o antecedente</td><td>A escola <b>na qual</b> estudo é grande.</td></tr>
+      <tr><td><b>cujo, cuja, cujos, cujas</b></td><td>Indica <b>posse</b>; concorda com a coisa possuída; nunca tem artigo depois</td><td>O menino <b>cujo</b> pai é médico...</td></tr>
+      <tr><td><b>onde</b></td><td>Só para <b>lugar físico</b></td><td>A cidade <b>onde</b> nasci é pequena.</td></tr>
+      <tr><td><b>quanto(s), quanta(s)</b></td><td>Depois de tudo, todos, tanto</td><td>Comi tudo <b>quanto</b> quis.</td></tr>
+      <tr><td><b>quando / como</b></td><td>Tempo / modo</td><td>Lembro o dia <b>quando</b> te conheci.</td></tr>
+    </table>
+    </div>
+    <div class="alerta"><b>Erros comuns:</b><br>
+      <span class="no">✗</span> O autor <b>cujo o</b> livro li... <span class="ok">✓</span> O autor <b>cujo</b> livro li...<br>
+      <span class="no">✗</span> Foi uma época <b>onde</b> fui feliz. <span class="ok">✓</span> Foi uma época <b>em que</b> fui feliz.</div>
+    <div class="lembre"><b>Preposição:</b> se o verbo pede preposição, ela vem <b>antes</b> do relativo.<br>
+      Gosto <b>de</b> música → A música <b>de que</b> gosto. · Confio <b>em</b> você → A pessoa <b>em quem</b> confio.</div>
+  </div>
+</section>
+
+<section id="colocacao">
+  <h2><span class="n">4</span>Colocação pronominal</h2>
+  <div class="card">
+    <p>É a posição dos <b>pronomes oblíquos átonos</b> (<b>me, te, se, o, a, lhe, nos, vos, os, as, lhes</b>) em relação ao verbo.</p>
+    <div class="grid">
+      <div class="card" style="background:var(--cor-claro)"><h3 style="margin-top:0">Próclise · antes</h3><div class="ex" style="background:#fff">Não <b>me</b> chame.</div></div>
+      <div class="card" style="background:var(--cor-claro)"><h3 style="margin-top:0">Mesóclise · no meio</h3><div class="ex" style="background:#fff">Chamar-<b>te</b>-ei amanhã.</div></div>
+      <div class="card" style="background:var(--cor-claro)"><h3 style="margin-top:0">Ênclise · depois</h3><div class="ex" style="background:#fff">Chame-<b>me</b> mais tarde.</div></div>
+    </div>
+    <h3>Use PRÓCLISE quando houver “palavra atrativa” antes do verbo</h3>
+    <ul>
+      <li>Palavras <b>negativas</b>: não, nunca, jamais, ninguém, nada → <i>Ninguém <b>me</b> avisou.</i></li>
+      <li><b>Advérbios</b> (sem vírgula depois) → <i>Aqui <b>se</b> estuda.</i></li>
+      <li><b>Pronomes relativos, indefinidos e interrogativos</b> → <i>O livro que <b>me</b> deste. · Alguém <b>te</b> ligou. · Quem <b>te</b> contou?</i></li>
+      <li><b>Conjunções subordinativas</b> → <i>Quando <b>me</b> viu, sorriu.</i></li>
+      <li>Frases que expressam <b>desejo</b> → <i>Deus <b>te</b> abençoe!</i></li>
+    </ul>
+    <h3>Use ÊNCLISE</h3>
+    <ul>
+      <li>No <b>início da frase</b>: na norma-padrão, não se começa frase com pronome oblíquo. <span class="no">✗</span> <i>Me empresta?</i> <span class="ok">✓</span> <i>Empresta-me?</i></li>
+      <li>Depois de <b>vírgula ou pausa</b> → <i>Se puder, ajude-<b>me</b>.</i></li>
+      <li>Com verbo no <b>imperativo afirmativo</b> e no <b>gerúndio</b> → <i>Sente-<b>se</b>. · Olhando-<b>o</b>, entendi.</i></li>
+    </ul>
+    <h3>Use MESÓCLISE</h3>
+    <p>Com verbo no <b>futuro do presente</b> ou <b>futuro do pretérito</b>, quando <b>não</b> há palavra atrativa → <i>Dir-<b>te</b>-ei a verdade. · Far-<b>se</b>-ia o possível.</i> (Se houver palavra atrativa, use próclise: <i>Não <b>te</b> direi.</i>)</p>
+    <div class="lembre"><b>Resumo rápido:</b> tem palavra atrativa? → <b>antes</b>. Começo de frase, vírgula, imperativo ou gerúndio? → <b>depois</b>. Futuro sem atrativa? → <b>no meio</b>.</div>
+  </div>
+</section>
+
+<section id="crase">
+  <h2><span class="n">5</span>Crase</h2>
+  <div class="card">
+    <p>Crase é a <b>junção de duas vogais “a”</b>: a <b>preposição a</b> + o <b>artigo a</b> (ou o “a” de aquele, aquela, aquilo). É marcada pelo acento grave: <b>à</b>.</p>
+    <div class="ex">Vou <b>a</b> (preposição) + <b>a</b> (artigo) escola → Vou <b>à</b> escola.</div>
+    <div class="lembre"><b>Truque 1 · troque por uma palavra masculina:</b> se virar <b>“ao”</b>, tem crase.<br>
+      Vou <b>à</b> praia → Vou <b>ao</b> clube <span class="ok">✓</span> · Comprei <b>a</b> blusa → Comprei <b>o</b> casaco (sem crase)<br><br>
+      <b>Truque 2 · nomes de lugar:</b> “Vou <b>a</b>, volto <b>da</b>: crase <b>há</b>! Vou <b>a</b>, volto <b>de</b>: crase pra quê?”<br>
+      Volto <b>da</b> Bahia → Vou <b>à</b> Bahia. · Volto <b>de</b> Roma → Vou <b>a</b> Roma.</div>
+    <div class="grid" style="margin-top:14px">
+      <div>
+        <h3><span class="ok">✓</span> Crase obrigatória</h3>
+        <ul>
+          <li><b>Horas exatas:</b> às 8h, à meia-noite</li>
+          <li><b>Expressões femininas:</b> às vezes, à noite, à tarde, às pressas, à vontade</li>
+          <li><b>“À moda de”:</b> bife à milanesa, gol à Pelé</li>
+          <li><b>Aquele/aquela/aquilo:</b> Refiro-me <b>àquele</b> livro.</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="no">✗</span> Nunca tem crase</h3>
+        <ul>
+          <li>Antes de palavra <b>masculina</b>: a pé, a cavalo</li>
+          <li>Antes de <b>verbo</b>: começou a chover</li>
+          <li>Antes de <b>pronomes pessoais</b> e da maioria dos de tratamento: a ela, a você</li>
+          <li>Entre palavras <b>repetidas</b>: cara a cara, gota a gota</li>
+          <li>“<b>a</b>” no singular antes de palavra no <b>plural</b>: Falei a pessoas...</li>
+        </ul>
+      </div>
+      <div>
+        <h3>± Crase opcional</h3>
+        <ul>
+          <li>Antes de <b>pronome possessivo</b> feminino: Fui <b>à/a</b> sua casa.</li>
+          <li>Antes de <b>nome de mulher</b>: Dei o livro <b>à/a</b> Ana.</li>
+          <li>Depois de <b>até</b>: Fui até <b>à/a</b> porta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="texto-quiz">
+  <h2><span class="n">✎</span>Texto para interpretar</h2>
+  <p style="color:var(--suave);margin-top:0">Leia o texto abaixo. As três primeiras perguntas do quiz são sobre ele.</p>
+  <div class="texto">
+    <p><b>A biblioteca do bairro</b></p>
+    <p>Durante anos, a pequena biblioteca da Rua das Flores ficou esquecida. As prateleiras, que antes viviam cheias, juntavam poeira, e o silêncio só era quebrado pelo ranger da porta.</p>
+    <p>Foi dona Lúcia, uma professora aposentada, quem decidiu mudar a história. Com a ajuda de alguns vizinhos, organizou campanhas de doação, pintou as paredes e criou a “hora do conto” para as crianças, às quartas-feiras à tarde.</p>
+    <p>Hoje, o lugar que parecia condenado vive cheio. Quem passa pela rua escuta risadas lá dentro. Dona Lúcia costuma dizer que livro guardado é semente que não foi plantada.</p>
+  </div>
+</section>
+
+<section id="quiz-pt">
+  <h2><span class="n">?</span>Quiz de Português</h2>
+  <div class="card" id="quiz-pt-box"></div>
+  <div class="placar"><span id="placar-pt">Acertos: 0 de 0</span><button class="btn" onclick="montaQuiz('pt')">Recomeçar</button></div>
+</section>
+</div>
+
+<!-- ===================== GEOGRAFIA ===================== -->
+<div class="materia" id="geo">
+<nav>
+  <a href="#visao">Visão geral</a>
+  <a href="#povos">Povos originários</a>
+  <a href="#socio">Economia</a>
+  <a href="#clima">Mudanças climáticas</a>
+  <a href="#urbano">Urbanização</a>
+  <a href="#desig">Desigualdade</a>
+  <a href="#quiz-geo">Quiz</a>
+</nav>
+
+<section id="visao">
+  <h2><span class="n">1</span>A Oceania: visão geral</h2>
+  <div class="card geo-card">
+    <div class="icone">🏝️</div>
+    <div>
+      <p style="margin-top:0">A Oceania é um <mark>conjunto de ilhas e países</mark> no Oceano Pacífico. Os destaques são a <b>Austrália</b>, a <b>Nova Zelândia</b> e os <b>países insulares do Pacífico</b> (formados por ilhas), como Fiji, Tuvalu, Kiribati e Samoa.</p>
+      <ul>
+        <li><b>Austrália:</b> o maior país da região. Grande parte do interior é seco e desértico, por isso a população se concentra no <b>litoral</b>, principalmente no leste e sudeste (Sydney, Melbourne). Capital: <b>Camberra</b>.</li>
+        <li><b>Nova Zelândia:</b> formada principalmente por duas grandes ilhas. Capital: <b>Wellington</b>.</li>
+        <li><b>Ilhas do Pacífico:</b> costumam ser divididas em <b>Melanésia, Micronésia e Polinésia</b>. Muitas são pequenas e baixas, quase no nível do mar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="povos">
+  <h2><span class="n">2</span>Povos originários e diversidade cultural</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icone">🪃</div>
+      <h3>Aborígenes australianos</h3>
+      <p style="margin:0">São os <mark>povos nativos da Austrália</mark>. Vivem ali há dezenas de milhares de anos e têm <b>forte ligação com a terra</b>, que faz parte da sua cultura e espiritualidade. Ainda hoje são marcados por <b>desigualdades e racismo</b>, consequência da colonização britânica.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🌿</div>
+      <h3>Maori</h3>
+      <p style="margin:0">São o <mark>povo originário da Nova Zelândia</mark>. Sua cultura é bastante <b>preservada</b> e valorizada no país: a língua maori é oficial, e a <b>haka</b>, dança tradicional, ficou famosa no mundo todo por ser apresentada pela seleção de rúgbi antes dos jogos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="socio">
+  <h2><span class="n">3</span>Aspectos socioeconômicos</h2>
+  <div class="card geo-card">
+    <div class="icone">🪙</div>
+    <div>
+      <ul style="margin-top:0">
+        <li>A Austrália tem <b>economia forte</b>, com destaque para a <mark>mineração</mark> (minério de ferro, carvão, ouro), as <b>exportações</b> (sobretudo para países da Ásia, como a China) e o <b>turismo</b>.</li>
+        <li>Mesmo sendo um país rico, há <b>desigualdades sociais</b>, especialmente entre os <b>povos originários e o restante da população</b>, por exemplo em renda, saúde, educação e expectativa de vida.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="clima">
+  <h2><span class="n">4</span>Mudanças climáticas e vulnerabilidade</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icone">🌊</div>
+      <h3>Países insulares</h3>
+      <p style="margin:0">São <mark>muito vulneráveis ao aumento do nível do mar</mark>, causado pelo aquecimento global. Como muitas ilhas ficam pouco acima do mar, elas correm risco de perder território, sofrer com inundações e ter a água doce contaminada pelo sal. Alguns moradores podem precisar se mudar: são os chamados <b>refugiados climáticos</b>.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🔥</div>
+      <h3>Austrália</h3>
+      <p style="margin:0">O aquecimento global <mark>intensifica secas, ondas de calor e incêndios florestais</mark>. Os incêndios de 2019–2020 destruíram enormes áreas de floresta e mataram muitos animais. O aquecimento dos oceanos também ameaça a <b>Grande Barreira de Corais</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="urbano">
+  <h2><span class="n">5</span>Urbanização, habitação e riscos</h2>
+  <div class="card geo-card">
+    <div class="icone">🏠</div>
+    <div>
+      <ul style="margin-top:0">
+        <li>Em algumas áreas, o <b>crescimento urbano</b> acontece em locais de <mark>maior risco ambiental</mark>, expostos a incêndios, secas e ondas de calor.</li>
+        <li><b>Políticas habitacionais</b> (moradia segura) e <b>planejamento urbano</b> (decidir onde e como construir) <mark>ajudam a reduzir esses riscos</mark>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="desig">
+  <h2><span class="n">6</span>Desigualdade socioespacial</h2>
+  <div class="card geo-card">
+    <div class="icone">⚖️</div>
+    <div>
+      <p style="margin-top:0"><b>Desigualdade socioespacial</b> é quando as condições de vida mudam muito de um lugar para outro e de um grupo para outro.</p>
+      <ul>
+        <li>Os <b>impactos ambientais</b> e as <b>oportunidades econômicas</b> <mark>não são distribuídos de forma igual</mark>.</li>
+        <li>As <b>populações mais vulneráveis</b>, como os povos originários e as comunidades das ilhas, <mark>sofrem mais</mark> com os efeitos das mudanças climáticas, mesmo tendo contribuído pouco para causá-las.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lembre"><b>Ligue os pontos:</b> mudanças climáticas + pobreza + moradia em área de risco = mais vulnerabilidade. Esse raciocínio costuma cair em questões discursivas!</div>
+</section>
+
+<section id="quiz-geo">
+  <h2><span class="n">?</span>Quiz de Geografia</h2>
+  <div class="card" id="quiz-geo-box"></div>
+  <div class="placar"><span id="placar-geo">Acertos: 0 de 0</span><button class="btn" onclick="montaQuiz('geo')">Recomeçar</button></div>
+</section>
+</div>
+
+<footer class="mao">Boa prova na terça! 🍀</footer>
+</div>
+
+<script>
+function troca(m){
+  document.querySelectorAll('.materia').forEach(e=>e.classList.toggle('ativa',e.id===m));
+  document.querySelectorAll('.aba').forEach(e=>e.classList.toggle('ativa',e.classList.contains(m)));
+  document.body.classList.toggle('geo',m==='geo');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const Q={
+pt:[
+  {p:"(Texto) Qual é a ideia principal do texto “A biblioteca do bairro”?",o:["As crianças não gostam de ler","Uma biblioteca abandonada voltou a ter vida graças à iniciativa de dona Lúcia e dos vizinhos","A Rua das Flores é perigosa","Dona Lúcia é dona da biblioteca"],c:1,e:"O texto conta como a biblioteca esquecida foi recuperada pela ação de dona Lúcia com a comunidade."},
+  {p:"(Texto) O que se pode INFERIR da frase “Quem passa pela rua escuta risadas lá dentro”?",o:["A biblioteca virou um cinema","As pessoas estão fazendo bagunça","A biblioteca agora é frequentada e é um lugar alegre","Dona Lúcia conta piadas"],c:2,e:"As risadas são uma pista de que o lugar, antes silencioso e vazio, agora tem gente e alegria."},
+  {p:"(Texto) Em “livro guardado é semente que não foi plantada”, dona Lúcia quer dizer que:",o:["Os livros devem ser enterrados","Um livro só gera frutos (conhecimento) quando é lido","Livros velhos devem ser jogados fora","É preciso plantar árvores para fazer papel"],c:1,e:"É linguagem figurada (metáfora): assim como a semente precisa ser plantada para crescer, o livro precisa ser lido."},
+  {p:"Em “O livro que você me emprestou é ótimo”, a oração destacada “que você me emprestou” é:",o:["Subordinada adjetiva explicativa","Subordinada adjetiva restritiva","Oração principal","Subordinada substantiva"],c:1,e:"Ela caracteriza “livro”, começa com pronome relativo e não tem vírgulas: é restritiva (especifica qual livro)."},
+  {p:"Em “Os alunos, que faltaram, perderam a prova”, entende-se que:",o:["Apenas alguns alunos faltaram","Todos os alunos faltaram","Nenhum aluno faltou","Os alunos não fizeram a prova por outro motivo"],c:1,e:"Com vírgulas, a oração é explicativa: a informação vale para o antecedente inteiro, ou seja, todos os alunos."},
+  {p:"Complete: “Esse é o professor ___ aulas eu adoro.”",o:["que","cujo as","cujas","onde"],c:2,e:"Indica posse (as aulas do professor) → cujo. Concorda com “aulas” (feminino plural) → cujas. E nunca tem artigo depois."},
+  {p:"Complete conforme a norma-padrão: “O assunto ___ falamos ontem é sério.”",o:["que","de que","onde","cujo"],c:1,e:"Quem fala, fala DE alguma coisa. A preposição vem antes do relativo: “de que” (ou “do qual”)."},
+  {p:"Em qual frase o pronome relativo ONDE está usado corretamente?",o:["Foi um ano onde aprendi muito","Gosto do livro onde fala de dragões","Visitei a escola onde minha mãe estudou","É uma situação onde ninguém ganha"],c:2,e:"“Onde” só deve ser usado para lugar físico. A escola é um lugar."},
+  {p:"Qual frase está de acordo com a norma-padrão da colocação pronominal?",o:["Me disseram a verdade.","Disseram-me a verdade.","Não disseram-me a verdade.","Ninguém avisou-me."],c:1,e:"Não se inicia frase com pronome oblíquo (ênclise). Com “não” e “ninguém”, que são palavras atrativas, o certo seria a próclise: “Não me disseram”, “Ninguém me avisou”."},
+  {p:"Qual frase apresenta MESÓCLISE?",o:["Entregarei-lhe o trabalho.","Entregar-lhe-ei o trabalho.","Lhe entregarei o trabalho.","Não entregar-lhe-ei o trabalho."],c:1,e:"Futuro do presente sem palavra atrativa → o pronome vai no meio do verbo: entregar-lhe-ei."},
+  {p:"Assinale a frase com uso CORRETO da crase:",o:["Ele começou à falar alto.","Fomos à pé para casa.","Chegamos à escola cedo.","Entreguei o presente à ela."],c:2,e:"Chegar A + A escola = à escola (troque: chegamos AO colégio). Não há crase antes de verbo (falar), palavra masculina (pé) ou pronome pessoal (ela)."},
+  {p:"Complete: “A reunião começa ___ 10 horas.”",o:["a","à","às","há"],c:2,e:"Antes de horas exatas há crase. Como “10 horas” é plural: às."},
+  {p:"Em “Vou ___ Roma e depois ___ Bahia”, as lacunas ficam:",o:["à / à","a / à","à / a","a / a"],c:1,e:"Volto DE Roma → vou A Roma (sem crase). Volto DA Bahia → vou À Bahia (com crase)."}
+],
+geo:[
+  {p:"Quais são os países de maior destaque na Oceania?",o:["Japão e China","Austrália e Nova Zelândia","Indonésia e Filipinas","Chile e Peru"],c:1,e:"A Oceania é um conjunto de ilhas e países, com destaque para Austrália, Nova Zelândia e os países insulares do Pacífico."},
+  {p:"Os aborígenes são:",o:["Imigrantes europeus na Nova Zelândia","Povos nativos da Austrália","Povos originários do Havaí","Colonizadores britânicos"],c:1,e:"Os aborígenes são os povos nativos da Austrália, com longa história e forte ligação com a terra."},
+  {p:"Qual é o povo originário da Nova Zelândia?",o:["Aborígene","Inuíte","Maori","Tupi"],c:2,e:"Os Maori são o povo originário da Nova Zelândia, com cultura preservada."},
+  {p:"A haka é:",o:["Uma comida típica australiana","Uma dança tradicional do povo maori","Um tipo de bumerangue","Uma ilha do Pacífico"],c:1,e:"A haka é uma dança tradicional maori, famosa por ser apresentada pela seleção de rúgbi da Nova Zelândia."},
+  {p:"Um problema que os aborígenes australianos ainda enfrentam hoje é:",o:["Falta de terras férteis no litoral","Desigualdades e racismo","Excesso de turistas","O frio intenso"],c:1,e:"Os aborígenes ainda são marcados por desigualdades e racismo, heranças da colonização."},
+  {p:"Quais setores se destacam na economia da Austrália?",o:["Pesca artesanal e artesanato","Mineração, exportações e turismo","Apenas agricultura de subsistência","Indústria automobilística e petróleo"],c:1,e:"A economia australiana é forte, com destaque para a mineração, as exportações e o turismo."},
+  {p:"Por que os países insulares da Oceania são muito vulneráveis às mudanças climáticas?",o:["Porque ficam em áreas de neve","Porque podem ser afetados pelo aumento do nível do mar","Porque têm muitos vulcões ativos","Porque são muito populosos"],c:1,e:"Muitas ilhas ficam pouco acima do nível do mar e correm risco de inundação e perda de território."},
+  {p:"Na Austrália, o aquecimento global intensifica:",o:["Nevascas e geadas","Terremotos","Secas, ondas de calor e incêndios florestais","Furacões de inverno"],c:2,e:"O aquecimento global agrava secas, ondas de calor e incêndios florestais na Austrália."},
+  {p:"O que ajuda a reduzir os riscos do crescimento urbano em áreas perigosas?",o:["Construir mais rápido","Políticas habitacionais e planejamento urbano","Proibir o turismo","Diminuir as exportações"],c:1,e:"Políticas habitacionais e planejamento urbano ajudam a evitar moradias em áreas de risco."},
+  {p:"O que significa desigualdade socioespacial?",o:["Todos os lugares têm as mesmas oportunidades","Impactos ambientais e oportunidades econômicas são distribuídos de forma desigual entre lugares e grupos","Diferença de tamanho entre os países","Diferença de clima entre o litoral e o interior"],c:1,e:"Impactos ambientais e oportunidades econômicas não são distribuídos de forma igual no espaço."},
+  {p:"Quem mais sofre com os efeitos das mudanças climáticas na Oceania?",o:["Os grandes empresários","Os turistas","Populações vulneráveis, como povos originários e comunidades das ilhas","Os moradores dos bairros mais ricos"],c:2,e:"As populações mais vulneráveis, como povos originários e comunidades insulares, são as mais atingidas."}
+]};
+const placar={pt:[0,0],geo:[0,0]};
+function montaQuiz(m){
+  placar[m]=[0,0]; atualiza(m);
+  const box=document.getElementById('quiz-'+m+'-box'); box.innerHTML='';
+  Q[m].forEach((q,i)=>{
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q.p}</p>`;
+    const exp=document.createElement('div'); exp.className='exp'; exp.textContent=q.e;
+    q.o.forEach((t,j)=>{
+      const b=document.createElement('button'); b.className='op'; b.textContent=t;
+      b.onclick=()=>{
+        d.querySelectorAll('.op').forEach((x,k)=>{x.disabled=true; if(k===q.c)x.classList.add('certa')});
+        if(j!==q.c) b.classList.add('errada'); else placar[m][0]++;
+        placar[m][1]++; exp.style.display='block'; atualiza(m);
+      };
+      d.appendChild(b);
+    });
+    d.appendChild(exp); box.appendChild(d);
+  });
+}
+function atualiza(m){
+  const [a,r]=placar[m], t=Q[m].length;
+  let s=`Acertos: ${a} de ${r}`;
+  if(r===t){const p=a/t; s+=p>=.8?' · Excelente! 🎉':p>=.6?' · Muito bom, revise os erros!':' · Revise o resumo e tente de novo!';}
+  document.getElementById('placar-'+m).textContent=s;
+}
+montaQuiz('pt'); montaQuiz('geo');
+</script>
+</body>
+</html>
